@@ -66,4 +66,10 @@ WebhookEventTypes value = WebhookEventTypes.PAYMENT_PAID;
 | `UNMATCHED_CREDIT_TRANSFER_RETURN_FAILED`    | unmatched-credit-transfer.return.failed      |
 | `REPORT_COMPLETED`                           | report.completed                             |
 | `REPORT_FAILED`                              | report.failed                                |
+| `DISPUTE_CREATED`                            | dispute.created                              |
+| `DISPUTE_UPDATED`                            | dispute.updated                              |
+| `DISPUTE_RESOLVED`                           | dispute.resolved                             |
+| `FILE_ACCEPTED`                              | file.accepted                                |
+| `FILE_REJECTED`                              | file.rejected                                |
+| `FILE_FAILED`                                | file.failed                                  |
 | `WILDCARD`                                   | *                                            |

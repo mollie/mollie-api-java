@@ -1969,3 +1969,13 @@ Based on:
 - [java v1.10.27] .
 ### Releases
 - [Maven Central v1.10.27] https://central.sonatype.com/artifact/com.mollie/mollie/1.10.27 - .
+
+## 2026-12-02 10:05:58
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.1 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v1.11.0] .
+### Releases
+- [Maven Central v1.11.0] https://central.sonatype.com/artifact/com.mollie/mollie/1.11.0 - .
