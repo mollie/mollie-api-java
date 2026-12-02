@@ -75,6 +75,16 @@ public class Entity {
         Utils.checkNotNull(value, "value");
         return new Entity(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
+
+    public static Entity of(EntityDispute value) {
+        Utils.checkNotNull(value, "value");
+        return new Entity(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+    }
+
+    public static Entity of(EntityFile value) {
+        Utils.checkNotNull(value, "value");
+        return new Entity(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+    }
     
     /**
      * Returns an instance of one of these types:
@@ -89,6 +99,8 @@ public class Entity {
      * <li>{@code com.mollie.mollie.models.components.TransferResponse}</li>
      * <li>{@code com.mollie.mollie.models.components.DraftTransferResponse}</li>
      * <li>{@code com.mollie.mollie.models.components.BusinessAccountResponse}</li>
+     * <li>{@code com.mollie.mollie.models.components.EntityDispute}</li>
+     * <li>{@code com.mollie.mollie.models.components.EntityFile}</li>
      * </ul>
      * 
      * <p>Use {@code instanceof} to determine what type is returned. For example:
@@ -137,7 +149,9 @@ public class Entity {
                   TypeReferenceWithShape.of(new TypeReference<SalesInvoiceResponse>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<TransferResponse>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<DraftTransferResponse>() {}, JsonShape.DEFAULT),
-                  TypeReferenceWithShape.of(new TypeReference<BusinessAccountResponse>() {}, JsonShape.DEFAULT));
+                  TypeReferenceWithShape.of(new TypeReference<BusinessAccountResponse>() {}, JsonShape.DEFAULT),
+                  TypeReferenceWithShape.of(new TypeReference<EntityDispute>() {}, JsonShape.DEFAULT),
+                  TypeReferenceWithShape.of(new TypeReference<EntityFile>() {}, JsonShape.DEFAULT));
         }
     }
     

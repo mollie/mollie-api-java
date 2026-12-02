@@ -77,6 +77,12 @@ public class EntityWebhookEventWebhookEventTypes {
     public static final EntityWebhookEventWebhookEventTypes UNMATCHED_CREDIT_TRANSFER_RETURN_FAILED = new EntityWebhookEventWebhookEventTypes("unmatched-credit-transfer.return.failed");
     public static final EntityWebhookEventWebhookEventTypes REPORT_COMPLETED = new EntityWebhookEventWebhookEventTypes("report.completed");
     public static final EntityWebhookEventWebhookEventTypes REPORT_FAILED = new EntityWebhookEventWebhookEventTypes("report.failed");
+    public static final EntityWebhookEventWebhookEventTypes DISPUTE_CREATED = new EntityWebhookEventWebhookEventTypes("dispute.created");
+    public static final EntityWebhookEventWebhookEventTypes DISPUTE_UPDATED = new EntityWebhookEventWebhookEventTypes("dispute.updated");
+    public static final EntityWebhookEventWebhookEventTypes DISPUTE_RESOLVED = new EntityWebhookEventWebhookEventTypes("dispute.resolved");
+    public static final EntityWebhookEventWebhookEventTypes FILE_ACCEPTED = new EntityWebhookEventWebhookEventTypes("file.accepted");
+    public static final EntityWebhookEventWebhookEventTypes FILE_REJECTED = new EntityWebhookEventWebhookEventTypes("file.rejected");
+    public static final EntityWebhookEventWebhookEventTypes FILE_FAILED = new EntityWebhookEventWebhookEventTypes("file.failed");
     public static final EntityWebhookEventWebhookEventTypes WILDCARD = new EntityWebhookEventWebhookEventTypes("*");
 
     // This map will grow whenever a Color gets created with a new
@@ -201,6 +207,12 @@ public class EntityWebhookEventWebhookEventTypes {
         map.put("unmatched-credit-transfer.return.failed", UNMATCHED_CREDIT_TRANSFER_RETURN_FAILED);
         map.put("report.completed", REPORT_COMPLETED);
         map.put("report.failed", REPORT_FAILED);
+        map.put("dispute.created", DISPUTE_CREATED);
+        map.put("dispute.updated", DISPUTE_UPDATED);
+        map.put("dispute.resolved", DISPUTE_RESOLVED);
+        map.put("file.accepted", FILE_ACCEPTED);
+        map.put("file.rejected", FILE_REJECTED);
+        map.put("file.failed", FILE_FAILED);
         map.put("*", WILDCARD);
         return map;
     }
@@ -257,6 +269,12 @@ public class EntityWebhookEventWebhookEventTypes {
         map.put("unmatched-credit-transfer.return.failed", EntityWebhookEventWebhookEventTypesEnum.UNMATCHED_CREDIT_TRANSFER_RETURN_FAILED);
         map.put("report.completed", EntityWebhookEventWebhookEventTypesEnum.REPORT_COMPLETED);
         map.put("report.failed", EntityWebhookEventWebhookEventTypesEnum.REPORT_FAILED);
+        map.put("dispute.created", EntityWebhookEventWebhookEventTypesEnum.DISPUTE_CREATED);
+        map.put("dispute.updated", EntityWebhookEventWebhookEventTypesEnum.DISPUTE_UPDATED);
+        map.put("dispute.resolved", EntityWebhookEventWebhookEventTypesEnum.DISPUTE_RESOLVED);
+        map.put("file.accepted", EntityWebhookEventWebhookEventTypesEnum.FILE_ACCEPTED);
+        map.put("file.rejected", EntityWebhookEventWebhookEventTypesEnum.FILE_REJECTED);
+        map.put("file.failed", EntityWebhookEventWebhookEventTypesEnum.FILE_FAILED);
         map.put("*", EntityWebhookEventWebhookEventTypesEnum.WILDCARD);
         return map;
     }
@@ -314,6 +332,12 @@ public class EntityWebhookEventWebhookEventTypes {
         UNMATCHED_CREDIT_TRANSFER_RETURN_FAILED("unmatched-credit-transfer.return.failed"),
         REPORT_COMPLETED("report.completed"),
         REPORT_FAILED("report.failed"),
+        DISPUTE_CREATED("dispute.created"),
+        DISPUTE_UPDATED("dispute.updated"),
+        DISPUTE_RESOLVED("dispute.resolved"),
+        FILE_ACCEPTED("file.accepted"),
+        FILE_REJECTED("file.rejected"),
+        FILE_FAILED("file.failed"),
         WILDCARD("*"),;
 
         private final String value;
