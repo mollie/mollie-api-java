@@ -6,53 +6,61 @@ package com.mollie.mollie.models.components;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.mollie.mollie.utils.Utils;
 import java.lang.Override;
 import java.lang.String;
+import java.util.Optional;
 
 /**
  * Reason
  * 
- * <p>Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
- * payments.
+ * <p>Details about the dispute reason.
  */
 public class Reason {
     /**
-     * Technical code provided by the bank.
+     * The reason code received from the payment method provider.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("code")
-    private String code;
+    private Optional<String> code;
 
     /**
-     * A more detailed human-friendly description.
+     * A human-readable description of the dispute reason.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("description")
-    private String description;
+    private Optional<String> description;
 
     @JsonCreator
     public Reason(
-            @JsonProperty("code") String code,
-            @JsonProperty("description") String description) {
+            @JsonProperty("code") Optional<String> code,
+            @JsonProperty("description") Optional<String> description) {
         Utils.checkNotNull(code, "code");
         Utils.checkNotNull(description, "description");
         this.code = code;
         this.description = description;
     }
+    
+    public Reason() {
+        this(Optional.empty(), Optional.empty());
+    }
 
     /**
-     * Technical code provided by the bank.
+     * The reason code received from the payment method provider.
      */
     @JsonIgnore
-    public String code() {
+    public Optional<String> code() {
         return code;
     }
 
     /**
-     * A more detailed human-friendly description.
+     * A human-readable description of the dispute reason.
      */
     @JsonIgnore
-    public String description() {
+    public Optional<String> description() {
         return description;
     }
 
@@ -62,18 +70,38 @@ public class Reason {
 
 
     /**
-     * Technical code provided by the bank.
+     * The reason code received from the payment method provider.
      */
     public Reason withCode(String code) {
+        Utils.checkNotNull(code, "code");
+        this.code = Optional.ofNullable(code);
+        return this;
+    }
+
+
+    /**
+     * The reason code received from the payment method provider.
+     */
+    public Reason withCode(Optional<String> code) {
         Utils.checkNotNull(code, "code");
         this.code = code;
         return this;
     }
 
     /**
-     * A more detailed human-friendly description.
+     * A human-readable description of the dispute reason.
      */
     public Reason withDescription(String description) {
+        Utils.checkNotNull(description, "description");
+        this.description = Optional.ofNullable(description);
+        return this;
+    }
+
+
+    /**
+     * A human-readable description of the dispute reason.
+     */
+    public Reason withDescription(Optional<String> description) {
         Utils.checkNotNull(description, "description");
         this.description = description;
         return this;
@@ -109,9 +137,9 @@ public class Reason {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String code;
+        private Optional<String> code = Optional.empty();
 
-        private String description;
+        private Optional<String> description = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -119,9 +147,18 @@ public class Reason {
 
 
         /**
-         * Technical code provided by the bank.
+         * The reason code received from the payment method provider.
          */
         public Builder code(String code) {
+            Utils.checkNotNull(code, "code");
+            this.code = Optional.ofNullable(code);
+            return this;
+        }
+
+        /**
+         * The reason code received from the payment method provider.
+         */
+        public Builder code(Optional<String> code) {
             Utils.checkNotNull(code, "code");
             this.code = code;
             return this;
@@ -129,9 +166,18 @@ public class Reason {
 
 
         /**
-         * A more detailed human-friendly description.
+         * A human-readable description of the dispute reason.
          */
         public Builder description(String description) {
+            Utils.checkNotNull(description, "description");
+            this.description = Optional.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * A human-readable description of the dispute reason.
+         */
+        public Builder description(Optional<String> description) {
             Utils.checkNotNull(description, "description");
             this.description = description;
             return this;

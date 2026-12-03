@@ -22,12 +22,15 @@ import java.util.Optional;
 /**
  * Status
  * 
- * <p>The status of the balance.
+ * <p>The current status of the dispute.
  */
 public class Status {
 
-    public static final Status ACTIVE = new Status("active");
-    public static final Status INACTIVE = new Status("inactive");
+    public static final Status OPEN = new Status("open");
+    public static final Status RESPONSE_REQUIRED = new Status("response-required");
+    public static final Status UNDER_REVIEW = new Status("under-review");
+    public static final Status LOST = new Status("lost");
+    public static final Status WON = new Status("won");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -101,23 +104,32 @@ public class Status {
 
     private static final Map<String, Status> createValuesMap() {
         Map<String, Status> map = new LinkedHashMap<>();
-        map.put("active", ACTIVE);
-        map.put("inactive", INACTIVE);
+        map.put("open", OPEN);
+        map.put("response-required", RESPONSE_REQUIRED);
+        map.put("under-review", UNDER_REVIEW);
+        map.put("lost", LOST);
+        map.put("won", WON);
         return map;
     }
 
     private static final Map<String, StatusEnum> createEnumsMap() {
         Map<String, StatusEnum> map = new HashMap<>();
-        map.put("active", StatusEnum.ACTIVE);
-        map.put("inactive", StatusEnum.INACTIVE);
+        map.put("open", StatusEnum.OPEN);
+        map.put("response-required", StatusEnum.RESPONSE_REQUIRED);
+        map.put("under-review", StatusEnum.UNDER_REVIEW);
+        map.put("lost", StatusEnum.LOST);
+        map.put("won", StatusEnum.WON);
         return map;
     }
     
     
     public enum StatusEnum {
 
-        ACTIVE("active"),
-        INACTIVE("inactive"),;
+        OPEN("open"),
+        RESPONSE_REQUIRED("response-required"),
+        UNDER_REVIEW("under-review"),
+        LOST("lost"),
+        WON("won"),;
 
         private final String value;
 

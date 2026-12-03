@@ -60,7 +60,7 @@ The samples below show how a published SDK artifact is used:
 
 Gradle:
 ```groovy
-implementation 'com.mollie:mollie:1.11.0'
+implementation 'com.mollie:mollie:1.12.0'
 ```
 
 Maven:
@@ -68,7 +68,7 @@ Maven:
 <dependency>
     <groupId>com.mollie</groupId>
     <artifactId>mollie</artifactId>
-    <version>1.11.0</version>
+    <version>1.12.0</version>
 </dependency>
 ```
 
@@ -525,12 +525,28 @@ Client sdk = Client.builder()
 * [list](docs/sdks/delayedrouting/README.md#list) - List payment routes
 * [get](docs/sdks/delayedrouting/README.md#get) - Get a delayed route
 
+### [Disputes](docs/sdks/disputes/README.md)
+
+* [listForPayment](docs/sdks/disputes/README.md#listforpayment) - List payment disputes
+* [list](docs/sdks/disputes/README.md#list) - List disputes
+* [get](docs/sdks/disputes/README.md#get) - Get dispute
+* [listDefenses](docs/sdks/disputes/README.md#listdefenses) - List defenses
+* [createDefense](docs/sdks/disputes/README.md#createdefense) - Create defense
+* [createResolution](docs/sdks/disputes/README.md#createresolution) - Create dispute resolution
+* [getDefense](docs/sdks/disputes/README.md#getdefense) - Get defense
+
 ### [DraftTransfers](docs/sdks/drafttransfers/README.md)
 
 * [create](docs/sdks/drafttransfers/README.md#create) - Create draft transfer
 * [list](docs/sdks/drafttransfers/README.md#list) - List draft transfers
 * [get](docs/sdks/drafttransfers/README.md#get) - Get draft transfer
 * [cancel](docs/sdks/drafttransfers/README.md#cancel) - Cancel draft transfer
+
+### [Files](docs/sdks/files/README.md)
+
+* [list](docs/sdks/files/README.md#list) - List files
+* [upload](docs/sdks/files/README.md#upload) - Upload file
+* [get](docs/sdks/files/README.md#get) - Get file
 
 ### [Invoices](docs/sdks/invoices/README.md)
 

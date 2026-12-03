@@ -59,6 +59,10 @@ public class AsyncClient {
 
     private final AsyncTerminals terminals;
 
+    private final AsyncDisputes disputes;
+
+    private final AsyncFiles files;
+
     private final AsyncDelayedRouting delayedRouting;
 
     private final AsyncCustomers customers;
@@ -179,6 +183,14 @@ public class AsyncClient {
         return terminals;
     }
 
+    public AsyncDisputes disputes() {
+        return disputes;
+    }
+
+    public AsyncFiles files() {
+        return files;
+    }
+
     public AsyncDelayedRouting delayedRouting() {
         return delayedRouting;
     }
@@ -250,6 +262,8 @@ public class AsyncClient {
         this.wallets = new AsyncWallets(syncSDK.wallets(), sdkConfiguration);
         this.paymentLinks = new AsyncPaymentLinks(syncSDK.paymentLinks(), sdkConfiguration);
         this.terminals = new AsyncTerminals(syncSDK.terminals(), sdkConfiguration);
+        this.disputes = new AsyncDisputes(syncSDK.disputes(), sdkConfiguration);
+        this.files = new AsyncFiles(syncSDK.files(), sdkConfiguration);
         this.delayedRouting = new AsyncDelayedRouting(syncSDK.delayedRouting(), sdkConfiguration);
         this.customers = new AsyncCustomers(syncSDK.customers(), sdkConfiguration);
         this.mandates = new AsyncMandates(syncSDK.mandates(), sdkConfiguration);

@@ -58,7 +58,7 @@ public class ListEntityBalance {
 
 
     @JsonProperty("status")
-    private Status status;
+    private ListEntityBalanceStatus status;
 
 
     @JsonInclude(Include.NON_ABSENT)
@@ -98,7 +98,7 @@ public class ListEntityBalance {
      * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
      */
     @JsonProperty("_links")
-    private Links links;
+    private ListEntityBalanceLinks links;
 
     @JsonCreator
     public ListEntityBalance(
@@ -108,14 +108,14 @@ public class ListEntityBalance {
             @JsonProperty("createdAt") String createdAt,
             @JsonProperty("currency") Currency currency,
             @JsonProperty("description") String description,
-            @JsonProperty("status") Status status,
+            @JsonProperty("status") ListEntityBalanceStatus status,
             @JsonProperty("transferFrequency") Optional<? extends TransferFrequency> transferFrequency,
             @JsonProperty("transferThreshold") Optional<? extends TransferThreshold> transferThreshold,
             @JsonProperty("transferReference") JsonNullable<String> transferReference,
             @JsonProperty("transferDestination") JsonNullable<? extends TransferDestination> transferDestination,
             @JsonProperty("availableAmount") AvailableAmount availableAmount,
             @JsonProperty("pendingAmount") PendingAmount pendingAmount,
-            @JsonProperty("_links") Links links) {
+            @JsonProperty("_links") ListEntityBalanceLinks links) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(mode, "mode");
@@ -153,10 +153,10 @@ public class ListEntityBalance {
             String createdAt,
             Currency currency,
             String description,
-            Status status,
+            ListEntityBalanceStatus status,
             AvailableAmount availableAmount,
             PendingAmount pendingAmount,
-            Links links) {
+            ListEntityBalanceLinks links) {
         this(resource, id, mode,
             createdAt, currency, description,
             status, Optional.empty(), Optional.empty(),
@@ -215,7 +215,7 @@ public class ListEntityBalance {
     }
 
     @JsonIgnore
-    public Status status() {
+    public ListEntityBalanceStatus status() {
         return status;
     }
 
@@ -264,7 +264,7 @@ public class ListEntityBalance {
      * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
      */
     @JsonIgnore
-    public Links links() {
+    public ListEntityBalanceLinks links() {
         return links;
     }
 
@@ -329,7 +329,7 @@ public class ListEntityBalance {
         return this;
     }
 
-    public ListEntityBalance withStatus(Status status) {
+    public ListEntityBalance withStatus(ListEntityBalanceStatus status) {
         Utils.checkNotNull(status, "status");
         this.status = status;
         return this;
@@ -416,7 +416,7 @@ public class ListEntityBalance {
     /**
      * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
      */
-    public ListEntityBalance withLinks(Links links) {
+    public ListEntityBalance withLinks(ListEntityBalanceLinks links) {
         Utils.checkNotNull(links, "links");
         this.links = links;
         return this;
@@ -492,7 +492,7 @@ public class ListEntityBalance {
 
         private String description;
 
-        private Status status;
+        private ListEntityBalanceStatus status;
 
         private Optional<? extends TransferFrequency> transferFrequency = Optional.empty();
 
@@ -506,7 +506,7 @@ public class ListEntityBalance {
 
         private PendingAmount pendingAmount;
 
-        private Links links;
+        private ListEntityBalanceLinks links;
 
         private Builder() {
           // force use of static builder() method
@@ -575,7 +575,7 @@ public class ListEntityBalance {
         }
 
 
-        public Builder status(Status status) {
+        public Builder status(ListEntityBalanceStatus status) {
             Utils.checkNotNull(status, "status");
             this.status = status;
             return this;
@@ -667,7 +667,7 @@ public class ListEntityBalance {
         /**
          * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
          */
-        public Builder links(Links links) {
+        public Builder links(ListEntityBalanceLinks links) {
             Utils.checkNotNull(links, "links");
             this.links = links;
             return this;

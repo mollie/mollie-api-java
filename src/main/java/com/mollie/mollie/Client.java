@@ -107,6 +107,12 @@ public class Client {
     private final Terminals terminals;
 
 
+    private final Disputes disputes;
+
+
+    private final Files files;
+
+
     private final DelayedRouting delayedRouting;
 
 
@@ -259,6 +265,16 @@ public class Client {
 
     public Terminals terminals() {
         return terminals;
+    }
+
+
+    public Disputes disputes() {
+        return disputes;
+    }
+
+
+    public Files files() {
+        return files;
     }
 
 
@@ -534,6 +550,8 @@ public class Client {
         this.wallets = new Wallets(sdkConfiguration);
         this.paymentLinks = new PaymentLinks(sdkConfiguration);
         this.terminals = new Terminals(sdkConfiguration);
+        this.disputes = new Disputes(sdkConfiguration);
+        this.files = new Files(sdkConfiguration);
         this.delayedRouting = new DelayedRouting(sdkConfiguration);
         this.customers = new Customers(sdkConfiguration);
         this.mandates = new Mandates(sdkConfiguration);

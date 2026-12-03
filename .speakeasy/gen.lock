@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 1f33533e-dfde-4f02-bf45-45ad476f00b3
 management:
-  docChecksum: d25df759f2117bc41458cc85f3cc9607
+  docChecksum: 19182c62657cb3ad75734bef018eb0d4
   docVersion: 1.0.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 1.11.0
-  configChecksum: 4de8819e2b66f3cffb3e050ef955f3c6
+  releaseVersion: 1.12.0
+  configChecksum: e13449c936871d2fd25bc949287700ae
   repoURL: https://github.com/mollie/mollie-api-java.git
   installationURL: https://github.com/mollie/mollie-api-java
   published: true
 persistentEdits:
-  generation_id: 359d42d2-1f26-4f2a-8267-eb8e672a19d7
-  pristine_commit_hash: 09d6cfc30cf754f52ed8fa4a498518a38f3d7871
-  pristine_tree_hash: 27ef3fd12a6acaf40692c2039ce7b68e0f4560bc
+  generation_id: 2d6a6ce8-92a9-406e-ae02-5ca5a88d443a
+  pristine_commit_hash: 382544fe136530fc432f0d5fd6afcaa48ab8aa1c
+  pristine_tree_hash: 40076afc872390b7856b0bcaf9d4971776557f76
 features:
   java:
     additionalDependencies: 0.1.0
@@ -25,7 +25,6 @@ features:
     globalServerURLs: 2.83.1
     globals: 2.82.4
     groups: 2.81.3
-    ignores: 2.81.1
     inputOutputModels: 2.83.0
     methodSecurity: 2.82.4
     nameOverrides: 2.81.5
@@ -35,6 +34,7 @@ features:
     retries: 0.1.4
     sdkHooks: 1.2.0
     unions: 0.3.10
+    uploadStreams: 0.1.0
 trackedFiles:
   .gitattributes:
     id: 24139dae6567
@@ -284,6 +284,14 @@ trackedFiles:
     id: 9d972a3b0833
     last_write_checksum: sha1:5b90baae5f1a9fc78eaa3ee68548d49a341fdacf
     pristine_git_object: 33d5d5645bdd3d64ac06e29e7326b4f66700ac5e
+  docs/models/components/CreateDefenseRequest.md:
+    id: 5f6a18097edd
+    last_write_checksum: sha1:ab859b0318e75e3bbecd3124bfdcc3d7dad710a1
+    pristine_git_object: ce3f6c6356e93c28acee2ec7698be6103a8b5d63
+  docs/models/components/CreateDefenseRequestEvidence.md:
+    id: 72dfe1cae40c
+    last_write_checksum: sha1:6c0471e13995ac5f5beae9f46a910b030b10e6b1
+    pristine_git_object: 34ec5f071132edbbefe0e89dfee12202f4411dae
   docs/models/components/CreateDraftTransferRequest.md:
     id: e9aca3ff4906
     last_write_checksum: sha1:d48335d6483f594b5e5f906364187799ed58f5dc
@@ -352,10 +360,30 @@ trackedFiles:
     id: 1e92f8ca8120
     last_write_checksum: sha1:f558f1f1d094b2b7ce8d099b69aa29bfaf651ec2
     pristine_git_object: 7fc3d3cac7e1480a74cfacd51d9b2373a87f5d74
+  docs/models/components/DisputeEmbed.md:
+    id: 800ea1fef560
+    last_write_checksum: sha1:197e2c467cdcf7fc6bd14be677677ca38fc9f3f3
+    pristine_git_object: 49fbc5c537470dde09dad8ea6a0c7541e036b545
+  docs/models/components/DisputeSortResponseDueBefore.md:
+    id: 298a41b0fff0
+    last_write_checksum: sha1:3769564637a71be624fd80899fd72d85399ce816
+    pristine_git_object: 1987528f38fb9e3e7de856e295808b0d91c06c2e
+  docs/models/components/DisputeSortUpdatedAt.md:
+    id: 04fe104140db
+    last_write_checksum: sha1:eb3e959dd3654f1fc01863ef7516baf161bc1370
+    pristine_git_object: 22e092d11200d865a6455ab78799603a9c3aeadb
+  docs/models/components/DisputeStatus.md:
+    id: 49d6eaba0081
+    last_write_checksum: sha1:d9cc3ee0ceb902967bf12bed0646e92d86055ebd
+    pristine_git_object: d0cbcfc6703e87d68109b8aa327d7d5e4cfcda0e
   docs/models/components/Documentation.md:
     id: 4c310c190ff1
     last_write_checksum: sha1:a56fe19d7f893db521ca5dc23f213d75591c6624
     pristine_git_object: 7a0c883f7abb1cc63a9b7db51fa44134002b5fa7
+  docs/models/components/Download.md:
+    id: d6d56f556346
+    last_write_checksum: sha1:11f831d2ed414e1ff5501cc36acf2c8bfc8efe7e
+    pristine_git_object: 36d8e9fbba4e2817c726241a19a6c42b253c878d
   docs/models/components/DraftTransferParty.md:
     id: 1ad1e5494d6f
     last_write_checksum: sha1:bdaeddd5516ea1ae5770066b57baea2702870467
@@ -398,8 +426,8 @@ trackedFiles:
     pristine_git_object: 15f57b39e0ac50a0e1f0812ed883377ce5ad8aff
   docs/models/components/Embedded.md:
     id: 91d6d90c4157
-    last_write_checksum: sha1:4122a42ba4eead90c3e1932873d1c8809c4b6a20
-    pristine_git_object: c6b3491379a8da6b1214ce2184b06c8d5df902d5
+    last_write_checksum: sha1:cea316b09b0e10d74e5f0401ee370ea84ba91f59
+    pristine_git_object: 4607d7c2ffc69c4480e9616d497d0ff1f3d2d392
   docs/models/components/Entity.md:
     id: ab59313d2626
     last_write_checksum: sha1:a01c987dd6944115de56e915f154d210781d32ad
@@ -508,6 +536,38 @@ trackedFiles:
     id: 01839ad168d4
     last_write_checksum: sha1:474d60538e830ac13c9f3a7f5c3bfe0b4a94ea81
     pristine_git_object: 8c32cdd06964e8395c02a06903ba36a2fb0e6eb9
+  docs/models/components/EntityDisputeDefense.md:
+    id: 2f90f4368ebb
+    last_write_checksum: sha1:3bc802919762763abf4c4f10f65cac88195f74d0
+    pristine_git_object: e5336dba913ec71d2702c5e3971daf55102730fc
+  docs/models/components/EntityDisputeDefenseEvidence.md:
+    id: b1a59dc71bef
+    last_write_checksum: sha1:80a9e282f1fcb1c9ea452a41ff9d7d1bcf391d62
+    pristine_git_object: 67580d1d2b87dbb868ffab8ea04d3f1c8f27a50a
+  docs/models/components/EntityDisputeDefenseLinks.md:
+    id: e8d98952b249
+    last_write_checksum: sha1:99554ccef319596f100454cdb1841b9f4fed403f
+    pristine_git_object: 1f310d62b5bf72a76ed3e5887a33aaf9bdbf2ea8
+  docs/models/components/EntityDisputeDefenseStatus.md:
+    id: a46c9c3fc96b
+    last_write_checksum: sha1:eba6068d13c50fce1a02f50aa478c8587f9904d7
+    pristine_git_object: e209905d93e0486ac56bdb12fe4858d594ce527a
+  docs/models/components/EntityDisputeDefenseSubmitter.md:
+    id: 42e7188ff9a7
+    last_write_checksum: sha1:e415c74b54e4dfd9422f4f80f63f3e6405455014
+    pristine_git_object: 1ffa1bbbfa3b6dbc8059e66dcdb7dbf685df80f9
+  docs/models/components/EntityDisputeEmbedded.md:
+    id: 42fae8752059
+    last_write_checksum: sha1:2b9bbd11348d335d677886bcc434b1a1f3ab7d5a
+    pristine_git_object: fe6732a0ee09606d877c34a9a516d48c13d08a46
+  docs/models/components/EntityDisputeEmbeddedEvidence.md:
+    id: f247de3be376
+    last_write_checksum: sha1:74039d260e310d4e71403926fdde2a5a7ae79f8a
+    pristine_git_object: de4fe1a7faed906905b6dd7e86a9adafd30295fb
+  docs/models/components/EntityDisputeEmbeddedLinks.md:
+    id: "546363952848"
+    last_write_checksum: sha1:10cd14cbf94fc9e36e864ff8a2942bfbbbfe28a1
+    pristine_git_object: f3535efd84cb4275ab16eb10b6c3ce903e74464a
   docs/models/components/EntityDisputeLinks.md:
     id: 15b3ae046293
     last_write_checksum: sha1:371aef2df2c87dcb445e9e76157e83456ee1201f
@@ -516,6 +576,10 @@ trackedFiles:
     id: d259140c165e
     last_write_checksum: sha1:73440d6b45523330e8571489beab512b042f67a5
     pristine_git_object: 72ecdc09dd5189076b99f034857351f18a6db890
+  docs/models/components/EntityDisputeResolution.md:
+    id: 7e46fb7f4bf0
+    last_write_checksum: sha1:1f254d3ba1252ea2187255ca72a75d3c0a59e63a
+    pristine_git_object: 25139441aace2e799eefcb11bbf5064982e7f7f1
   docs/models/components/EntityDisputeStatus.md:
     id: 9c071de245c7
     last_write_checksum: sha1:8b7cced214a9218c2c294c4a0059f55ee07293f1
@@ -734,8 +798,12 @@ trackedFiles:
     pristine_git_object: 2b376d85f360385d6215f595e1bf4697407d974e
   docs/models/components/EntityWebhookEvent.md:
     id: 2670c4b4ead7
-    last_write_checksum: sha1:27726a7952f5d3f57dc4e461f58051005a3ba666
-    pristine_git_object: f4392f9660902522accf30991d2dc4ffc3b412b0
+    last_write_checksum: sha1:afbc5f0f876b03be572bc66e2b30b233cb3a5aa3
+    pristine_git_object: 47b83f5dec11c7252c76c4b3c665c6acda2c0d29
+  docs/models/components/EntityWebhookEventEmbedded.md:
+    id: a03256f0a09e
+    last_write_checksum: sha1:2f5873c12a1e89521cd98bca573e2ccb3dc6aee7
+    pristine_git_object: 13bb6782343e74be56fda89d7211e9f96b07407b
   docs/models/components/EntityWebhookEventLinks.md:
     id: 7d848d0f1d62
     last_write_checksum: sha1:7ddc495a9d01db2c6cbc13cca3e40d7ffb448024
@@ -748,6 +816,18 @@ trackedFiles:
     id: ae5a41d4a9b0
     last_write_checksum: sha1:f83a644f96b8910f4190f7d345651cf033af8bd2
     pristine_git_object: 347183988dac70f3beb4c520acc3fcab69ecbaa2
+  docs/models/components/Evidence.md:
+    id: 7dbcddea3c5c
+    last_write_checksum: sha1:64cfe14c7ef1aad21fe4361cdcc2f1debd06a5e1
+    pristine_git_object: 798df0eac6c05d4374a1fb5cb1c5ebc3dfe62f5b
+  docs/models/components/EvidenceType.md:
+    id: 3a65d4c50bf5
+    last_write_checksum: sha1:afd99f377cd2bccb49eb913f29dd70ce87d506b3
+    pristine_git_object: e5fb6455536be7cef1614d90935df642ffcfae38
+  docs/models/components/EvidenceTypeResponse.md:
+    id: 4cbbf335b3db
+    last_write_checksum: sha1:ecfcfe5b32589daf2b3f89d358da6541733cee81
+    pristine_git_object: fa40e2c5efa126e4c738517ab3eaff5af0a38cab
   docs/models/components/ExternalReference.md:
     id: "162942950033"
     last_write_checksum: sha1:8447a02c75cd159bc453f9499b4b8c9afa9baf5f
@@ -756,6 +836,10 @@ trackedFiles:
     id: cca5d6eb90f2
     last_write_checksum: sha1:aee8b9ff9f84efcb72cebbc1c727e4421aba1a9c
     pristine_git_object: d587ba820f5b4d389d6ccd4858d0311d378a8407
+  docs/models/components/FilePurpose.md:
+    id: 2cf379e9ecd5
+    last_write_checksum: sha1:b80d56ca58cc1cdb3a36fbb6e6b2d50b4ebd6bf5
+    pristine_git_object: 9de6c8a73953d5a134012e9b704c9d0ac6e48352
   docs/models/components/Giftcard.md:
     id: e4897454d0d2
     last_write_checksum: sha1:ea712534358db47030b79830568c72a4055179ab
@@ -798,8 +882,8 @@ trackedFiles:
     pristine_git_object: febfc09e1a91996d25a5173b5b4161228112bdcd
   docs/models/components/Links.md:
     id: 325b8ecbf6d3
-    last_write_checksum: sha1:064eec17e701065fcb5fd445fa6fbeb42cb75f85
-    pristine_git_object: 54688cee0228ab1054b0cf109aae4dc1d595df0d
+    last_write_checksum: sha1:b6247ff9486a36c3b0832c1907e627b9034fa86a
+    pristine_git_object: 7bb7f6b5c861ca505845dd267df55fa44f53365e
   docs/models/components/ListBusinessAccountResponse.md:
     id: 02906887553e
     last_write_checksum: sha1:cdbb60fb6ca810adef9460014d96a754ea2b482b
@@ -830,8 +914,16 @@ trackedFiles:
     pristine_git_object: 37ddae1445ba4a3874931d5a8fd6a209fdd46e97
   docs/models/components/ListEntityBalance.md:
     id: 7921d1d8f9e0
-    last_write_checksum: sha1:8412f8f36c5beadf98a1e6370e5da6d7fc24b956
-    pristine_git_object: 5cc11b1c684b6e3611c0a0ecc0959df06ee8e1ec
+    last_write_checksum: sha1:e9d4e0de32761c4a0bf615811affb350771973f9
+    pristine_git_object: 5857a501c506947030b426e891415cff7bd16a6f
+  docs/models/components/ListEntityBalanceLinks.md:
+    id: e57bc5a816ef
+    last_write_checksum: sha1:cdcc328cf04386dbf703a800db301960263272f6
+    pristine_git_object: dc5a090587a31c0aef3bffa4410b53e9698bd577
+  docs/models/components/ListEntityBalanceStatus.md:
+    id: fb734a1ff09e
+    last_write_checksum: sha1:b8f218d9135f10d4d9ea798afc08bc7ea31d3c31
+    pristine_git_object: 8fa7f3c5f02643b0ac917375dab3a1d88faabb36
   docs/models/components/ListEntityChargeback.md:
     id: 27ee25a60d75
     last_write_checksum: sha1:1f642593b1255329885b6aca3e3e8a9d3c636217
@@ -844,6 +936,50 @@ trackedFiles:
     id: 1da138b65bc7
     last_write_checksum: sha1:bfd5ded5361d8b911f6e9b58bd89f170ca9aef5e
     pristine_git_object: 0298ae5250ceb3f59ac35e9a6422aa7b72bbd9e1
+  docs/models/components/ListEntityDispute.md:
+    id: 365bea1e27a0
+    last_write_checksum: sha1:ba3063bcd7e62753a1ce3944b9a9746e66f864cf
+    pristine_git_object: 578f555e0619e679f0ad370c909f65eecf2684a9
+  docs/models/components/ListEntityDisputeDefense.md:
+    id: 2e01417676e4
+    last_write_checksum: sha1:8d9fac8ea183b080e13da51a27f5a5a2425f962c
+    pristine_git_object: b46eb8ab234346bda908a465c40428a880d3666b
+  docs/models/components/ListEntityDisputeDefenseLinks.md:
+    id: 3d45326065c0
+    last_write_checksum: sha1:d80680a096162f33f153ff22e583d8d4af783e9b
+    pristine_git_object: 8bd350fce2f6ef79b0dea423dee214a2ea9bca21
+  docs/models/components/ListEntityDisputeDefenseStatus.md:
+    id: 69ac4e0e6321
+    last_write_checksum: sha1:7fca054c3be92e938fc9dc6682904529ca8b1e6d
+    pristine_git_object: cc654812394df5e698237e16ab32435aacdf2173
+  docs/models/components/ListEntityDisputeLinks.md:
+    id: ce26d42221e4
+    last_write_checksum: sha1:437b824938ffab796117ac65dab5c53495aa023f
+    pristine_git_object: 60a403ea2d9d7eda9072cbc813e8f7ed327f4379
+  docs/models/components/ListEntityDisputeReason.md:
+    id: f0f7dd5770a2
+    last_write_checksum: sha1:82269175939fb200ac36f9cbc55861e31cfb55d8
+    pristine_git_object: 8bf54b31506a2d9de6bf700bf884cf59e2314adb
+  docs/models/components/ListEntityDisputeStatus.md:
+    id: 3f398e7dfafe
+    last_write_checksum: sha1:a7c947a1281fa68ac211bd9e9cca687413aeaa54
+    pristine_git_object: a37162da120d4b5fad4873850ddebb9612adfa9b
+  docs/models/components/ListEntityFile.md:
+    id: b3c2aeed1c34
+    last_write_checksum: sha1:d6828bd96908dc19f41a8fec9b843ec7f3cddbb4
+    pristine_git_object: 33bb4d989f9a282a52390d31f93b15c7ea60ffe7
+  docs/models/components/ListEntityFileLinks.md:
+    id: ad78a96253b1
+    last_write_checksum: sha1:9830f71ca32b5a8d909b33e6a5af03fa444c741d
+    pristine_git_object: 57465f74a6f0b7b8be6aef9c8be5b4086ca4821c
+  docs/models/components/ListEntityFilePurpose.md:
+    id: f7bb0852a105
+    last_write_checksum: sha1:e7ba0cd3fb49f90a17a3a9bffb665a83a49491a7
+    pristine_git_object: 8b652b08ab308896e1825e1f79f3d3930f0a47eb
+  docs/models/components/ListEntityFileStatus.md:
+    id: 6c04e58bdb2b
+    last_write_checksum: sha1:3f761ba596c8cbee988ee5ead4c3dd7867892eb9
+    pristine_git_object: 8b38d0ef54bd9ba7a22bff1bf9519aafdc77b736
   docs/models/components/ListEntityInvoice.md:
     id: e24f80b862e7
     last_write_checksum: sha1:42701daa32fb0fb82c85071aacf1c997006f5a1d
@@ -1110,12 +1246,16 @@ trackedFiles:
     pristine_git_object: 1ab225b0d753f353ad1d82e0b8c503ea536d74b6
   docs/models/components/ListSettlementChargebackResponse.md:
     id: fd007d222a45
-    last_write_checksum: sha1:fea5b73fdc0697717d9f998e0b2495a4023961c8
-    pristine_git_object: c43c2cd6a1cb0f61fe1b19bb29678b569ac280da
+    last_write_checksum: sha1:545d17cdb8cd7eda67b48d9b838375f1b5c4e9ba
+    pristine_git_object: d31a3f1e1c02d586dd1917d7e5db8495bb972e13
   docs/models/components/ListSettlementChargebackResponseLinks.md:
     id: 15b375841554
     last_write_checksum: sha1:9f15c758d9a6c37a8fe1623b97a92791626b80b5
     pristine_git_object: 2a84a7cc974627bef5438b822f0e455d4c20641d
+  docs/models/components/ListSettlementChargebackResponseReason.md:
+    id: ddf243836ed1
+    last_write_checksum: sha1:c3491634613861de7b5618bb740ea2aaa64f2a54
+    pristine_git_object: b4591a2e3ed5dae6b6ab17ff0cf70db5715a1cf2
   docs/models/components/ListSettlementChargebackResponseSettlementAmount.md:
     id: f04c4098bbcf
     last_write_checksum: sha1:5eff4014e23711a3190f2704cd8b9ab75ae92444
@@ -1304,6 +1444,10 @@ trackedFiles:
     id: dceba202f55c
     last_write_checksum: sha1:831e254175597641c22da34bc5ac71bef0092870
     pristine_git_object: 8b7467957de371dbe6652aba5e54eb112d40654a
+  docs/models/components/Outcome.md:
+    id: 67359ac2e954
+    last_write_checksum: sha1:fe3dd28dc99d0661928c08a7d3f1c2f80dde7af8
+    pristine_git_object: 89c5e766a06a646e1e73ca07c9a0656df58e23a7
   docs/models/components/Owner.md:
     id: 9524038396b5
     last_write_checksum: sha1:f356f210072fd28d3a7cbc033ace3de7cdf811ee
@@ -1530,8 +1674,8 @@ trackedFiles:
     pristine_git_object: 8bff4140bda1353954d0c54d88c6cfa93f94dce3
   docs/models/components/Reason.md:
     id: 00723822ec14
-    last_write_checksum: sha1:69fd26e0eacdd9a6602cef36c5a24bae824ac879
-    pristine_git_object: f503fbc580706b880f2928d18665e4526c5b0eb8
+    last_write_checksum: sha1:596ca9b14c9283063364e1ab165f7740815d9c86
+    pristine_git_object: 16df90363a1562b2d5e8e026efe21067fe67e662
   docs/models/components/RecurringLineItem.md:
     id: 1951085b4a15
     last_write_checksum: sha1:042547f0638656bbd30feef7144040f4deec46f3
@@ -1550,8 +1694,12 @@ trackedFiles:
     pristine_git_object: 8fa6aae72dbd2b47a9df352be77e8a62cd3bf9ea
   docs/models/components/RefundRequestSource.md:
     id: 5b3137fa815c
-    last_write_checksum: sha1:23ac2c549d7e7342a69d6dd95654a0300bb0a568
-    pristine_git_object: c2bcd4d21a3a37ca4c1bcbae961ff4ac0cc8988e
+    last_write_checksum: sha1:68cc02b4a9b0fb222856fb273cfc0bbbf67c7725
+    pristine_git_object: 5535c3fbaf561cee33a36ccb0488db57bd7ab7fc
+  docs/models/components/RefundRequestType.md:
+    id: 39e6c5305173
+    last_write_checksum: sha1:ae3f19668a8e75b1bfdcb7f463e4114b54ce4776
+    pristine_git_object: f361bd53aedd349f5ebc1cf1f17eb85599199a45
   docs/models/components/RefundResponse.md:
     id: 85f093c3cfab
     last_write_checksum: sha1:00ced346f84ba1927d5eafd632c4c7a813f7abbe
@@ -1600,6 +1748,10 @@ trackedFiles:
     id: 5c6eb1350447
     last_write_checksum: sha1:ca8a0288d4c5a6414424804ed3dad733dc854800
     pristine_git_object: ff8523bdd69f505aa89f4e918602827783ce504a
+  docs/models/components/ResolutionType.md:
+    id: db692b8589fa
+    last_write_checksum: sha1:62df07ee5d0045e96c0ee477049917d9a5d55f67
+    pristine_git_object: 3c04f94d235a4bbf0616e15f1e3677565f13009b
   docs/models/components/Revenue.md:
     id: 6f5de6355be4
     last_write_checksum: sha1:7f61c4c98ab446f5b71930e5fe8bb8d106047e2b
@@ -1906,8 +2058,8 @@ trackedFiles:
     pristine_git_object: 53a6162e86161962fe61d127f01c8a3228e53264
   docs/models/components/Status.md:
     id: dd05f949cb61
-    last_write_checksum: sha1:d551234749289f35063b9c5a22adb46443076bee
-    pristine_git_object: 61f680ec33510c64935ffb4df50b156c652e30db
+    last_write_checksum: sha1:d2feac1699ac597bbff3066f1a951b9af6c955bb
+    pristine_git_object: 73ced2fa85d5adb8456581d100973505bd1309c9
   docs/models/components/StatusHistoryEntryResponse.md:
     id: 826fec160580
     last_write_checksum: sha1:65b0e14be35c9330c9a9d37496999aae38c1b065
@@ -1952,6 +2104,10 @@ trackedFiles:
     id: 7860dc288ddd
     last_write_checksum: sha1:3b6bf028b3c2b4bafe5e0a6a6dd6c1adba61a8aa
     pristine_git_object: fb363ad4c54fc0804788ddbf47b0297e001dd1a6
+  docs/models/components/Submitter.md:
+    id: 7e21a9fefda8
+    last_write_checksum: sha1:723810de2b0f3e7beff48b8e447530d36edd77da
+    pristine_git_object: 4e742ae627a246a6b9dd1f99168099331574140f
   docs/models/components/SubscriptionMethod.md:
     id: 9ea6f4f5300c
     last_write_checksum: sha1:4b790c2cfbc53afa3de1cf12469c48447e8ba1e7
@@ -2078,8 +2234,8 @@ trackedFiles:
     pristine_git_object: d150c5c2d1f25618f1101524538e32b77bd66dfd
   docs/models/components/Type.md:
     id: 8c0a5144d92e
-    last_write_checksum: sha1:0cd49e34c9e26d8f282aac89a87f5c5ba3ebe1c9
-    pristine_git_object: 2b6edcca2aab4d31016a6f9a52e01560584e6f85
+    last_write_checksum: sha1:da5b68b99ac4ea3d24d5d9230567e79553289810
+    pristine_git_object: 2b41b0ce3e86750a9cdef6d068db7a31d5566274
   docs/models/components/UnmatchedCreditTransferActionResponse.md:
     id: a92f4758542f
     last_write_checksum: sha1:013b037ae225294cdf27228cf651f26f7d1ed59d
@@ -2296,6 +2452,26 @@ trackedFiles:
     id: fdd144853bb6
     last_write_checksum: sha1:7b44d0510bc9a2abfac7a987ee6fd24392adb1c2
     pristine_git_object: 4bb9456586bad984d16836d86fcb349dc862bdc6
+  docs/models/operations/CreateDefenseRequest.md:
+    id: c8f1d6be6840
+    last_write_checksum: sha1:f78d7c30331d94474844ca77f54c6a94752e5d4a
+    pristine_git_object: 9bf4126344e8ef6c11f8614bf17fe2e90699ca65
+  docs/models/operations/CreateDefenseResponse.md:
+    id: 0035f3ce5ef1
+    last_write_checksum: sha1:76dc1b53108aaa711bfa64e8d7a6c76e1ddfbd97
+    pristine_git_object: e4f8284bca43b2b68bccdb6d59344a61698790c9
+  docs/models/operations/CreateDisputeResolutionRequest.md:
+    id: d82e2db8672d
+    last_write_checksum: sha1:9d3f391d286ef4eead6e6dbf23d015ddfa582da9
+    pristine_git_object: f7b6d8e1b03ed426b0a3e7ee3027b096e77e3d57
+  docs/models/operations/CreateDisputeResolutionRequestBody.md:
+    id: 60c5fdfe9cc9
+    last_write_checksum: sha1:b44f9716e972f064a3776ebc1b285582a6b81810
+    pristine_git_object: 064983cbb6bc7ef148f95cf31c5dd9e095a16f8a
+  docs/models/operations/CreateDisputeResolutionResponse.md:
+    id: 30aab4cb7512
+    last_write_checksum: sha1:8539c2e1e5cf93a78f2500fdf518ad4707e129bd
+    pristine_git_object: faa355cc4b17ad02fb13eebd6da1a3d1eed32550
   docs/models/operations/CreateDraftTransferRequest.md:
     id: 376b42c0f0fc
     last_write_checksum: sha1:3534b3ed92e67cecbf84be7bf74c0f85ae107333
@@ -2508,6 +2684,10 @@ trackedFiles:
     id: 134872b1e712
     last_write_checksum: sha1:ff608ea5d8b91c7162ddddd863d0570aa0343b06
     pristine_git_object: 92d01a172dd3bec1aedab1d51967a6fa681f5f34
+  docs/models/operations/File.md:
+    id: 355eea942956
+    last_write_checksum: sha1:7aa9b3170607afd17addc2fa393d3f109b20a717
+    pristine_git_object: 6b1a6a7d44f72b131f92f30136b704cb3acadcc1
   docs/models/operations/GetBalanceReportRequest.md:
     id: b2aed77609b9
     last_write_checksum: sha1:00a4cc025cccc81cdf4cf1491d94ac4467bab9ad
@@ -2608,6 +2788,22 @@ trackedFiles:
     id: 3cf627c8ae71
     last_write_checksum: sha1:3e87a88db3660f96d040380f03a8a3cd23bcf80f
     pristine_git_object: ab369aa1bdc0322401d1ad73475cc45d74e265df
+  docs/models/operations/GetDefenseRequest.md:
+    id: 5bbd69b11cc0
+    last_write_checksum: sha1:104296cef5f7393749356d77d62c5e691c780fc4
+    pristine_git_object: 62599251491bd825ef21b235110b01795c1e085c
+  docs/models/operations/GetDefenseResponse.md:
+    id: 76a5014a138d
+    last_write_checksum: sha1:2fc2cf877ad39e1c483a7eb59badc9905d8cbe40
+    pristine_git_object: 8f4b6bb561171d1a36ce65483bfc154581c3d299
+  docs/models/operations/GetDisputeRequest.md:
+    id: d68e97c9bd77
+    last_write_checksum: sha1:69eedf15059e9b0bfea69d3667a484451d2eacf0
+    pristine_git_object: 000f9cce11ac2cff3806b13b31127eed1d24eff3
+  docs/models/operations/GetDisputeResponse.md:
+    id: fdf083d7d811
+    last_write_checksum: sha1:9c7127f4b38dfa5e19cb9cfb951615b7f660d599
+    pristine_git_object: ce806f720a2052707529e133a07e1ab9cc3754e8
   docs/models/operations/GetDraftTransferRequest.md:
     id: e75ff45ba5d4
     last_write_checksum: sha1:f5928c757cd4238eb4d02f3ea415a364b18f3de7
@@ -2616,6 +2812,14 @@ trackedFiles:
     id: f847db22c261
     last_write_checksum: sha1:45f7fd11ace83e50996f74445d8ec0701e2ef317
     pristine_git_object: a2ce9d7348197c62f52c4fc1731f27b145510788
+  docs/models/operations/GetFileRequest.md:
+    id: f0e97a61cd47
+    last_write_checksum: sha1:f924b382cb3e22032a15f800c64b326da7405b5d
+    pristine_git_object: 454b6152f0a619123e9d6b5944f14545331d7a21
+  docs/models/operations/GetFileResponse.md:
+    id: 0970fe244a47
+    last_write_checksum: sha1:1f84ce76520181c4883a2f16c20adbc277004adb
+    pristine_git_object: e7f52176fd5ca7c957f51813077c2739e262e1c7
   docs/models/operations/GetInvoiceRequest.md:
     id: 2ebff2e93936
     last_write_checksum: sha1:8e2b60434b84058dc070b480dd3f224b4587391f
@@ -3132,6 +3336,38 @@ trackedFiles:
     id: e763b28ae39a
     last_write_checksum: sha1:e693ed7f2ea18c01576396a263eaf927090d5f0a
     pristine_git_object: cadd9a54a025ae6e5abdecfd65f195264764e094
+  docs/models/operations/ListDefensesEmbedded.md:
+    id: 1f4bce01160b
+    last_write_checksum: sha1:629428a33dcc3ec260759cf08dff988ac5d7016b
+    pristine_git_object: 89fac5e5f63beaeba5efb625a0b1a3646efe8214
+  docs/models/operations/ListDefensesRequest.md:
+    id: cf72722d2bfd
+    last_write_checksum: sha1:75af60a1744d226f87baaab39b858ad22c596223
+    pristine_git_object: 7456a31aa1e774fef04b53816642af0fc0f1c048
+  docs/models/operations/ListDefensesResponse.md:
+    id: fa1f3a345fa3
+    last_write_checksum: sha1:04675061a3b1f7500bc483d5f775c447c7472956
+    pristine_git_object: 6550c6249876be03187bec7a220f9df0bcc13402
+  docs/models/operations/ListDefensesResponseBody.md:
+    id: 127632bc82dc
+    last_write_checksum: sha1:504ec5e311ab61346089ec75802c03973654551b
+    pristine_git_object: 2c6d3002acf8e0433b9d765782ef9b7ec1dcafe4
+  docs/models/operations/ListDisputesEmbedded.md:
+    id: 04c751001855
+    last_write_checksum: sha1:bcaafd8dba2cfee12ac81fa6d1fb70971f8ad028
+    pristine_git_object: 61041b25f089fe97826b199a8a9e282a8e4c77a4
+  docs/models/operations/ListDisputesRequest.md:
+    id: 0a4f28998be9
+    last_write_checksum: sha1:be5003f30a878154e009bced1a0140a7306a0311
+    pristine_git_object: 972f4f07b1a6757f99fdbad825ced6c3c60df8e1
+  docs/models/operations/ListDisputesResponse.md:
+    id: 8c6c6538a1ee
+    last_write_checksum: sha1:d4a686b53414e21909fb7955591f222c7111fb27
+    pristine_git_object: ee879c8984f4b5f94de3efcf5ba3a94d5ab7a29c
+  docs/models/operations/ListDisputesResponseBody.md:
+    id: d647b59d88ed
+    last_write_checksum: sha1:4d8f308c68f75d10530a0ca6adf962a3180538e3
+    pristine_git_object: 00324a89a6223733dca67c66363dfe93b2166d5d
   docs/models/operations/ListDraftTransfersEmbedded.md:
     id: bcb76b2a94b9
     last_write_checksum: sha1:ecae66d93ba6ea181bbcf4dec6e11316e85e3615
@@ -3148,6 +3384,22 @@ trackedFiles:
     id: df2d6eace43b
     last_write_checksum: sha1:0b884f9239133c285705a9564b0a4797f23a4c53
     pristine_git_object: 57fafbbce693e90706850af1f530e89f8b3183de
+  docs/models/operations/ListFilesEmbedded.md:
+    id: bf633e5fc137
+    last_write_checksum: sha1:0f1ec4d375809782f29661fe5789d24e8f1f9cd1
+    pristine_git_object: 6740e5625525d859272830e715e0ccf0caa045df
+  docs/models/operations/ListFilesRequest.md:
+    id: 800d2005917b
+    last_write_checksum: sha1:95a3b0bc533008b8abf16ae4386e504f03b2cc4b
+    pristine_git_object: f67435f78067215ca77bc41b9f5777d24b929821
+  docs/models/operations/ListFilesResponse.md:
+    id: d7544ab8955a
+    last_write_checksum: sha1:3c04772ee094c7c9eac661c3e5373c52e1f17a8d
+    pristine_git_object: 19d48aa45f77a82463b0a6dacda693d322f454c1
+  docs/models/operations/ListFilesResponseBody.md:
+    id: c0a944d24ddd
+    last_write_checksum: sha1:037fb3b862a584b0c0af02b30eabe9ce3f155548
+    pristine_git_object: 66a66f3535bbdd092f5ae3f65e64fee2070b9ac4
   docs/models/operations/ListInvoicesEmbedded.md:
     id: e73f30379f31
     last_write_checksum: sha1:e2d8250ebe66aaf7f9bcb518fda90001f27f0b62
@@ -3200,6 +3452,22 @@ trackedFiles:
     id: a130ad9e9485
     last_write_checksum: sha1:91be0db1715204d36317b5b78c518922158932c9
     pristine_git_object: 30458f8fb291b6581e9b6b96eab84a994dfc29fe
+  docs/models/operations/ListPaymentDisputesEmbedded.md:
+    id: 25eb673ab51a
+    last_write_checksum: sha1:6bfadf468c06366e01554997bf42dc5d6f54afb7
+    pristine_git_object: 367979dd37b632a7a81ed0ef5cb15d4fd1948e77
+  docs/models/operations/ListPaymentDisputesRequest.md:
+    id: c092abfbce4f
+    last_write_checksum: sha1:4939d089b016991b0c61a37c481d95c42eb4c29b
+    pristine_git_object: 02d275b5db19bc34fda661a3952e7889d399efbc
+  docs/models/operations/ListPaymentDisputesResponse.md:
+    id: ec7afa542fad
+    last_write_checksum: sha1:e3c343ced59ceccd139323d50abcfddb2059a27c
+    pristine_git_object: c6cdf2824956a1030ff9080e3c4290172c7d0496
+  docs/models/operations/ListPaymentDisputesResponseBody.md:
+    id: daa93cf39f5b
+    last_write_checksum: sha1:3a35b3ad3243c1eba29cda3bded09995334dd268
+    pristine_git_object: c446970662a7b3ba8e49d0cc84d5fb132d2f26d5
   docs/models/operations/ListPaymentLinksEmbedded.md:
     id: 9df75c872650
     last_write_checksum: sha1:5bf895ab2e9daaed18932a6b271bc9a99f85006b
@@ -3784,6 +4052,18 @@ trackedFiles:
     id: a05dc527ee80
     last_write_checksum: sha1:d76790714ad13d4df502bc0fb37533621d42d066
     pristine_git_object: c014e48112ce574bd10deea2da5c51c49a7c4f06
+  docs/models/operations/UploadFileRequest.md:
+    id: 0dabcdb7819a
+    last_write_checksum: sha1:8cb3ad6f5caa13779606ac9724f28337c3d63011
+    pristine_git_object: 841bf70bdb486f866d5d513c235483caa132b790
+  docs/models/operations/UploadFileRequestBody.md:
+    id: 52ea881edbfa
+    last_write_checksum: sha1:b3762b6c27e48db6ad2f3fba7b4ba7d154f948ee
+    pristine_git_object: 3a5cc6b3f41fe15af0fddbb225ec10076b6e946b
+  docs/models/operations/UploadFileResponse.md:
+    id: 84a0c8c7f1ef
+    last_write_checksum: sha1:f726f4914199ffac49319721e6883826ccabe5c1
+    pristine_git_object: 5249388f3bc00ab027a1eef0a10d71868bb54712
   docs/models/operations/UserAgentTokens.md:
     id: 212db01e0e1a
     last_write_checksum: sha1:78197569e09ae32d15bf19bc7b978cbff91141ed
@@ -3840,10 +4120,18 @@ trackedFiles:
     id: a720b5755911
     last_write_checksum: sha1:b1e55b7ac0439bc0a496cca7feb35d8a5576b639
     pristine_git_object: 84eba79248ba916e439c4be2fbc68c54aa0cc8a4
+  docs/sdks/disputes/README.md:
+    id: 5b14d189cefd
+    last_write_checksum: sha1:169859718c5d158cc25e45ec0c2066ee9d7c3c25
+    pristine_git_object: fb15ac791c5882b220e82d1376f531ed9b7eb113
   docs/sdks/drafttransfers/README.md:
     id: 4ff4beedc26f
     last_write_checksum: sha1:4b8dd08df3bc242dd0162c52e8875db69a8cd30f
     pristine_git_object: 29fda58f06e4fc4ea13e3dc03f0dc0af67acc73f
+  docs/sdks/files/README.md:
+    id: e576d7a117f0
+    last_write_checksum: sha1:7c8f60a66df435e522491c3bc0d9e786bc30cfbe
+    pristine_git_object: c4c2b22a45346f1f83daceb70b46a6dea7cd53e9
   docs/sdks/invoices/README.md:
     id: a3f76a06eded
     last_write_checksum: sha1:b19bf40cc436c8e7017b3c2b1b975f7eacd584b5
@@ -3890,8 +4178,8 @@ trackedFiles:
     pristine_git_object: 26f33c3539c69cf4e5390b21be6713122255b639
   docs/sdks/refunds/README.md:
     id: 451a9838a921
-    last_write_checksum: sha1:efe50b6c97be7d2cd230b8bed5130469a1cff176
-    pristine_git_object: 4c6ed7c3bc31d9261e61d87f2ac82e1e00b8219b
+    last_write_checksum: sha1:c50001f195878d09eb20c8632d4e88e9c9b7cff2
+    pristine_git_object: 2a9fe8d1d31cdb0a9e98a879e8d5a4661ad15108
   docs/sdks/reports/README.md:
     id: 66bfd66f1efc
     last_write_checksum: sha1:0f5b917781b1cc3301cd49a5c8c3beaab3027919
@@ -3942,8 +4230,8 @@ trackedFiles:
     pristine_git_object: 3ae3069e2f3cb8ebb89f5fb2b39ac6c18732f4a4
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:dac7708285565a38860c015b9794a56c25bd8e39
-    pristine_git_object: 4aa9dfc8d540edaa955ab0d2860295eeaca2d104
+    last_write_checksum: sha1:b433566d8e726a46772c10d86873bf463dedb403
+    pristine_git_object: d0af7d96a60c6e9be2f50637295cd6f9914e7443
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -4002,8 +4290,8 @@ trackedFiles:
     pristine_git_object: fe16e26c3b4bc86d1379195402c616d0c97d7b2d
   src/main/java/com/mollie/mollie/AsyncClient.java:
     id: 18743ecace21
-    last_write_checksum: sha1:f3b50a4aab2cff888104d8f8fd3978ec907b28ff
-    pristine_git_object: e89a44ee9ae3cc7672754b0d2596883431283dc1
+    last_write_checksum: sha1:edb7864d71959451de51709431749db9ac4b776e
+    pristine_git_object: 78c22b7ed484655b235e2c4e137f5324e16ac769
   src/main/java/com/mollie/mollie/AsyncClientLinks.java:
     id: 34b67cfaf6da
     last_write_checksum: sha1:32a3be35d74179faf6b84b48deefb65ab82ffea7
@@ -4020,10 +4308,18 @@ trackedFiles:
     id: c0c2bc01639b
     last_write_checksum: sha1:8b4e9ae16883313c93ea2a9478af1edd1ca28221
     pristine_git_object: ad81399206b8b969590a54cf4259429bbca04a7d
+  src/main/java/com/mollie/mollie/AsyncDisputes.java:
+    id: a932877f720a
+    last_write_checksum: sha1:0eee6aee9945515e0f8fa55753ca928b9a0995a9
+    pristine_git_object: c1ce10fe5fc4dac12415d3e86b3fedf393209956
   src/main/java/com/mollie/mollie/AsyncDraftTransfers.java:
     id: bb3d20c60d40
     last_write_checksum: sha1:0405eb451126f162bcb26fa55c1f07a94dafc838
     pristine_git_object: 71298b0c651e75fb7150f970220fd17417b49f5e
+  src/main/java/com/mollie/mollie/AsyncFiles.java:
+    id: 516ccfe882bc
+    last_write_checksum: sha1:5fe2ee7171ef1141d5c643126ae603d1c91103c4
+    pristine_git_object: 4002dc6ed98a043fe39cf976c75b800215bbed3a
   src/main/java/com/mollie/mollie/AsyncInvoices.java:
     id: 435be242d9d4
     last_write_checksum: sha1:a0911119dddabe89ff28ad75d34385c46c3654f4
@@ -4142,8 +4438,8 @@ trackedFiles:
     pristine_git_object: 515bef87a9a9019a40d2c6d67782aff380ddf545
   src/main/java/com/mollie/mollie/Client.java:
     id: 128e1459955c
-    last_write_checksum: sha1:877497cc272f834f14d5cbddffa8d25d5c0e7c66
-    pristine_git_object: d552b56d1d7b8da5eb08b4c973ae50b04d9d5032
+    last_write_checksum: sha1:b00e4a01078706eb0c3add7bac8d2f4b2a611b25
+    pristine_git_object: 0573e6391b160c150b7d8b8cf9861de1b56e3a5d
   src/main/java/com/mollie/mollie/ClientLinks.java:
     id: 860c373cfa3e
     last_write_checksum: sha1:c9cd68af49c40c8626f4cce58436e95b311329b2
@@ -4160,10 +4456,18 @@ trackedFiles:
     id: c612e30310db
     last_write_checksum: sha1:b25eb0b1d6a629dde076cc044d8593c9100808f8
     pristine_git_object: 678b13810ebbb8fb1ce87d87bc205f95d9d9b050
+  src/main/java/com/mollie/mollie/Disputes.java:
+    id: 9263358dcdba
+    last_write_checksum: sha1:203600f039fcc025ff2b12551816ddffcf2747aa
+    pristine_git_object: 1de6a3b5c791fd81cf268f9a015aa7f2a023fab5
   src/main/java/com/mollie/mollie/DraftTransfers.java:
     id: 95599902b698
     last_write_checksum: sha1:b2dc71dbb0907fe7c86ff2c0e58717fc3ba093a3
     pristine_git_object: d21e80560facbee58724c4b7f073466bad248746
+  src/main/java/com/mollie/mollie/Files.java:
+    id: d55060327a98
+    last_write_checksum: sha1:342f95ef2be592c631eb5b8ec4d688e9eb428c18
+    pristine_git_object: c16122c0d0ea03f65886918b30fc61f8c2dff247
   src/main/java/com/mollie/mollie/Invoices.java:
     id: 3e39052d2c9a
     last_write_checksum: sha1:dadea8c3bb51f6c33d8c52fadc32195c095b5517
@@ -4218,8 +4522,8 @@ trackedFiles:
     pristine_git_object: bbdd0ca0df9bb841a2063c94b0ac0cfc1f3c931e
   src/main/java/com/mollie/mollie/SDKConfiguration.java:
     id: 5a675f523c87
-    last_write_checksum: sha1:33feb8f7fdb83b55777676682bd5b4a07064bfc6
-    pristine_git_object: 74b7a3513fb9c3d00c0b78049ef1c070e30209e1
+    last_write_checksum: sha1:beac1d461e863a5123caba046f9c2983e3818272
+    pristine_git_object: da5b953de449e98262e421192473b5c069ec42db
   src/main/java/com/mollie/mollie/SalesInvoices.java:
     id: f96827f8f3ec
     last_write_checksum: sha1:403101f4f32fb2dae3266a265a5a4aef5dcff0d1
@@ -4500,6 +4804,14 @@ trackedFiles:
     id: dac47bfe0a88
     last_write_checksum: sha1:00ac8ac2108901f625013ca8b0af884f4b72e074
     pristine_git_object: b505507b67eaddcef30747f62e84683fbc62a2d1
+  src/main/java/com/mollie/mollie/models/components/CreateDefenseRequest.java:
+    id: de005ce6e436
+    last_write_checksum: sha1:ac604816f5d3f87d183152ff0a324dcca5816f40
+    pristine_git_object: ea98e0a43fa9ca365e1992331eb7a81ae3707b14
+  src/main/java/com/mollie/mollie/models/components/CreateDefenseRequestEvidence.java:
+    id: 51b435a0b983
+    last_write_checksum: sha1:3f1982ab7231578a5e8b9029867e99824f9e4616
+    pristine_git_object: 1f9206a9d08fcd23e90f32f75c73e82bebc1545a
   src/main/java/com/mollie/mollie/models/components/CreateDraftTransferRequest.java:
     id: beba5c60ff4c
     last_write_checksum: sha1:438d1af673d3db9239d4d3683871c602828ae43a
@@ -4568,10 +4880,30 @@ trackedFiles:
     id: 646f0b019002
     last_write_checksum: sha1:b40cdeb616255ac6f7a17aa87ed90b445d31967f
     pristine_git_object: af7df39737552240d62ea62d8fad87428a7a5174
+  src/main/java/com/mollie/mollie/models/components/DisputeEmbed.java:
+    id: 1ae3950d166b
+    last_write_checksum: sha1:f9224d5916a158c03632b1f3a82bfc8a117d854d
+    pristine_git_object: 1f3602a31659704ccf2ba48f502b40214d170765
+  src/main/java/com/mollie/mollie/models/components/DisputeSortResponseDueBefore.java:
+    id: ce8a58f9f869
+    last_write_checksum: sha1:10562d3a17efc89521abe849a50f97bffa70cb4d
+    pristine_git_object: a14fc409953e0abd28e3dad1b3529c7ed4874614
+  src/main/java/com/mollie/mollie/models/components/DisputeSortUpdatedAt.java:
+    id: 3ff29c05e636
+    last_write_checksum: sha1:9b7b3f47190f66a6fb9171d9364c4750fe3b84f8
+    pristine_git_object: 6be00a23abbca9980b5e5e766205fd0b57ebfff2
+  src/main/java/com/mollie/mollie/models/components/DisputeStatus.java:
+    id: 767d7da7076e
+    last_write_checksum: sha1:d8072317a76d0375d7b971f0680d447b1023690b
+    pristine_git_object: 9c7a36b37e56a744b4d1cdb2d3a72de7711d1782
   src/main/java/com/mollie/mollie/models/components/Documentation.java:
     id: bdafda9dbcb9
     last_write_checksum: sha1:da6399a511c9f9bf705c7c140255899b6bb0cd04
     pristine_git_object: bcb290f23b474312037026d613158d2f48e06904
+  src/main/java/com/mollie/mollie/models/components/Download.java:
+    id: db7cab879091
+    last_write_checksum: sha1:0c3389c26d182ca6a94b1e58b787aec2dba8636e
+    pristine_git_object: 4db1dfeea75cb550ef61625ebc6fe649cce243c4
   src/main/java/com/mollie/mollie/models/components/DraftTransferParty.java:
     id: 6d5e9d7d68cd
     last_write_checksum: sha1:a834d56c2818aea6b67dd9e77522c16a15d13587
@@ -4614,8 +4946,8 @@ trackedFiles:
     pristine_git_object: deb1b2c2d14d2ada96a95ececa0761e0db3b3761
   src/main/java/com/mollie/mollie/models/components/Embedded.java:
     id: 23f31cf5c06f
-    last_write_checksum: sha1:67c96e993228aa620011c3e23b41a4ffb959fd9b
-    pristine_git_object: 05c447bfd4be325bc07e329daea33f4f32415cbb
+    last_write_checksum: sha1:6a3fc61cc1929e14b7e74aa9004227a06796f9f8
+    pristine_git_object: d1ba3e7eb256cb1f7e312b560c67a5c99827882c
   src/main/java/com/mollie/mollie/models/components/Entity.java:
     id: 24cbc47eaa91
     last_write_checksum: sha1:c0c517ba5a50085a8e06f06ca18aad1eadfbae81
@@ -4724,6 +5056,38 @@ trackedFiles:
     id: 166804a46193
     last_write_checksum: sha1:9fb445677e887d754b038ea591e8a0140c7208bf
     pristine_git_object: f1ffb3408ed6f362360205afcb822802464b9b08
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeDefense.java:
+    id: ab3d70ca751c
+    last_write_checksum: sha1:62f5000bb3aeed376a4789f8f714e7299ce56d7e
+    pristine_git_object: 80c4bc0e4513e745f4943a5af66dd65ed7258f3f
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeDefenseEvidence.java:
+    id: 4c62aee5f6e8
+    last_write_checksum: sha1:f666d54be3c2a3f028b1a71e2c8645c90010064c
+    pristine_git_object: a2e0eb2b2b1f3bf66d15f88ae32d52b6634f6c20
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeDefenseLinks.java:
+    id: 55a5e3d9f239
+    last_write_checksum: sha1:38fdda96ce3aa7e59cdf9afe90f98865880e4893
+    pristine_git_object: b90b41ba0e03b3cca76bbc63d26cbe116a7a14a8
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeDefenseStatus.java:
+    id: b94ac1a87c7e
+    last_write_checksum: sha1:bf5749c443d84a8acf4c37efb189eae7d258df68
+    pristine_git_object: 0d4957d206c44dd46a459f745ada2425e1c9e665
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeDefenseSubmitter.java:
+    id: a938a83d53fa
+    last_write_checksum: sha1:f6f5a1ecc3a872d1b3f1e600c74309b1f1cb1e18
+    pristine_git_object: 591f3331694ce3f8483e11630227fc9fc74b6e46
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeEmbedded.java:
+    id: 3ad1a76ac694
+    last_write_checksum: sha1:d04f7d3b28aef84df34654a13af11cb78b2d8921
+    pristine_git_object: eca21a4cbbb5bd4b1884c939b92d169ec7c3ffc4
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeEmbeddedEvidence.java:
+    id: 6e3038e8ca7e
+    last_write_checksum: sha1:36ff455ca648f37272d0ed29aa1aa60e0665d87a
+    pristine_git_object: 183d499bdfa97601abebfdb3c2063a522ea941f5
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeEmbeddedLinks.java:
+    id: 458bdd96b9c6
+    last_write_checksum: sha1:74596b774754efa41e8bc5fb36d0dae4cdbc3c4c
+    pristine_git_object: f61b458d8b5cb4a7781f51fe730e880adc5dc26d
   src/main/java/com/mollie/mollie/models/components/EntityDisputeLinks.java:
     id: 65a9b618f25a
     last_write_checksum: sha1:b5662e1b411ee1f329aa747d53c420e1febee722
@@ -4732,6 +5096,10 @@ trackedFiles:
     id: b8dceeabc9bb
     last_write_checksum: sha1:61bf49065df2f190ca9487f917cd822c926e6384
     pristine_git_object: d46253a098c47d277ac8ed310bbc4ff6d1080ebc
+  src/main/java/com/mollie/mollie/models/components/EntityDisputeResolution.java:
+    id: cf56c2469a9a
+    last_write_checksum: sha1:68f5673200c5268ddea3280d31004a386371400d
+    pristine_git_object: a0e695489daf89e4ac4623c97c394acc193c1b9a
   src/main/java/com/mollie/mollie/models/components/EntityDisputeStatus.java:
     id: 85582a781c26
     last_write_checksum: sha1:829325fda3d8073e58b49e4b5468675284bd7ead
@@ -4950,8 +5318,12 @@ trackedFiles:
     pristine_git_object: ec4d69647e6d05b3a2abaacf9933d831e0e21781
   src/main/java/com/mollie/mollie/models/components/EntityWebhookEvent.java:
     id: 2f48ae0375d6
-    last_write_checksum: sha1:651287dd1c31d3fed6e96cd1fea3f9603073802e
-    pristine_git_object: 2fc241899463ddcaa4c3fecefd5389f6bebbe70a
+    last_write_checksum: sha1:8f31ad2b71eb88d41a5b6bff712efac85f025990
+    pristine_git_object: 8f68bbe233b6b4f843b6ae4f2e7e41aaa0f9a9bd
+  src/main/java/com/mollie/mollie/models/components/EntityWebhookEventEmbedded.java:
+    id: b95228a1bbbb
+    last_write_checksum: sha1:f731051a194aa89566fd035c0624fca93f38f670
+    pristine_git_object: 90827b29669abcbcd1970350855f98142c81c677
   src/main/java/com/mollie/mollie/models/components/EntityWebhookEventLinks.java:
     id: 3d294b35b5ba
     last_write_checksum: sha1:55faaea60281e08307f2389bff2f0c53664fcc89
@@ -4964,6 +5336,18 @@ trackedFiles:
     id: 8fa396f06f25
     last_write_checksum: sha1:6f72dc96b36ceb37f55d02a66397c4e46154801c
     pristine_git_object: 2ed9ce8ec9cec20e91f1d6697cd4c9ed1353c899
+  src/main/java/com/mollie/mollie/models/components/Evidence.java:
+    id: a2bc4a0dc43c
+    last_write_checksum: sha1:5e5ced048033ec076d7223ca942db22fff94b3d4
+    pristine_git_object: 8509c10c97ca418986eed2e2ef30e5d806d1f46b
+  src/main/java/com/mollie/mollie/models/components/EvidenceType.java:
+    id: 08b7e6975c68
+    last_write_checksum: sha1:d011ee2d867ba6516b8473a1c2705c6dea68a3ad
+    pristine_git_object: a7743ed79a8c88c1de093ebfea2277f5afb7d2f6
+  src/main/java/com/mollie/mollie/models/components/EvidenceTypeResponse.java:
+    id: fbb6bd785395
+    last_write_checksum: sha1:2a4b8fa54a1681b82f1d71ce35557bc1637c642f
+    pristine_git_object: 9b326164de1e138b10f8ff9d8173ae0f91e9be0b
   src/main/java/com/mollie/mollie/models/components/ExternalReference.java:
     id: 1adb41d31dca
     last_write_checksum: sha1:ce9acd2fe5e5acd4a0b42abfcc6bf7750c9c9418
@@ -4972,6 +5356,10 @@ trackedFiles:
     id: c867dcbef404
     last_write_checksum: sha1:8d12c6760889fdad359a1811d7f7c1eea83425bb
     pristine_git_object: 9cc354637ae9c969b0d1c48e4e16a7a9db50e417
+  src/main/java/com/mollie/mollie/models/components/FilePurpose.java:
+    id: 442753db92ec
+    last_write_checksum: sha1:e72b689edbc6a16ae9fb8f72879911aafb40c038
+    pristine_git_object: 7e3f28d142017005e94177e04e92c09e1b6df729
   src/main/java/com/mollie/mollie/models/components/Giftcard.java:
     id: c7f6f59fd050
     last_write_checksum: sha1:0aa6a3deced06683ee9bd7a21d96d82d627541ec
@@ -5014,8 +5402,8 @@ trackedFiles:
     pristine_git_object: b2a2ad1419aff0edd0c2d45887b97db20a841c5b
   src/main/java/com/mollie/mollie/models/components/Links.java:
     id: 91cd57e06cab
-    last_write_checksum: sha1:113736a96df857715e1861883d6ad527e520c45b
-    pristine_git_object: 03be9f080b64beb566349a7b8b3039429c55eedc
+    last_write_checksum: sha1:49e7bac57f9f82f646fefabf0a06671159ee8578
+    pristine_git_object: a3e27707cb59e169a9c42eb51a5df7c04be9a745
   src/main/java/com/mollie/mollie/models/components/ListBusinessAccountResponse.java:
     id: 57309a2636af
     last_write_checksum: sha1:7c42b0c3921984f8e8210fc006fe9b9d0a2ee875
@@ -5046,8 +5434,16 @@ trackedFiles:
     pristine_git_object: 8a3c5480bb393c01fda4938a1cacc7198e685f54
   src/main/java/com/mollie/mollie/models/components/ListEntityBalance.java:
     id: 97dcd243dcf2
-    last_write_checksum: sha1:6691562b419673b2b3e3b8cef674d0b27ff97c38
-    pristine_git_object: 77691a9a52a078433c8a074930614a16b9bb2e1b
+    last_write_checksum: sha1:9347a7db24b6697b60d19e155461a08c6769ce84
+    pristine_git_object: 1e6ae4a170cc92ef7a00296b11cc090c74731d56
+  src/main/java/com/mollie/mollie/models/components/ListEntityBalanceLinks.java:
+    id: 40291e697bf5
+    last_write_checksum: sha1:2e9c4c8d448d0008a72e7f323d297d13873c02e0
+    pristine_git_object: bf103b387bdb5752ada591ef1fe7cd88d561e137
+  src/main/java/com/mollie/mollie/models/components/ListEntityBalanceStatus.java:
+    id: b68503a568c6
+    last_write_checksum: sha1:abd5b5afd9820cc41fcbb81712290369e210f648
+    pristine_git_object: b3d1074df446986a8eedfca286b0b8d69007ee58
   src/main/java/com/mollie/mollie/models/components/ListEntityChargeback.java:
     id: "269108384958"
     last_write_checksum: sha1:0434494e841d24bea6fe68ef624352964586e927
@@ -5060,6 +5456,50 @@ trackedFiles:
     id: 3b18bf30ea6c
     last_write_checksum: sha1:5fcbcdff32223ed7992b51053881cdb28ccb3c19
     pristine_git_object: 1d93b2c7ef3c70795961b2ee97a1b8332896426d
+  src/main/java/com/mollie/mollie/models/components/ListEntityDispute.java:
+    id: 22d58209fa62
+    last_write_checksum: sha1:fb6a4d51a2bf3f869336463ea86491e092f11d6a
+    pristine_git_object: 5a9c752347303dbc4c793038e75fb6898447e125
+  src/main/java/com/mollie/mollie/models/components/ListEntityDisputeDefense.java:
+    id: af3780ca4968
+    last_write_checksum: sha1:d72e528d1287907aaffc1d53dbd4d2c407ccb5d0
+    pristine_git_object: 4bf780426e95155099ac48b0643f666640f593db
+  src/main/java/com/mollie/mollie/models/components/ListEntityDisputeDefenseLinks.java:
+    id: e3729df48fa0
+    last_write_checksum: sha1:9f0fa9a53f01313fcf5097ec3d037e83f029fc24
+    pristine_git_object: 79f022bbd56b8badaaf513d61c4b1ef46f150797
+  src/main/java/com/mollie/mollie/models/components/ListEntityDisputeDefenseStatus.java:
+    id: 8c86af713eb5
+    last_write_checksum: sha1:ae217a898ceaab15874f654ed0ccb56bc3a69c30
+    pristine_git_object: c7243232e8ceafbbe454811a9eee8f065975323f
+  src/main/java/com/mollie/mollie/models/components/ListEntityDisputeLinks.java:
+    id: 81b57a7d0357
+    last_write_checksum: sha1:76d6592088871586694db35bdc6e7a16457e0ccf
+    pristine_git_object: f872799b0199faf758ff83f22f41364ce33a10ed
+  src/main/java/com/mollie/mollie/models/components/ListEntityDisputeReason.java:
+    id: 130314f59445
+    last_write_checksum: sha1:59e9bab9700b380069f8b02bb257f88a5a608a5f
+    pristine_git_object: 55c0cfc579b19165b7bc82aecda631335a469260
+  src/main/java/com/mollie/mollie/models/components/ListEntityDisputeStatus.java:
+    id: f099a8b51298
+    last_write_checksum: sha1:b0d70d53baf881036185bbd006ef63f93184b5ac
+    pristine_git_object: 3e6490dbe03e9f721394d33b7c1b0b2e965f0f3c
+  src/main/java/com/mollie/mollie/models/components/ListEntityFile.java:
+    id: 755d6b1edc56
+    last_write_checksum: sha1:38d73985117d7b0815aa3cc58fbaf3ddb84d14cb
+    pristine_git_object: 54d4cee282d8c8b2ba5061eead3f9322abedd90a
+  src/main/java/com/mollie/mollie/models/components/ListEntityFileLinks.java:
+    id: 4937f2eea315
+    last_write_checksum: sha1:8b484cbc442261a9adcfce64c0696243577bac09
+    pristine_git_object: c03859a755ffac543fb2d5964e246dea653062eb
+  src/main/java/com/mollie/mollie/models/components/ListEntityFilePurpose.java:
+    id: a7529f78e9f4
+    last_write_checksum: sha1:9fb7e16b2c6cef59bb2fe524b4d55cb3128199d9
+    pristine_git_object: a4cd4d4a8264aaba816b11c4642723129d7b9987
+  src/main/java/com/mollie/mollie/models/components/ListEntityFileStatus.java:
+    id: e00a9d3c5075
+    last_write_checksum: sha1:0ba4bccb5add00f3ad5532981f252de2b265aa86
+    pristine_git_object: 0eaf914157927612c8f1f45684371bb96667efdf
   src/main/java/com/mollie/mollie/models/components/ListEntityInvoice.java:
     id: 6c28f3807fb4
     last_write_checksum: sha1:97b039102f38722b26b2178f6361a235678db618
@@ -5326,12 +5766,16 @@ trackedFiles:
     pristine_git_object: 463846ca78e9eae7305f5b2c27166ca85cb794b7
   src/main/java/com/mollie/mollie/models/components/ListSettlementChargebackResponse.java:
     id: b459c589048c
-    last_write_checksum: sha1:6c0fbbc73dc4cedc9e29096b377316cad9be5b73
-    pristine_git_object: b4d1cb6204af0046e4de329bb3818f666053d444
+    last_write_checksum: sha1:98b726219e481e9ab00a5863317cf25482fbdb91
+    pristine_git_object: d94761d9923c01a8dffefeeaf517850c6fdad7ff
   src/main/java/com/mollie/mollie/models/components/ListSettlementChargebackResponseLinks.java:
     id: 352c588095d3
     last_write_checksum: sha1:80e59d2bae3e03f381fd9a73a984c9f3e38b5f28
     pristine_git_object: a9b8307e115143e38e92fa6dadcfc52ef6eaa928
+  src/main/java/com/mollie/mollie/models/components/ListSettlementChargebackResponseReason.java:
+    id: a2a62774c32b
+    last_write_checksum: sha1:b39a884ab1f475dc30ffe40103e9c363c9f34a11
+    pristine_git_object: 68bdf1d103c00e5c42e4c92eeb00f1ea7eca210b
   src/main/java/com/mollie/mollie/models/components/ListSettlementChargebackResponseSettlementAmount.java:
     id: f4cf91c86b50
     last_write_checksum: sha1:813fb9281b9ab0955fe898023556c47e7a36eb35
@@ -5520,6 +5964,10 @@ trackedFiles:
     id: 96389279156b
     last_write_checksum: sha1:25fb9e42050b6d0abf0f3cc284f0917c8612ca2e
     pristine_git_object: c7bcdde37a3d12024ead3b45614bf33db1982937
+  src/main/java/com/mollie/mollie/models/components/Outcome.java:
+    id: a3d566155b7a
+    last_write_checksum: sha1:6a93643a3820eed3161c7e3e89db9728e11c5ae3
+    pristine_git_object: d26a52f3d6938aa9eed04f4c74d03b8fc1a35f5e
   src/main/java/com/mollie/mollie/models/components/Owner.java:
     id: 4e2b7a357fce
     last_write_checksum: sha1:39d0dd77dddd471735a8dd163940e08a15da5a03
@@ -5746,8 +6194,8 @@ trackedFiles:
     pristine_git_object: 51f51a2b909ab4260319d73a2f1e8efe4feb29fb
   src/main/java/com/mollie/mollie/models/components/Reason.java:
     id: c48fb5742980
-    last_write_checksum: sha1:22ecdbccf468caed43f183f3af2140be4afcfb6d
-    pristine_git_object: ba0496908f7e871a45a5a9cbc34541d0fe2ae8ee
+    last_write_checksum: sha1:c2fb557d7962650543313e4964bf213e5042b75b
+    pristine_git_object: 9328b1b12138a081a94738302f1f4f28ae7f630d
   src/main/java/com/mollie/mollie/models/components/RecurringLineItem.java:
     id: c05f54845235
     last_write_checksum: sha1:e517af932f84e9294bfe85dfd25470d5768a317f
@@ -5766,8 +6214,12 @@ trackedFiles:
     pristine_git_object: 955a58f89d9e9f029f8e7508d4d3d92db6896ae7
   src/main/java/com/mollie/mollie/models/components/RefundRequestSource.java:
     id: f8a3ec16412d
-    last_write_checksum: sha1:c3a415a4c8a621104868a86f3ded5a3a76dca8ce
-    pristine_git_object: 1605be0406885c2556480eda10cbc6b4f108402f
+    last_write_checksum: sha1:68ce9db64ceae23512198180ff07634a8c449ac0
+    pristine_git_object: f03ac5e33c4ec2ed1650867de45feb42e34ed15c
+  src/main/java/com/mollie/mollie/models/components/RefundRequestType.java:
+    id: 5fa0f64c2acb
+    last_write_checksum: sha1:d7adc5d9c685147bf2c1af14fa716b4a220a63dd
+    pristine_git_object: 38b3672daa687ed2d98bbad7526ecfa49d43fe43
   src/main/java/com/mollie/mollie/models/components/RefundResponse.java:
     id: 6c406abd95e7
     last_write_checksum: sha1:8713fb277028b4d26015bdc89036ba5a3a258f3f
@@ -5816,6 +6268,10 @@ trackedFiles:
     id: 2bd27c33b7d4
     last_write_checksum: sha1:889f065bf002edbf8273993c6e76b71606b98bcc
     pristine_git_object: 11b5f9e35215fc64bf9a72b2032e121f811c1fd4
+  src/main/java/com/mollie/mollie/models/components/ResolutionType.java:
+    id: b4b40d856de7
+    last_write_checksum: sha1:13e130d9dcbe304ec7fd1f2c654528771ac25e96
+    pristine_git_object: c075bd4fa5f6ed21f17b1a8b7f11ec38bb45a8ae
   src/main/java/com/mollie/mollie/models/components/Revenue.java:
     id: 57d5c53cfcef
     last_write_checksum: sha1:00874f5107acd5730da4e7d8138eb2126e9d2aaf
@@ -6122,8 +6578,8 @@ trackedFiles:
     pristine_git_object: f7f95d5811a84b46ddd18fd7fe1abf9bb571d4f7
   src/main/java/com/mollie/mollie/models/components/Status.java:
     id: c559cb1365ae
-    last_write_checksum: sha1:0b92e9bf0bcf17bdaba0c40cb542ea2fb700f30e
-    pristine_git_object: c119779fbfcd4be05e83260714e4878e58450283
+    last_write_checksum: sha1:fb89d1e15cbf3afaa35b1f8998629bb6224ae92b
+    pristine_git_object: 664d5ca73e0e486aa500a729c083b23049acfdfe
   src/main/java/com/mollie/mollie/models/components/StatusHistoryEntryResponse.java:
     id: 4aeaa863edf3
     last_write_checksum: sha1:c3abac1cf25d63a4663d8e78b5b5bf6959f92099
@@ -6168,6 +6624,10 @@ trackedFiles:
     id: 95a144fa3561
     last_write_checksum: sha1:d75d47c6b06355d2cbd7b6ec6412a01b835d0379
     pristine_git_object: 8e19a41fba0c9ce969c7ac1a967441906cef6759
+  src/main/java/com/mollie/mollie/models/components/Submitter.java:
+    id: 6fd89abf5658
+    last_write_checksum: sha1:59868086aa1b9164cb32b4f46dddc01028de2e11
+    pristine_git_object: c3cce50d02592cdd009af0d8016c0f2bcc3908ee
   src/main/java/com/mollie/mollie/models/components/SubscriptionMethod.java:
     id: 7b79e3e2f213
     last_write_checksum: sha1:425c07ca51f16ec7d9faba2e298459551e68148c
@@ -6294,8 +6754,8 @@ trackedFiles:
     pristine_git_object: a2d30d11cda7c74288b0fedfce88e1f65925bfd8
   src/main/java/com/mollie/mollie/models/components/Type.java:
     id: 40d1d960e2e8
-    last_write_checksum: sha1:8f487afbe15c1217fbb78ad4f60121f7e3430c51
-    pristine_git_object: a157ba96400624e3c0179816683908781248d42b
+    last_write_checksum: sha1:e5813bea7d869f7ea35e182dccf27c2c737b1bf7
+    pristine_git_object: 826851fab2b2b980923b45a8e59c1c84fe3a4602
   src/main/java/com/mollie/mollie/models/components/UnmatchedCreditTransferActionResponse.java:
     id: 79b161b475c8
     last_write_checksum: sha1:66f38a23e2a81c12c5198389141b6b7c5fed6ac8
@@ -6572,6 +7032,34 @@ trackedFiles:
     id: a6c6398289c2
     last_write_checksum: sha1:fb4f3dcae89a2425e2237e683684023b05a64e0b
     pristine_git_object: db4c0b0fd9108ba68f017cf9c84c89c1061fa434
+  src/main/java/com/mollie/mollie/models/operations/CreateDefenseRequest.java:
+    id: 7d95e9dc3351
+    last_write_checksum: sha1:ca6bddcda0a9d566c835af08cf7f47598d6a1e77
+    pristine_git_object: d3fc26047dec182bcb2547dc8a89cb228cc0bff8
+  src/main/java/com/mollie/mollie/models/operations/CreateDefenseRequestBuilder.java:
+    id: 73712453c46c
+    last_write_checksum: sha1:ed9bce779b2ca14acc2b55d52a5ebc9682698a28
+    pristine_git_object: 27b21296ef1208c0a0e15548d5a1b69ad8994508
+  src/main/java/com/mollie/mollie/models/operations/CreateDefenseResponse.java:
+    id: a52ce732e080
+    last_write_checksum: sha1:296bfa8399fa20b6c72014b7a56b2aa6bda82108
+    pristine_git_object: f451d6a33b34550efb2a42ecf994b9c87c750f6b
+  src/main/java/com/mollie/mollie/models/operations/CreateDisputeResolutionRequest.java:
+    id: be07a2b49510
+    last_write_checksum: sha1:0f8e39379e8c6ab4c1ea336b74942f39b1c31531
+    pristine_git_object: b2a3750a05a7940fd035156e81f0cf84a5b2ce8b
+  src/main/java/com/mollie/mollie/models/operations/CreateDisputeResolutionRequestBody.java:
+    id: a262ae1fa496
+    last_write_checksum: sha1:9c9a3de750160d2e3341772b4c69f63f941bab9f
+    pristine_git_object: c618db85f01ebed48c11940ef4f281a3b2bc1c43
+  src/main/java/com/mollie/mollie/models/operations/CreateDisputeResolutionRequestBuilder.java:
+    id: 14896302df09
+    last_write_checksum: sha1:239b9e4d12c2481bb834f9fca33eab6189c929f7
+    pristine_git_object: 0b2c21afbcd41f72bb66f6387df75e84a6ed528f
+  src/main/java/com/mollie/mollie/models/operations/CreateDisputeResolutionResponse.java:
+    id: 04fdbb353382
+    last_write_checksum: sha1:396cfc4ff0a8adddcfb0aa2a706efe53299d4e1d
+    pristine_git_object: 03571545bf02c98e9119b3a568493700c86c2b1b
   src/main/java/com/mollie/mollie/models/operations/CreateDraftTransferRequest.java:
     id: 11ff70711672
     last_write_checksum: sha1:06cbc58a3be31519364b9b10580274c6322f0025
@@ -6872,6 +7360,10 @@ trackedFiles:
     id: ab9636c2fd41
     last_write_checksum: sha1:0dc81bb36d01b6f852530dac6a3a7e82be458727
     pristine_git_object: 94fb96d266b4c34a4deed76f1603af3e4380518c
+  src/main/java/com/mollie/mollie/models/operations/File.java:
+    id: c59abccbd6d3
+    last_write_checksum: sha1:18f0c5cdfb2faa6eb112100531316a6360db961d
+    pristine_git_object: 23f0497aa7bf9a88f2bec6bbbd2fcae5e1673690
   src/main/java/com/mollie/mollie/models/operations/GetBalanceReportRequest.java:
     id: 4daca22493d1
     last_write_checksum: sha1:126d6c74280937a71292658b24d68d09a179954f
@@ -7016,6 +7508,30 @@ trackedFiles:
     id: b00c3d596596
     last_write_checksum: sha1:99fb6b3388abb1c9ba560ca01bddf6b890b1ece9
     pristine_git_object: e9bd7bb3f21ddf399db61dee25d29e9c9d7e4b75
+  src/main/java/com/mollie/mollie/models/operations/GetDefenseRequest.java:
+    id: 151c9298468c
+    last_write_checksum: sha1:9bc940a24703a05703c7bc8cbee568811c493f05
+    pristine_git_object: e97f614cc2c67cfefc553e680b8d32f403ea8ae7
+  src/main/java/com/mollie/mollie/models/operations/GetDefenseRequestBuilder.java:
+    id: 6271150f3c56
+    last_write_checksum: sha1:52380ebf70e8445b882e5e7c21fa266342e79807
+    pristine_git_object: 6710719edb0e1370dd2b312c0302cd18bfa28318
+  src/main/java/com/mollie/mollie/models/operations/GetDefenseResponse.java:
+    id: fc4a172c6548
+    last_write_checksum: sha1:0f6e0076513da1b9f80bfb5080bfa811a18dffcb
+    pristine_git_object: 962cace4656d33ce5c5ea7161fcfc99e625947d1
+  src/main/java/com/mollie/mollie/models/operations/GetDisputeRequest.java:
+    id: 93b341c0204f
+    last_write_checksum: sha1:29d4d611fdd1f00f09873cd19e26ecec84ab83f0
+    pristine_git_object: 022d3d1753b9b2cfaa161858c8618efb33d81923
+  src/main/java/com/mollie/mollie/models/operations/GetDisputeRequestBuilder.java:
+    id: 2d793a4eaa7b
+    last_write_checksum: sha1:a9e5cc0f274c21d93cc1b8a9556fc75bb9fd0ef0
+    pristine_git_object: e33d52b4e68b23ee284885940559e3148bc0d278
+  src/main/java/com/mollie/mollie/models/operations/GetDisputeResponse.java:
+    id: d37a12031768
+    last_write_checksum: sha1:c93083ecba53f339c898352829dcd5f0e5207273
+    pristine_git_object: 5b2bd66b3b42cc24171e546530edbefab51476f1
   src/main/java/com/mollie/mollie/models/operations/GetDraftTransferRequest.java:
     id: 2f9882bbc84d
     last_write_checksum: sha1:e4c53c0e26ee9b4e1f3a211c61b6faea566c2397
@@ -7028,6 +7544,18 @@ trackedFiles:
     id: c6e5424cf05e
     last_write_checksum: sha1:0107ab779296b3955f211b08aebf499afe735609
     pristine_git_object: 6411773e6a5c7faa9af45c049b726627f9f0bcff
+  src/main/java/com/mollie/mollie/models/operations/GetFileRequest.java:
+    id: 1a62d3610d6c
+    last_write_checksum: sha1:6de0d9044399dab54dbf201bbc8d59cd1220659f
+    pristine_git_object: 4f17712e320d9b04c9bcdab2d8e1a40e8b5aebfc
+  src/main/java/com/mollie/mollie/models/operations/GetFileRequestBuilder.java:
+    id: f3a479a88875
+    last_write_checksum: sha1:9695c58b26b010ed10b08a5afc1ec1288011a8fa
+    pristine_git_object: fdc0ec522e6ad24b5918556c66a25030e999b30d
+  src/main/java/com/mollie/mollie/models/operations/GetFileResponse.java:
+    id: b6b00e2a29c7
+    last_write_checksum: sha1:bfab99c9b7a1229b1b0338f71367fe29d896553f
+    pristine_git_object: 0c2882eb937f58f53551ef7750be4f029ae5d47e
   src/main/java/com/mollie/mollie/models/operations/GetInvoiceRequest.java:
     id: 311bf98b01c6
     last_write_checksum: sha1:8bc9c4ce0de97b603d26377442c9e734b2098ae7
@@ -7708,6 +8236,46 @@ trackedFiles:
     id: fbfa2c460384
     last_write_checksum: sha1:3cf7c7baa62f2a1b018bea17c44b87487d6cf182
     pristine_git_object: fd28ace8449d28b1b22fc2c42c1bf38600232279
+  src/main/java/com/mollie/mollie/models/operations/ListDefensesEmbedded.java:
+    id: 4624edbba578
+    last_write_checksum: sha1:acad4fc8c3b39f3b9e1cb422cc2ed20e0d82a57a
+    pristine_git_object: 6dbce9da1d3b5f7b4c2c4a200322527585350bff
+  src/main/java/com/mollie/mollie/models/operations/ListDefensesRequest.java:
+    id: a496d77a2647
+    last_write_checksum: sha1:39cdefa40d386f67dac6905fbc45d6a645291346
+    pristine_git_object: 8b0bfbbe669b93a4fc3de73a0a261ddbba66c675
+  src/main/java/com/mollie/mollie/models/operations/ListDefensesRequestBuilder.java:
+    id: d6b04b615deb
+    last_write_checksum: sha1:f151e8ea25b629a3abf951ec421c3e13b0507600
+    pristine_git_object: 3de43c8084ecfcfb0770274ae397ebe5507e3b4d
+  src/main/java/com/mollie/mollie/models/operations/ListDefensesResponse.java:
+    id: b84635d9d319
+    last_write_checksum: sha1:bee432103ad2f6fb1106f0b2b58e9a3f3fff9da4
+    pristine_git_object: acd791950327f47ec46743483b07972650068618
+  src/main/java/com/mollie/mollie/models/operations/ListDefensesResponseBody.java:
+    id: 448c222f9fc5
+    last_write_checksum: sha1:4e3691e12d31d13d50c89be6f2d2301a9ac9a724
+    pristine_git_object: 2a89eceb7e996d8ef9f0fc453c9ce4789b23e90f
+  src/main/java/com/mollie/mollie/models/operations/ListDisputesEmbedded.java:
+    id: f024ddccc620
+    last_write_checksum: sha1:df894c779ec8174980a2d23582e37fc37305796a
+    pristine_git_object: 658708aa107806a91f1da1dc8f07b697e9f7be6b
+  src/main/java/com/mollie/mollie/models/operations/ListDisputesRequest.java:
+    id: ee14aebc61d1
+    last_write_checksum: sha1:5c99b2e1013d57d3cdc01c39f17c88d25c000139
+    pristine_git_object: ee21adad3d6c99cd977db834c7bdb229e9a1617c
+  src/main/java/com/mollie/mollie/models/operations/ListDisputesRequestBuilder.java:
+    id: 893f1fa04afd
+    last_write_checksum: sha1:ec99cdbc76651f626eee8a5e32fa62f3a447a14d
+    pristine_git_object: 3cdfd6eb80bce54f602951e52c68b8555404473d
+  src/main/java/com/mollie/mollie/models/operations/ListDisputesResponse.java:
+    id: ca9a7cc57203
+    last_write_checksum: sha1:40313284c59912fd4d4cfbc9858134b0cbc9d5f9
+    pristine_git_object: 665198f55d7281cf2e8aaa85bed19d5eaac07f16
+  src/main/java/com/mollie/mollie/models/operations/ListDisputesResponseBody.java:
+    id: 396ad0c6e0e0
+    last_write_checksum: sha1:993f0ac8155526ec1343bcb370c50f6d92190377
+    pristine_git_object: f1208e88b359a610e04bf3a3dff558cb39b54c50
   src/main/java/com/mollie/mollie/models/operations/ListDraftTransfersEmbedded.java:
     id: 0c4f35212a23
     last_write_checksum: sha1:c03df0f9ad250e15f78a6dd89ab3c41d4b37444f
@@ -7728,6 +8296,26 @@ trackedFiles:
     id: 3e976321d68e
     last_write_checksum: sha1:56c41d5b0c5e9da156ea26360247de39aa5eaf66
     pristine_git_object: 3bb17cd1df1b9f8894cc837a4a64833c52bb92c3
+  src/main/java/com/mollie/mollie/models/operations/ListFilesEmbedded.java:
+    id: 0a3464901ae3
+    last_write_checksum: sha1:546b0ab921f80c933c2f26bc31b01588395d57c0
+    pristine_git_object: ada85bd2ba2f2a2faecff9e02a7d1684403e1aa2
+  src/main/java/com/mollie/mollie/models/operations/ListFilesRequest.java:
+    id: 34a3264b873c
+    last_write_checksum: sha1:9f82c7448b328f8d1b1a9adf2b0d1d696c7e0c3e
+    pristine_git_object: f187c6ccab69f659336919d4d7933e74f88f8495
+  src/main/java/com/mollie/mollie/models/operations/ListFilesRequestBuilder.java:
+    id: 1b2debbe1708
+    last_write_checksum: sha1:0add04e71ce93cd29df818a2ec7fd59e04c31add
+    pristine_git_object: 3671971c3b312ad3ad116c33e1a5b19c481739e2
+  src/main/java/com/mollie/mollie/models/operations/ListFilesResponse.java:
+    id: f5ed27077309
+    last_write_checksum: sha1:6c4b4a1febdce591c6a2fdb19e15f140de932f3e
+    pristine_git_object: fdae411c0af9fe22221ef7e1184090b9af35d7ec
+  src/main/java/com/mollie/mollie/models/operations/ListFilesResponseBody.java:
+    id: e9b1e7d61c25
+    last_write_checksum: sha1:8272f6a277a577761ac022190fd713634fc6e673
+    pristine_git_object: deda83d5a8cc97a1db5afed837c31acab3e9f950
   src/main/java/com/mollie/mollie/models/operations/ListInvoicesEmbedded.java:
     id: 70940312f345
     last_write_checksum: sha1:e858f65ddd8b6d8bcb0b156e0041c50d57d788b5
@@ -7792,6 +8380,26 @@ trackedFiles:
     id: 505681b8ca98
     last_write_checksum: sha1:dca2254908661881d4b0b4c127a7c21fe83091e6
     pristine_git_object: 48b7b3311027147e00b545acf49f65992b8a2233
+  src/main/java/com/mollie/mollie/models/operations/ListPaymentDisputesEmbedded.java:
+    id: 914063c02c07
+    last_write_checksum: sha1:57801c4ba11df0218781f333038140c9bee3fdf1
+    pristine_git_object: 72b4f72343bd3fe0efa9a6e5d0baa92a8fab3d1f
+  src/main/java/com/mollie/mollie/models/operations/ListPaymentDisputesRequest.java:
+    id: 9c63fbe7444d
+    last_write_checksum: sha1:7048edd2fdf1107f4830efec93a1d5d9e4e2ff7a
+    pristine_git_object: d481ec07ebf4af94e4954553bd517c6f57a33580
+  src/main/java/com/mollie/mollie/models/operations/ListPaymentDisputesRequestBuilder.java:
+    id: 6b54a578953f
+    last_write_checksum: sha1:0895bea7c8de42f4bd278ade447ffe95fb5418bc
+    pristine_git_object: cb54bf486c20abacd1257bfe9f24b176d2d5036a
+  src/main/java/com/mollie/mollie/models/operations/ListPaymentDisputesResponse.java:
+    id: 9b09726ffb4d
+    last_write_checksum: sha1:f65ce204f363f0d004dc93dc08231b12d65e1605
+    pristine_git_object: 67f1cdf910f5b60e4346c12c2d434510a954df7d
+  src/main/java/com/mollie/mollie/models/operations/ListPaymentDisputesResponseBody.java:
+    id: 434d68a7d2c0
+    last_write_checksum: sha1:4fca2ae6dc84e74bc4b8eba3dae3d5468d368fe5
+    pristine_git_object: ac4ba23b78dae9296904ef8c3d1049f1a81990b1
   src/main/java/com/mollie/mollie/models/operations/ListPaymentLinksEmbedded.java:
     id: cf9a6c231b05
     last_write_checksum: sha1:d16fb331393f7b4859f0f88fc38927d7e45cd373
@@ -8536,6 +9144,22 @@ trackedFiles:
     id: 0340430e5fdd
     last_write_checksum: sha1:4fae332f1c321c37e61ddb01dfa77d912b9d6787
     pristine_git_object: b2b47ff372addcd717de46d753c080d449f06fa2
+  src/main/java/com/mollie/mollie/models/operations/UploadFileRequest.java:
+    id: 28d0ba067a86
+    last_write_checksum: sha1:df27a87cf45a74a6b43da20d4ee2ba9ede5e69d6
+    pristine_git_object: 89c2ffc1aba4a1ed2d9730723a9b2eca3298c9d4
+  src/main/java/com/mollie/mollie/models/operations/UploadFileRequestBody.java:
+    id: e29c3f699d97
+    last_write_checksum: sha1:2fabc4c53a35cd6feb500cd3d4b29cb1ea9bb71b
+    pristine_git_object: 1359aefb43e9f4f2044f502c6f58e07cc4bec60a
+  src/main/java/com/mollie/mollie/models/operations/UploadFileRequestBuilder.java:
+    id: 6ae21651a0fc
+    last_write_checksum: sha1:61036c1f141890721f303ac8c1f310f3fd699aa6
+    pristine_git_object: 6e9923700aa13b6b78e07587283d3185d17a785a
+  src/main/java/com/mollie/mollie/models/operations/UploadFileResponse.java:
+    id: 89f1d26953f8
+    last_write_checksum: sha1:480380a513e5d8d56edbc35a4b1d561ac4eb2783
+    pristine_git_object: 16d71e2335f14b7bd1061cb5641b82b3b1698809
   src/main/java/com/mollie/mollie/models/operations/UserAgentTokens.java:
     id: c00f2ee45379
     last_write_checksum: sha1:3e157c2edbbe20d9296225bcb07c2179a032501a
@@ -8640,6 +9264,22 @@ trackedFiles:
     id: 2fa451e68346
     last_write_checksum: sha1:4a6f418d8f217f961ad600f383d4c92a21ef2b91
     pristine_git_object: 802ee0133ccac8480ffeac057abdb08ce912bbee
+  src/main/java/com/mollie/mollie/models/operations/async/CreateDefenseRequestBuilder.java:
+    id: b52c37e6a504
+    last_write_checksum: sha1:8c35d74c4085653e9bcbb7d5e5dd850e9f85100b
+    pristine_git_object: 2adbb8261761844a1264bd68e32db33c0c6a3946
+  src/main/java/com/mollie/mollie/models/operations/async/CreateDefenseResponse.java:
+    id: 6d0c3d07021f
+    last_write_checksum: sha1:72727375709ccf9f3d6b939caab3197c44e1a8ce
+    pristine_git_object: 723d9063eaeb9c290f98586a7a2f33c4f41d1c05
+  src/main/java/com/mollie/mollie/models/operations/async/CreateDisputeResolutionRequestBuilder.java:
+    id: 0014d20e26f8
+    last_write_checksum: sha1:20ffac43908e4082a6d674eab3976a77cbb93591
+    pristine_git_object: 38b6dfb58c8b630837948c084ac0d4f111516252
+  src/main/java/com/mollie/mollie/models/operations/async/CreateDisputeResolutionResponse.java:
+    id: def24d48248a
+    last_write_checksum: sha1:cb321441df0368b9dae9db7c501f8ac56444611a
+    pristine_git_object: 978634a27aa76d050da77e47fee4848cbce90c2f
   src/main/java/com/mollie/mollie/models/operations/async/CreateDraftTransferRequestBuilder.java:
     id: 003885813b42
     last_write_checksum: sha1:15b96347891a4d1bb2278774faee8539436af30e
@@ -8904,6 +9544,22 @@ trackedFiles:
     id: 0d6ba7bfea70
     last_write_checksum: sha1:8c802d21ce1a01adefb68acf5da3eacb3444eb41
     pristine_git_object: 9941b5e687de392563b742d381d042b92b8bb1e1
+  src/main/java/com/mollie/mollie/models/operations/async/GetDefenseRequestBuilder.java:
+    id: 18e4a8abb9eb
+    last_write_checksum: sha1:a0746b3d537d26634a85680c30565fe1d91225c9
+    pristine_git_object: 760a82841bf59a175e67c4618d2ac46cf69e8113
+  src/main/java/com/mollie/mollie/models/operations/async/GetDefenseResponse.java:
+    id: e3774de306ad
+    last_write_checksum: sha1:ddcb6a7f5dc734fbd0a55ea35697b4330951e1bc
+    pristine_git_object: 592f1f3d746718544d1770b909ec5360d6a0bcdb
+  src/main/java/com/mollie/mollie/models/operations/async/GetDisputeRequestBuilder.java:
+    id: c52cd5c98e0d
+    last_write_checksum: sha1:7ba7de75b624aa6f37fa4654c9b77c61b47a8b0d
+    pristine_git_object: 4a53923efc50c1b91058b850b637530d0fdd0eba
+  src/main/java/com/mollie/mollie/models/operations/async/GetDisputeResponse.java:
+    id: 02f569d88229
+    last_write_checksum: sha1:8501737011e57085b93202a67ea2f482450916b6
+    pristine_git_object: 95a88b3e07586991de594e04cba1547fec7bd03d
   src/main/java/com/mollie/mollie/models/operations/async/GetDraftTransferRequestBuilder.java:
     id: d1f4578e7a88
     last_write_checksum: sha1:5692fa7d911bb99d6fdc70ecba65798088d4bdf8
@@ -8912,6 +9568,14 @@ trackedFiles:
     id: 28aadc677157
     last_write_checksum: sha1:d546a76e7b5bcde4443579c7d47636deb6a76890
     pristine_git_object: 258f7586351b282ff600654092d5f53927a5167c
+  src/main/java/com/mollie/mollie/models/operations/async/GetFileRequestBuilder.java:
+    id: 13dd39aaa46b
+    last_write_checksum: sha1:e34ebc23003782935acf23e7d4a62a74e063b83d
+    pristine_git_object: 87f92ab67574f87a9ab20731bab21cf77fb754b5
+  src/main/java/com/mollie/mollie/models/operations/async/GetFileResponse.java:
+    id: 52b615e960cb
+    last_write_checksum: sha1:b27e26917c05f385bc3696061e933143fb2a0eca
+    pristine_git_object: c3d07dd5fb16f0c88acc9942fe6fffbf2aef4ee2
   src/main/java/com/mollie/mollie/models/operations/async/GetInvoiceRequestBuilder.java:
     id: f06a789a7426
     last_write_checksum: sha1:dc1eaf1df8c40df260af827a96e6b6fcd779eecb
@@ -9240,6 +9904,22 @@ trackedFiles:
     id: 7a181a98854b
     last_write_checksum: sha1:d500ed28ebe86ebca7b0c4995e30b26de84251b6
     pristine_git_object: 13f937a50105913a732a40b9dd1234a5bcaf741e
+  src/main/java/com/mollie/mollie/models/operations/async/ListDefensesRequestBuilder.java:
+    id: fb73f71dd709
+    last_write_checksum: sha1:d25e47f8b3226a13333baae6b4fc907f6d59bbae
+    pristine_git_object: 6c2a7d015ea6669ff0bde936e475bd523c678dc6
+  src/main/java/com/mollie/mollie/models/operations/async/ListDefensesResponse.java:
+    id: b916c095a340
+    last_write_checksum: sha1:aa94ced47e854519989e140c07003b038acbe9e8
+    pristine_git_object: 41ed61ef38d18b435d45d3e7526b4fe4e24a3b30
+  src/main/java/com/mollie/mollie/models/operations/async/ListDisputesRequestBuilder.java:
+    id: 9c748dfaa2e7
+    last_write_checksum: sha1:c322f22589220fe022407e092140bad05a2e5649
+    pristine_git_object: 8f326b4fc9d67268bf604caf1b9dc617b9314b9d
+  src/main/java/com/mollie/mollie/models/operations/async/ListDisputesResponse.java:
+    id: 59b2004c893b
+    last_write_checksum: sha1:fa246788d14a714a3e66bfed887cff8c84a254d0
+    pristine_git_object: 4b2e36a2b2a43aefcb996de49e2e221016cdfb33
   src/main/java/com/mollie/mollie/models/operations/async/ListDraftTransfersRequestBuilder.java:
     id: ab20611c47fd
     last_write_checksum: sha1:d8558e3e97f4e5416a016c3154128506cc9444b4
@@ -9248,6 +9928,14 @@ trackedFiles:
     id: 5674ccd04e5d
     last_write_checksum: sha1:17f4a744e9a0c17598c76e8aa9e50d9d652e4ff8
     pristine_git_object: c220e00707d80c716cbcc01f0def532a2d191486
+  src/main/java/com/mollie/mollie/models/operations/async/ListFilesRequestBuilder.java:
+    id: 534011bb8ee7
+    last_write_checksum: sha1:a4fdff650dbeb676c29b466d6234b1a719e6bd65
+    pristine_git_object: 83a77a403366241d5a25b3b25bcc7035b1e402b0
+  src/main/java/com/mollie/mollie/models/operations/async/ListFilesResponse.java:
+    id: a4379a182a17
+    last_write_checksum: sha1:6680004816db6d00e853e9007f069a13b138f14e
+    pristine_git_object: c71c323781a1e57bfc946e41fa9db93b91fb50a6
   src/main/java/com/mollie/mollie/models/operations/async/ListInvoicesRequestBuilder.java:
     id: 01aa091699f2
     last_write_checksum: sha1:ac95b22a83105bf90b2100ad87af7764c1c9fd1f
@@ -9272,6 +9960,14 @@ trackedFiles:
     id: 7a95849d7e72
     last_write_checksum: sha1:e8bc1c2efab1191103a992ff7541bf6b74ca8d42
     pristine_git_object: 83ca3bba13b6ee94cabeff69db96d88d25e0ff4c
+  src/main/java/com/mollie/mollie/models/operations/async/ListPaymentDisputesRequestBuilder.java:
+    id: 3e1efca5c33b
+    last_write_checksum: sha1:6e1bfb0a57abe39d2b268d9b2b0f68b061047a3d
+    pristine_git_object: 15fb25029e84a03de49ef12996c677d9e3f0387a
+  src/main/java/com/mollie/mollie/models/operations/async/ListPaymentDisputesResponse.java:
+    id: 4b1ae13127e0
+    last_write_checksum: sha1:94ec2f0140e1a2ef17f6f48f68db88d02a99ab9c
+    pristine_git_object: dedfabd0d0165954954c017c0a8d475111bfdb56
   src/main/java/com/mollie/mollie/models/operations/async/ListPaymentLinksRequestBuilder.java:
     id: b21b2a79d90a
     last_write_checksum: sha1:e9cf5bfcdd027abb693cbb08c2157da1be93d019
@@ -9592,6 +10288,14 @@ trackedFiles:
     id: 5376e06cdfeb
     last_write_checksum: sha1:f0749e5ad8808537e90c684cb226c85a3080697d
     pristine_git_object: 87e35474d437d7fa4706f73b69777aee7cae114e
+  src/main/java/com/mollie/mollie/models/operations/async/UploadFileRequestBuilder.java:
+    id: e93702550726
+    last_write_checksum: sha1:919695f9ca70bda4af782ea513f12829c772793e
+    pristine_git_object: d6e0b64dc13e896258e132879f403bf18d7460f6
+  src/main/java/com/mollie/mollie/models/operations/async/UploadFileResponse.java:
+    id: 5d7bce29dcab
+    last_write_checksum: sha1:6943eb47854bec5053fc0723de70ae2da64b1597
+    pristine_git_object: 40394221dfbb4650fa921967146c8d0dadb870d0
   src/main/java/com/mollie/mollie/models/operations/async/VerifyPayeeRequestBuilder.java:
     id: 4acdf3743a05
     last_write_checksum: sha1:33e11d68e05a2e7619d38c5df549d9c45227b65d
@@ -9644,6 +10348,14 @@ trackedFiles:
     id: ccd11090820b
     last_write_checksum: sha1:bb933a03d0ac19d71140fad0f0bc0e5b08577377
     pristine_git_object: 741711a326f15ab1d66e865be51c2a36518614de
+  src/main/java/com/mollie/mollie/operations/CreateDefense.java:
+    id: 5ab01f3d7aad
+    last_write_checksum: sha1:f29dc1acf074a63f30f1c09762a9be1bbe11ba27
+    pristine_git_object: 1e931ba38589ae2d7dc38ab9a96cbe58adf66e45
+  src/main/java/com/mollie/mollie/operations/CreateDisputeResolution.java:
+    id: b1c4a7a24a29
+    last_write_checksum: sha1:5d34a46a903f38b75653adf7b5fb64d432a96356
+    pristine_git_object: 1e5f48ccc5943da176ce69f93d6c1071d273ac05
   src/main/java/com/mollie/mollie/operations/CreateDraftTransfer.java:
     id: c58963d4b73e
     last_write_checksum: sha1:e0629ae7334d8984a57f65b16c1418a0762e3d97
@@ -9776,10 +10488,22 @@ trackedFiles:
     id: a3f68a08a0d4
     last_write_checksum: sha1:5f74d92b544745d73826cc921f84e00692fc6b25
     pristine_git_object: 3b5ca6b748ae40cbddc083e32af61d2d5c2a1fbc
+  src/main/java/com/mollie/mollie/operations/GetDefense.java:
+    id: 562f3396cb4b
+    last_write_checksum: sha1:0562f9150f0f470b9525e07cb790c94f52647411
+    pristine_git_object: 4ebe145d24693179dec83a03a6d133516e2af781
+  src/main/java/com/mollie/mollie/operations/GetDispute.java:
+    id: 2dcf487b86aa
+    last_write_checksum: sha1:9394012eb79927571d10e59c29377410103e7ab5
+    pristine_git_object: a66ee553cacaba1aaf39917e0d7c95f15582e6b5
   src/main/java/com/mollie/mollie/operations/GetDraftTransfer.java:
     id: 00bceb55c1f1
     last_write_checksum: sha1:48f920a3ca40e262021fd99855becdb861a3b1c1
     pristine_git_object: 9e58b39f3df176fe5a6ac43c93edfed337c52b40
+  src/main/java/com/mollie/mollie/operations/GetFile.java:
+    id: fb6fb3a85c92
+    last_write_checksum: sha1:f1bf3bf70f6954ef39922540018462c578b5175e
+    pristine_git_object: ff9b11df71f598bccf6566c716314c1a8bbed18f
   src/main/java/com/mollie/mollie/operations/GetInvoice.java:
     id: e3ee7c0a523c
     last_write_checksum: sha1:870a71c9699e8938970b5728ad5636ffd8252f1d
@@ -9944,10 +10668,22 @@ trackedFiles:
     id: fe3b6f88a35e
     last_write_checksum: sha1:8589f9e2bd9c69bc8f71ffb9b61551cf85b02663
     pristine_git_object: bd15f5943107e756da57191f05e2da12dfa952d4
+  src/main/java/com/mollie/mollie/operations/ListDefenses.java:
+    id: 5100d6a1eae1
+    last_write_checksum: sha1:406326a15ba1be82620e70e7f0524886f94ac0db
+    pristine_git_object: 095f38356d28ab4a353fec2b37164eb78738e5e5
+  src/main/java/com/mollie/mollie/operations/ListDisputes.java:
+    id: 36618e5bc4b2
+    last_write_checksum: sha1:264e9029d498e1ac1f8c93c2d4d55109eccf35da
+    pristine_git_object: 77041adc3cfac73200d1d56f459c927e6d71ed89
   src/main/java/com/mollie/mollie/operations/ListDraftTransfers.java:
     id: 34931b93b1ee
     last_write_checksum: sha1:1e9d8a4d6e9c11aa14e7f49134a014fc8b7c1fce
     pristine_git_object: f6e30d23ea5795c10d54f76adaddd9b9e3d07bdd
+  src/main/java/com/mollie/mollie/operations/ListFiles.java:
+    id: 91c983c66270
+    last_write_checksum: sha1:7fcef6e8d41466334aa3e19ddc3833ef0c8fb28b
+    pristine_git_object: 8d3db0e9de4056dda3a34a95c1fe3ec40e67a464
   src/main/java/com/mollie/mollie/operations/ListInvoices.java:
     id: 04ebc2c36879
     last_write_checksum: sha1:649087bc84ae6017818af71778462a3638d6fcc0
@@ -9960,6 +10696,10 @@ trackedFiles:
     id: 076172a00f58
     last_write_checksum: sha1:ac27f93d79360acbb5ebeb829405c991c7ce1f9b
     pristine_git_object: ad5d36c72c282fb0f5d033f9179cc4d710ad3788
+  src/main/java/com/mollie/mollie/operations/ListPaymentDisputes.java:
+    id: 4ae7ead6ff7c
+    last_write_checksum: sha1:476c452d44768cafcbb217e0c424f330177f5262
+    pristine_git_object: 3f5bf30972f9e67cdaa51eefdf6d77af958df779
   src/main/java/com/mollie/mollie/operations/ListPaymentLinks.java:
     id: e12590a0608a
     last_write_checksum: sha1:82b0bb17d75fbdb70a3dc785488a9a6ef0333776
@@ -10124,6 +10864,10 @@ trackedFiles:
     id: 78785d20e60f
     last_write_checksum: sha1:eac9f40ca47269525fa396e5d3e2be5b0e92f57b
     pristine_git_object: e47a26614ac60da19b4bf4bdb08cbe5824d1caea
+  src/main/java/com/mollie/mollie/operations/UploadFile.java:
+    id: 9773114dc337
+    last_write_checksum: sha1:6943ce15dc6646f63a397bce37e57b8f91ad972e
+    pristine_git_object: 29c5f655821aaaefc9d3bb4dc15699f285e94822
   src/main/java/com/mollie/mollie/operations/VerifyPayee.java:
     id: 0771290a5f17
     last_write_checksum: sha1:e700d0d0c84fe9ff454008490c0c2ef6bc1d7bc5
@@ -16636,9 +17380,248 @@ examples:
       responses:
         "201":
           application/hal+json: {"resource": "business-account", "id": "ba_nopqrstuvwxyz23456789A", "accountDetails": {"accountHolderName": "Mollie B.V.", "name": "Main Checking Account", "currency": "EUR", "iban": "NL95MLLE1234567890", "bic": "MLLENL2AXXX"}, "balance": {"total": {"currency": "EUR", "value": "0.00"}}, "status": "active", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "_links": {"self": {"href": "https://api.mollie.com/v2/business-accounts/accounts/ba_nopqrstuvwxyz23456789A", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/create-business-account", "type": "text/html"}}}
+  list-payment-disputes:
+    speakeasy-default-list-payment-disputes:
+      parameters:
+        path:
+          paymentId: "tr_5B8cwPMGnU"
+        query:
+          from: "dsp_7MgL4wea46qkRcoTZjWEH"
+          limit: 10
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"count": 5, "_embedded": {"disputes": [{"resource": "dispute", "id": "dsp_5B8cwPMGnU", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "updatedAt": "2026-01-15T10:30:00Z", "responseDueBefore": "2024-02-12T12:13:35.0Z", "reason": {"code": "4855", "description": "Goods or services not provided or not as described"}, "status": "response-required", "amount": {"currency": "EUR", "value": "10.00"}, "paymentId": "tr_5B8cwPMGnU", "_embedded": {"evidence": [{"resource": "evidence", "type": "file", "id": "dspe_abc123", "fileId": "file_1A2B3C4D5E", "description": "Screenshot of the delivery confirmation", "_links": {"download": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/abcde12345", "type": "application/pdf", "expiresAt": "2026-01-15T10:40:00Z"}}}], "resolution": {"resource": "dispute-resolution", "id": "dspr_5B8cwPMGnU6qLbRvo7qEZo", "type": "loss-accepted", "outcome": "LOST", "outcomeDetails": "The dispute was resolved in favor of the merchant.", "createdAt": "2024-03-20T09:13:37+00:00"}}, "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "payment": {"href": "https://...", "type": "application/hal+json"}, "defenses": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}]}, "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "previous": {"href": "https://...", "type": "application/hal+json"}, "next": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "400":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  list-disputes:
+    speakeasy-default-list-disputes:
+      parameters:
+        query:
+          from: "dsp_7MgL4wea46qkRcoTZjWEH"
+          limit: 10
+          status: "response-required"
+          paymentId: "tr_5B8cwPMGnU"
+          sort[responseDueBefore]: "desc"
+          sort[updatedAt]: "asc"
+          updatedSince: "2026-01-15T10:30:00Z"
+          cursor: "opaque-cursor-value"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"count": 5, "updatedUntil": "2026-01-15T11:00:00Z", "_embedded": {"disputes": [{"resource": "dispute", "id": "dsp_5B8cwPMGnU", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "updatedAt": "2026-01-15T10:30:00Z", "responseDueBefore": "2024-02-12T12:13:35.0Z", "reason": {"code": "4855", "description": "Goods or services not provided or not as described"}, "status": "response-required", "amount": {"currency": "EUR", "value": "10.00"}, "paymentId": "tr_5B8cwPMGnU", "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "payment": {"href": "https://...", "type": "application/hal+json"}, "defenses": {"href": "https://...", "type": "application/hal+json"}}}]}, "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "previous": {"href": "https://...", "type": "application/hal+json"}, "next": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "400":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  get-dispute:
+    get-dispute-200-1:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        query:
+          embed: "evidence"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "dispute", "id": "dsp_5B8cwPMGnU6qLbRvo7qEZo", "mode": "live", "createdAt": "2024-02-12T11:58:35.0Z", "updatedAt": "2026-01-15T10:30:00Z", "responseDueBefore": "2024-02-12T12:13:35.0Z", "reason": {"code": "4855", "description": "Goods or services not provided or not as described"}, "status": "response-required", "amount": {"currency": "EUR", "value": "12.34"}, "paymentId": "tr_5B8cwPMGnU6qLbRvo7qEZo", "_links": {"self": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "payment": {"href": "https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "defenses": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/v2/disputes-api/get-dispute", "type": "text/html"}}}
+    get-dispute-200-2:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        query:
+          embed: "evidence"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "dispute", "id": "dsp_5B8cwPMGnU6qLbRvo7qEZo", "mode": "live", "createdAt": "2024-02-12T11:58:35.0Z", "updatedAt": "2026-01-15T10:30:00Z", "responseDueBefore": "2024-02-12T12:13:35.0Z", "reason": {"code": "4855", "description": "Goods or services not provided or not as described"}, "status": "response-required", "amount": {"currency": "EUR", "value": "12.34"}, "paymentId": "tr_5B8cwPMGnU6qLbRvo7qEZo", "_embedded": {"evidence": [{"resource": "evidence", "type": "file", "id": "dspe_abc123", "fileId": "file_1A2B3C4D5E", "description": "Screenshot of the delivery confirmation", "_links": {"download": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/abcde12345", "type": "application/pdf", "expiresAt": "2024-02-12T12:23:35.0Z"}}}, {"resource": "evidence", "type": "file", "id": "dspe_def456", "fileId": "file_6F7G8H9I0J", "description": null, "_links": {"download": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/fghij67890", "type": "image/png", "expiresAt": "2024-02-12T12:23:35.0Z"}}}]}, "_links": {"self": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "payment": {"href": "https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "defenses": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/v2/disputes-api/get-dispute", "type": "text/html"}}}
+    get-dispute-200-3:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        query:
+          embed: "evidence"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "dispute", "id": "dsp_5B8cwPMGnU6qLbRvo7qEZo", "mode": "live", "createdAt": "2024-02-12T11:58:35.0Z", "updatedAt": "2026-01-15T10:30:00Z", "responseDueBefore": "2024-02-12T12:13:35.0Z", "reason": {"code": "4855", "description": "Goods or services not provided or not as described"}, "status": "response-required", "amount": {"currency": "EUR", "value": "12.34"}, "paymentId": "tr_5B8cwPMGnU6qLbRvo7qEZo", "_embedded": {"evidence": []}, "_links": {"self": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "payment": {"href": "https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "defenses": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/v2/disputes-api/get-dispute", "type": "text/html"}}}
+    get-dispute-200-4:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        query:
+          embed: "evidence"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "dispute", "id": "dsp_5B8cwPMGnU6qLbRvo7qEZo", "mode": "live", "createdAt": "2024-02-12T11:58:35Z", "updatedAt": "2026-01-15T10:30:00Z", "responseDueBefore": "2026-02-12T12:13:35Z", "reason": {"code": "4855", "description": "Goods or services not provided or not as described"}, "status": "lost", "amount": {"currency": "EUR", "value": "12.34"}, "paymentId": "tr_5B8cwPMGnU6qLbRvo7qEZo", "_embedded": {"evidence": [{"resource": "evidence", "type": "file", "id": "dspe_ghi789", "fileId": "file_2A3B4C5D6E", "description": "Provider-supplied evidence file", "_links": {"download": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/klmno12345", "type": "application/pdf", "expiresAt": "2026-01-15T10:40:00Z"}}}], "resolution": {"resource": "dispute-resolution", "id": "dspr_5B8cwPMGnU6qLbRvo7qEZo", "type": "loss-accepted", "outcome": "LOST", "outcomeDetails": "The dispute was resolved in favor of the cardholder.", "createdAt": "2026-01-15T10:35:00Z"}}, "_links": {"self": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "payment": {"href": "https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "defenses": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/v2/disputes-api/get-dispute", "type": "text/html"}}}
+    get-dispute-200-5:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        query:
+          embed: "evidence"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "dispute", "id": "dsp_5B8cwPMGnU6qLbRvo7qEZo", "mode": "live", "createdAt": "2024-02-12T11:58:35Z", "updatedAt": "2026-01-15T10:30:00Z", "responseDueBefore": "2026-02-12T12:13:35Z", "reason": {"code": "4855", "description": "Goods or services not provided or not as described"}, "status": "lost", "amount": {"currency": "EUR", "value": "12.34"}, "paymentId": "tr_5B8cwPMGnU6qLbRvo7qEZo", "_embedded": {"resolution": {"resource": "dispute-resolution", "id": "dspr_5B8cwPMGnU6qLbRvo7qEZo", "type": "loss-accepted", "outcome": "LOST", "outcomeDetails": "The dispute was resolved in favor of the cardholder.", "createdAt": "2026-01-15T10:35:00Z"}}, "_links": {"self": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "payment": {"href": "https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo", "type": "application/hal+json"}, "defenses": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/v2/disputes-api/get-dispute", "type": "text/html"}}}
+    speakeasy-default-get-dispute:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        query:
+          embed: "evidence"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "dispute", "id": "dsp_5B8cwPMGnU", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "updatedAt": "2026-01-15T10:30:00Z", "responseDueBefore": "2024-02-12T12:13:35.0Z", "reason": {"code": "4855", "description": "Goods or services not provided or not as described"}, "status": "response-required", "amount": {"currency": "EUR", "value": "10.00"}, "paymentId": "tr_5B8cwPMGnU", "_embedded": {"evidence": [{"resource": "evidence", "type": "file", "id": "dspe_abc123", "fileId": "file_1A2B3C4D5E", "description": "Screenshot of the delivery confirmation", "_links": {"download": {"href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/abcde12345", "type": "application/pdf", "expiresAt": "2026-01-15T10:40:00Z"}}}], "resolution": {"resource": "dispute-resolution", "id": "dspr_5B8cwPMGnU6qLbRvo7qEZo", "type": "loss-accepted", "outcome": "LOST", "outcomeDetails": "The dispute was resolved in favor of the merchant.", "createdAt": "2024-03-20T09:13:37+00:00"}}, "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "payment": {"href": "https://...", "type": "application/hal+json"}, "defenses": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "404":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  list-defenses:
+    speakeasy-default-list-defenses:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        query:
+          from: "dspd_5B8cwPMGnU6qLbRvo7qEZo"
+          limit: 10
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"count": 5, "_embedded": {"disputeDefenses": [{"resource": "dispute-defense", "id": "dspd_5B8cwPMGnU6qLbRvo7qEZo", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "submitter": "me", "status": "pending", "description": "Customer received the product and used it for several weeks", "evidence": [{"fileId": "file_1A2B3C4D5E", "description": "Shipping confirmation", "type": "shipping-proof"}], "_links": {"self": {"href": "https://...", "type": "application/hal+json"}}}]}, "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "previous": {"href": "https://...", "type": "application/hal+json"}, "next": null, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "400":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  create-defense:
+    speakeasy-default-create-defense:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        header:
+          Idempotency-Key: "123e4567-e89b-12d3-a456-426614174000"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"description": "Customer received the product and used it before disputing.", "evidence": [{"fileId": "file_1A2B3C4D5E", "description": "Shipping confirmation", "type": "shipping-proof"}]}
+      responses:
+        "202":
+          application/hal+json: {"resource": "dispute-defense", "id": "dspd_5B8cwPMGnU6qLbRvo7qEZo", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "submitter": "me", "status": "pending", "description": "Customer received the product and used it for several weeks", "evidence": [{"fileId": "file_1A2B3C4D5E", "description": "Shipping confirmation", "type": "shipping-proof"}], "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "400":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+        "503":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  create-dispute-resolution:
+    speakeasy-default-create-dispute-resolution:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+        header:
+          Idempotency-Key: "123e4567-e89b-12d3-a456-426614174000"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"type": "loss-accepted"}
+      responses:
+        "400":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+        "503":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  get-defense:
+    speakeasy-default-get-defense:
+      parameters:
+        path:
+          disputeId: "dsp_5B8cwPMGnU"
+          defenseId: "dspd_5B8cwPMGnU6qLbRvo7qEZo"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "dispute-defense", "id": "dspd_5B8cwPMGnU6qLbRvo7qEZo", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "submitter": "me", "status": "pending", "description": "Customer received the product and used it for several weeks", "evidence": [{"fileId": "file_1A2B3C4D5E", "description": "Shipping confirmation", "type": "shipping-proof"}], "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "404":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  list-files:
+    speakeasy-default-list-files:
+      parameters:
+        query:
+          limit: 50
+          purpose: "dispute-evidence"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"_embedded": {"files": [{"resource": "file", "id": "file_1A2B3C4D5E", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "expiresAt": "2024-02-12T12:13:35.0Z", "filename": "shipping-receipt.pdf", "sizeInBytes": 8429, "purpose": "dispute-evidence", "profileId": "pfl_5B8cwPMGnU", "status": "accepted", "statusReason": "The file has been accepted as valid evidence.", "_links": {"self": {"href": "https://...", "type": "application/hal+json"}}}]}, "count": 5, "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "previous": {"href": "https://...", "type": "application/hal+json"}, "next": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "429":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  upload-file:
+    speakeasy-default-upload-file:
+      parameters:
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        multipart/form-data: {"file": "shipping-receipt.pdf", "purpose": "dispute-evidence", "profileId": "pfl_5B8cwPMGnU"}
+      responses:
+        "201":
+          application/hal+json: {"resource": "file", "id": "file_1A2B3C4D5E", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "expiresAt": "2024-02-12T12:13:35.0Z", "filename": "shipping-receipt.pdf", "sizeInBytes": 8429, "purpose": "dispute-evidence", "profileId": "pfl_5B8cwPMGnU", "status": "accepted", "statusReason": "The file has been accepted as valid evidence.", "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "400":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  get-file:
+    speakeasy-default-get-file:
+      parameters:
+        path:
+          fileId: "file_1A2B3C4D5E"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "file", "id": "file_1A2B3C4D5E", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "expiresAt": "2024-02-12T12:13:35.0Z", "filename": "shipping-receipt.pdf", "sizeInBytes": 8429, "purpose": "dispute-evidence", "profileId": "pfl_5B8cwPMGnU", "status": "accepted", "statusReason": "The file has been accepted as valid evidence.", "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
+        "404":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Java SDK Changes:\n* `client.webhooks.create()`: \n  *  `requestBody.eventTypes.union(Array<webhook-event-types>)[]` **Changed**\n  *  `response.eventTypes[]` **Changed** (Breaking ⚠️)\n* `client.webhooks.list()`: \n  *  `request.eventTypes` **Changed**\n  *  `response.Embedded.webhooks[].eventTypes[]` **Changed** (Breaking ⚠️)\n* `client.webhooks.update()`: \n  *  `request.requestBody.eventTypes.union(Array<webhook-event-types>)[]` **Changed**\n  *  `response.eventTypes[]` **Changed** (Breaking ⚠️)\n* `client.webhooks.get()`:  `response.eventTypes[]` **Changed** (Breaking ⚠️)\n* `client.webhookEvents.get()`:  `response` **Changed**\n"
+releaseNotes: |
+  ## Java SDK Changes:
+  * `client.disputes.listForPayment()`: **Added**
+  * `client.disputes.list()`: **Added**
+  * `client.disputes.get()`: **Added**
+  * `client.disputes.listDefenses()`: **Added**
+  * `client.disputes.createDefense()`: **Added**
+  * `client.disputes.createResolution()`: **Added**
+  * `client.disputes.getDefense()`: **Added**
+  * `client.files.list()`: **Added**
+  * `client.files.upload()`: **Added**
+  * `client.files.get()`: **Added**
 generatedFiles:
   - .gitattributes
   - USAGE.md
