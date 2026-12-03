@@ -18,7 +18,9 @@ import java.util.Optional;
 /**
  * Links
  * 
- * <p>An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
+ * <p>An object with several URL objects relevant to the dispute. Every URL object will contain an `href`
+ * and a
+ * `type` field.
  */
 public class Links {
     /**
@@ -28,15 +30,46 @@ public class Links {
     @JsonProperty("self")
     private Optional<? extends Url> self;
 
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("payment")
+    private Optional<? extends Url> payment;
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("defenses")
+    private Optional<? extends Url> defenses;
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("documentation")
+    private Optional<? extends Url> documentation;
+
     @JsonCreator
     public Links(
-            @JsonProperty("self") Optional<? extends Url> self) {
+            @JsonProperty("self") Optional<? extends Url> self,
+            @JsonProperty("payment") Optional<? extends Url> payment,
+            @JsonProperty("defenses") Optional<? extends Url> defenses,
+            @JsonProperty("documentation") Optional<? extends Url> documentation) {
         Utils.checkNotNull(self, "self");
+        Utils.checkNotNull(payment, "payment");
+        Utils.checkNotNull(defenses, "defenses");
+        Utils.checkNotNull(documentation, "documentation");
         this.self = self;
+        this.payment = payment;
+        this.defenses = defenses;
+        this.documentation = documentation;
     }
     
     public Links() {
-        this(Optional.empty());
+        this(Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -46,6 +79,33 @@ public class Links {
     @JsonIgnore
     public Optional<Url> self() {
         return (Optional<Url>) self;
+    }
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<Url> payment() {
+        return (Optional<Url>) payment;
+    }
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<Url> defenses() {
+        return (Optional<Url>) defenses;
+    }
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<Url> documentation() {
+        return (Optional<Url>) documentation;
     }
 
     public static Builder builder() {
@@ -72,6 +132,63 @@ public class Links {
         return this;
     }
 
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    public Links withPayment(Url payment) {
+        Utils.checkNotNull(payment, "payment");
+        this.payment = Optional.ofNullable(payment);
+        return this;
+    }
+
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    public Links withPayment(Optional<? extends Url> payment) {
+        Utils.checkNotNull(payment, "payment");
+        this.payment = payment;
+        return this;
+    }
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    public Links withDefenses(Url defenses) {
+        Utils.checkNotNull(defenses, "defenses");
+        this.defenses = Optional.ofNullable(defenses);
+        return this;
+    }
+
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    public Links withDefenses(Optional<? extends Url> defenses) {
+        Utils.checkNotNull(defenses, "defenses");
+        this.defenses = defenses;
+        return this;
+    }
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    public Links withDocumentation(Url documentation) {
+        Utils.checkNotNull(documentation, "documentation");
+        this.documentation = Optional.ofNullable(documentation);
+        return this;
+    }
+
+
+    /**
+     * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+     */
+    public Links withDocumentation(Optional<? extends Url> documentation) {
+        Utils.checkNotNull(documentation, "documentation");
+        this.documentation = documentation;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -82,25 +199,38 @@ public class Links {
         }
         Links other = (Links) o;
         return 
-            Utils.enhancedDeepEquals(this.self, other.self);
+            Utils.enhancedDeepEquals(this.self, other.self) &&
+            Utils.enhancedDeepEquals(this.payment, other.payment) &&
+            Utils.enhancedDeepEquals(this.defenses, other.defenses) &&
+            Utils.enhancedDeepEquals(this.documentation, other.documentation);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            self);
+            self, payment, defenses,
+            documentation);
     }
     
     @Override
     public String toString() {
         return Utils.toString(Links.class,
-                "self", self);
+                "self", self,
+                "payment", payment,
+                "defenses", defenses,
+                "documentation", documentation);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
         private Optional<? extends Url> self = Optional.empty();
+
+        private Optional<? extends Url> payment = Optional.empty();
+
+        private Optional<? extends Url> defenses = Optional.empty();
+
+        private Optional<? extends Url> documentation = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -125,10 +255,68 @@ public class Links {
             return this;
         }
 
+
+        /**
+         * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+         */
+        public Builder payment(Url payment) {
+            Utils.checkNotNull(payment, "payment");
+            this.payment = Optional.ofNullable(payment);
+            return this;
+        }
+
+        /**
+         * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+         */
+        public Builder payment(Optional<? extends Url> payment) {
+            Utils.checkNotNull(payment, "payment");
+            this.payment = payment;
+            return this;
+        }
+
+
+        /**
+         * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+         */
+        public Builder defenses(Url defenses) {
+            Utils.checkNotNull(defenses, "defenses");
+            this.defenses = Optional.ofNullable(defenses);
+            return this;
+        }
+
+        /**
+         * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+         */
+        public Builder defenses(Optional<? extends Url> defenses) {
+            Utils.checkNotNull(defenses, "defenses");
+            this.defenses = defenses;
+            return this;
+        }
+
+
+        /**
+         * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+         */
+        public Builder documentation(Url documentation) {
+            Utils.checkNotNull(documentation, "documentation");
+            this.documentation = Optional.ofNullable(documentation);
+            return this;
+        }
+
+        /**
+         * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
+         */
+        public Builder documentation(Optional<? extends Url> documentation) {
+            Utils.checkNotNull(documentation, "documentation");
+            this.documentation = documentation;
+            return this;
+        }
+
         public Links build() {
 
             return new Links(
-                self);
+                self, payment, defenses,
+                documentation);
         }
 
     }

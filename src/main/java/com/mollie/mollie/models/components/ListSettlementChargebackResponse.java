@@ -44,7 +44,7 @@ public class ListSettlementChargebackResponse {
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("reason")
-    private JsonNullable<? extends Reason> reason;
+    private JsonNullable<? extends ListSettlementChargebackResponseReason> reason;
 
     /**
      * The unique identifier of the payment this chargeback was created for. For example:
@@ -105,7 +105,7 @@ public class ListSettlementChargebackResponse {
             @JsonProperty("resource") String resource,
             @JsonProperty("id") String id,
             @JsonProperty("amount") Amount amount,
-            @JsonProperty("reason") JsonNullable<? extends Reason> reason,
+            @JsonProperty("reason") JsonNullable<? extends ListSettlementChargebackResponseReason> reason,
             @JsonProperty("paymentId") String paymentId,
             @JsonProperty("settlementId") JsonNullable<String> settlementId,
             @JsonProperty("createdAt") String createdAt,
@@ -182,8 +182,8 @@ public class ListSettlementChargebackResponse {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<Reason> reason() {
-        return (JsonNullable<Reason>) reason;
+    public JsonNullable<ListSettlementChargebackResponseReason> reason() {
+        return (JsonNullable<ListSettlementChargebackResponseReason>) reason;
     }
 
     /**
@@ -290,7 +290,7 @@ public class ListSettlementChargebackResponse {
      * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
      * payments.
      */
-    public ListSettlementChargebackResponse withReason(Reason reason) {
+    public ListSettlementChargebackResponse withReason(ListSettlementChargebackResponseReason reason) {
         Utils.checkNotNull(reason, "reason");
         this.reason = JsonNullable.of(reason);
         return this;
@@ -300,7 +300,7 @@ public class ListSettlementChargebackResponse {
      * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
      * payments.
      */
-    public ListSettlementChargebackResponse withReason(JsonNullable<? extends Reason> reason) {
+    public ListSettlementChargebackResponse withReason(JsonNullable<? extends ListSettlementChargebackResponseReason> reason) {
         Utils.checkNotNull(reason, "reason");
         this.reason = reason;
         return this;
@@ -476,7 +476,7 @@ public class ListSettlementChargebackResponse {
 
         private Amount amount;
 
-        private JsonNullable<? extends Reason> reason = JsonNullable.undefined();
+        private JsonNullable<? extends ListSettlementChargebackResponseReason> reason = JsonNullable.undefined();
 
         private String paymentId;
 
@@ -533,7 +533,7 @@ public class ListSettlementChargebackResponse {
          * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
          * payments.
          */
-        public Builder reason(Reason reason) {
+        public Builder reason(ListSettlementChargebackResponseReason reason) {
             Utils.checkNotNull(reason, "reason");
             this.reason = JsonNullable.of(reason);
             return this;
@@ -543,7 +543,7 @@ public class ListSettlementChargebackResponse {
          * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
          * payments.
          */
-        public Builder reason(JsonNullable<? extends Reason> reason) {
+        public Builder reason(JsonNullable<? extends ListSettlementChargebackResponseReason> reason) {
             Utils.checkNotNull(reason, "reason");
             this.reason = reason;
             return this;

@@ -24,7 +24,7 @@ public class RefundRequestSource {
 
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("type")
-    private Optional<? extends Type> type;
+    private Optional<? extends RefundRequestType> type;
 
 
     @JsonInclude(Include.NON_ABSENT)
@@ -33,7 +33,7 @@ public class RefundRequestSource {
 
     @JsonCreator
     public RefundRequestSource(
-            @JsonProperty("type") Optional<? extends Type> type,
+            @JsonProperty("type") Optional<? extends RefundRequestType> type,
             @JsonProperty("organizationId") Optional<String> organizationId) {
         Utils.checkNotNull(type, "type");
         Utils.checkNotNull(organizationId, "organizationId");
@@ -47,8 +47,8 @@ public class RefundRequestSource {
 
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<Type> type() {
-        return (Optional<Type>) type;
+    public Optional<RefundRequestType> type() {
+        return (Optional<RefundRequestType>) type;
     }
 
     @JsonIgnore
@@ -61,14 +61,14 @@ public class RefundRequestSource {
     }
 
 
-    public RefundRequestSource withType(Type type) {
+    public RefundRequestSource withType(RefundRequestType type) {
         Utils.checkNotNull(type, "type");
         this.type = Optional.ofNullable(type);
         return this;
     }
 
 
-    public RefundRequestSource withType(Optional<? extends Type> type) {
+    public RefundRequestSource withType(Optional<? extends RefundRequestType> type) {
         Utils.checkNotNull(type, "type");
         this.type = type;
         return this;
@@ -117,7 +117,7 @@ public class RefundRequestSource {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private Optional<? extends Type> type = Optional.empty();
+        private Optional<? extends RefundRequestType> type = Optional.empty();
 
         private Optional<String> organizationId = Optional.empty();
 
@@ -126,13 +126,13 @@ public class RefundRequestSource {
         }
 
 
-        public Builder type(Type type) {
+        public Builder type(RefundRequestType type) {
             Utils.checkNotNull(type, "type");
             this.type = Optional.ofNullable(type);
             return this;
         }
 
-        public Builder type(Optional<? extends Type> type) {
+        public Builder type(Optional<? extends RefundRequestType> type) {
             Utils.checkNotNull(type, "type");
             this.type = type;
             return this;

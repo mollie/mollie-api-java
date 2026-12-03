@@ -1,11 +1,11 @@
 # Reason
 
-Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit payments.
+Details about the dispute reason.
 
 
 ## Fields
 
-| Field                                            | Type                                             | Required                                         | Description                                      | Example                                          |
-| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
-| `code`                                           | *String*                                         | :heavy_check_mark:                               | Technical code provided by the bank.             | AC01                                             |
-| `description`                                    | *String*                                         | :heavy_check_mark:                               | A more detailed human-friendly description.      | Account identifier incorrect (i.e. invalid IBAN) |
+| Field                                                      | Type                                                       | Required                                                   | Description                                                | Example                                                    |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `code`                                                     | *Optional\<String>*                                        | :heavy_minus_sign:                                         | The reason code received from the payment method provider. | 4855                                                       |
+| `description`                                              | *Optional\<String>*                                        | :heavy_minus_sign:                                         | A human-readable description of the dispute reason.        | Goods or services not provided or not as described         |

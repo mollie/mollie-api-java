@@ -1,0 +1,10 @@
+# Evidence
+
+
+## Fields
+
+| Field                                                                   | Type                                                                    | Required                                                                | Description                                                             | Example                                                                 |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `fileId`                                                                | *String*                                                                | :heavy_check_mark:                                                      | N/A                                                                     | file_1A2B3C4D5E                                                         |
+| `description`                                                           | *JsonNullable\<String>*                                                 | :heavy_minus_sign:                                                      | Description of the evidence.                                            | Shipping confirmation                                                   |
+| `type`                                                                  | [EvidenceTypeResponse](../../models/components/EvidenceTypeResponse.md) | :heavy_check_mark:                                                      | The type of evidence attached to a dispute defense.                     | shipping-proof                                                          |

@@ -51,7 +51,7 @@ public class EntityWebhookEvent {
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("_embedded")
-    private JsonNullable<? extends Embedded> embedded;
+    private JsonNullable<? extends EntityWebhookEventEmbedded> embedded;
 
     /**
      * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
@@ -66,7 +66,7 @@ public class EntityWebhookEvent {
             @JsonProperty("type") EntityWebhookEventWebhookEventTypes webhookEventTypes,
             @JsonProperty("entityId") String entityId,
             @JsonProperty("createdAt") String createdAt,
-            @JsonProperty("_embedded") JsonNullable<? extends Embedded> embedded,
+            @JsonProperty("_embedded") JsonNullable<? extends EntityWebhookEventEmbedded> embedded,
             @JsonProperty("_links") EntityWebhookEventLinks links) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
@@ -139,8 +139,8 @@ public class EntityWebhookEvent {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<Embedded> embedded() {
-        return (JsonNullable<Embedded>) embedded;
+    public JsonNullable<EntityWebhookEventEmbedded> embedded() {
+        return (JsonNullable<EntityWebhookEventEmbedded>) embedded;
     }
 
     /**
@@ -202,7 +202,7 @@ public class EntityWebhookEvent {
     /**
      * Full payload of the event.
      */
-    public EntityWebhookEvent withEmbedded(Embedded embedded) {
+    public EntityWebhookEvent withEmbedded(EntityWebhookEventEmbedded embedded) {
         Utils.checkNotNull(embedded, "embedded");
         this.embedded = JsonNullable.of(embedded);
         return this;
@@ -211,7 +211,7 @@ public class EntityWebhookEvent {
     /**
      * Full payload of the event.
      */
-    public EntityWebhookEvent withEmbedded(JsonNullable<? extends Embedded> embedded) {
+    public EntityWebhookEvent withEmbedded(JsonNullable<? extends EntityWebhookEventEmbedded> embedded) {
         Utils.checkNotNull(embedded, "embedded");
         this.embedded = embedded;
         return this;
@@ -278,7 +278,7 @@ public class EntityWebhookEvent {
 
         private String createdAt;
 
-        private JsonNullable<? extends Embedded> embedded = JsonNullable.undefined();
+        private JsonNullable<? extends EntityWebhookEventEmbedded> embedded = JsonNullable.undefined();
 
         private EntityWebhookEventLinks links;
 
@@ -338,7 +338,7 @@ public class EntityWebhookEvent {
         /**
          * Full payload of the event.
          */
-        public Builder embedded(Embedded embedded) {
+        public Builder embedded(EntityWebhookEventEmbedded embedded) {
             Utils.checkNotNull(embedded, "embedded");
             this.embedded = JsonNullable.of(embedded);
             return this;
@@ -347,7 +347,7 @@ public class EntityWebhookEvent {
         /**
          * Full payload of the event.
          */
-        public Builder embedded(JsonNullable<? extends Embedded> embedded) {
+        public Builder embedded(JsonNullable<? extends EntityWebhookEventEmbedded> embedded) {
             Utils.checkNotNull(embedded, "embedded");
             this.embedded = embedded;
             return this;
