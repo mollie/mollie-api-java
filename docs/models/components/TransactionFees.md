@@ -1,0 +1,11 @@
+# TransactionFees
+
+The VAT configuration for the `transactionFees` group of billable variants.
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             | Example                                                                                                 |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `description`                                                                                           | *JsonNullable\<String>*                                                                                 | :heavy_minus_sign:                                                                                      | An optional note explaining this group's VAT configuration, for example the reason for a tax exemption. | Exempt due to reverse charge.                                                                           |
+| `vat`                                                                                                   | [Vat](../../models/components/Vat.md)                                                                   | :heavy_check_mark:                                                                                      | The VAT rules applied to this group of billable variants.                                               |                                                                                                         |

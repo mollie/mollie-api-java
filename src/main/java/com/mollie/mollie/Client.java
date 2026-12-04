@@ -76,6 +76,12 @@ public class Client {
     private final BalanceTransfers balanceTransfers;
 
 
+    private final InvoiceTemplates invoiceTemplates;
+
+
+    private final TaxSchemes taxSchemes;
+
+
     private final Payments payments;
 
 
@@ -214,6 +220,16 @@ public class Client {
 
     public BalanceTransfers balanceTransfers() {
         return balanceTransfers;
+    }
+
+
+    public InvoiceTemplates invoiceTemplates() {
+        return invoiceTemplates;
+    }
+
+
+    public TaxSchemes taxSchemes() {
+        return taxSchemes;
     }
 
 
@@ -539,6 +555,8 @@ public class Client {
         this.webhooks = new Webhooks(sdkConfiguration);
         this.webhookEvents = new WebhookEvents(sdkConfiguration);
         this.balanceTransfers = new BalanceTransfers(sdkConfiguration);
+        this.invoiceTemplates = new InvoiceTemplates(sdkConfiguration);
+        this.taxSchemes = new TaxSchemes(sdkConfiguration);
         this.payments = new Payments(sdkConfiguration);
         this.unmatchedCreditTransfers = new UnmatchedCreditTransfers(sdkConfiguration);
         this.checkoutSessions = new CheckoutSessions(sdkConfiguration);
