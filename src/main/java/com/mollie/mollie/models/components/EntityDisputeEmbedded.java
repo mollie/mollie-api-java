@@ -82,7 +82,7 @@ public class EntityDisputeEmbedded {
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("_embedded")
-    private Optional<? extends Embedded> embedded;
+    private Optional<? extends EntityDisputeEmbeddedEmbedded> embedded;
 
     /**
      * An object with several URL objects relevant to the dispute. Every URL object will contain an `href`
@@ -104,7 +104,7 @@ public class EntityDisputeEmbedded {
             @JsonProperty("status") Status status,
             @JsonProperty("amount") Amount amount,
             @JsonProperty("paymentId") String paymentId,
-            @JsonProperty("_embedded") Optional<? extends Embedded> embedded,
+            @JsonProperty("_embedded") Optional<? extends EntityDisputeEmbeddedEmbedded> embedded,
             @JsonProperty("_links") Links links) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
@@ -231,8 +231,8 @@ public class EntityDisputeEmbedded {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<Embedded> embedded() {
-        return (Optional<Embedded>) embedded;
+    public Optional<EntityDisputeEmbeddedEmbedded> embedded() {
+        return (Optional<EntityDisputeEmbeddedEmbedded>) embedded;
     }
 
     /**
@@ -339,7 +339,7 @@ public class EntityDisputeEmbedded {
      * present
      * when the `embed` parameter was used.
      */
-    public EntityDisputeEmbedded withEmbedded(Embedded embedded) {
+    public EntityDisputeEmbedded withEmbedded(EntityDisputeEmbeddedEmbedded embedded) {
         Utils.checkNotNull(embedded, "embedded");
         this.embedded = Optional.ofNullable(embedded);
         return this;
@@ -351,7 +351,7 @@ public class EntityDisputeEmbedded {
      * present
      * when the `embed` parameter was used.
      */
-    public EntityDisputeEmbedded withEmbedded(Optional<? extends Embedded> embedded) {
+    public EntityDisputeEmbedded withEmbedded(Optional<? extends EntityDisputeEmbeddedEmbedded> embedded) {
         Utils.checkNotNull(embedded, "embedded");
         this.embedded = embedded;
         return this;
@@ -441,7 +441,7 @@ public class EntityDisputeEmbedded {
 
         private String paymentId;
 
-        private Optional<? extends Embedded> embedded = Optional.empty();
+        private Optional<? extends EntityDisputeEmbeddedEmbedded> embedded = Optional.empty();
 
         private Links links;
 
@@ -549,7 +549,7 @@ public class EntityDisputeEmbedded {
          * present
          * when the `embed` parameter was used.
          */
-        public Builder embedded(Embedded embedded) {
+        public Builder embedded(EntityDisputeEmbeddedEmbedded embedded) {
             Utils.checkNotNull(embedded, "embedded");
             this.embedded = Optional.ofNullable(embedded);
             return this;
@@ -560,7 +560,7 @@ public class EntityDisputeEmbedded {
          * present
          * when the `embed` parameter was used.
          */
-        public Builder embedded(Optional<? extends Embedded> embedded) {
+        public Builder embedded(Optional<? extends EntityDisputeEmbeddedEmbedded> embedded) {
             Utils.checkNotNull(embedded, "embedded");
             this.embedded = embedded;
             return this;

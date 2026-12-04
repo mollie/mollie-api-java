@@ -6,14 +6,22 @@ package com.mollie.mollie;
 
 import static com.mollie.mollie.operations.Operations.AsyncRequestOperation;
 
+import com.mollie.mollie.models.operations.GetBillingConfigurationRequest;
 import com.mollie.mollie.models.operations.GetClientRequest;
 import com.mollie.mollie.models.operations.ListClientsRequest;
+import com.mollie.mollie.models.operations.UpdateBillingConfigurationRequest;
+import com.mollie.mollie.models.operations.async.GetBillingConfigurationRequestBuilder;
+import com.mollie.mollie.models.operations.async.GetBillingConfigurationResponse;
 import com.mollie.mollie.models.operations.async.GetClientRequestBuilder;
 import com.mollie.mollie.models.operations.async.GetClientResponse;
 import com.mollie.mollie.models.operations.async.ListClientsRequestBuilder;
 import com.mollie.mollie.models.operations.async.ListClientsResponse;
+import com.mollie.mollie.models.operations.async.UpdateBillingConfigurationRequestBuilder;
+import com.mollie.mollie.models.operations.async.UpdateBillingConfigurationResponse;
+import com.mollie.mollie.operations.GetBillingConfiguration;
 import com.mollie.mollie.operations.GetClient;
 import com.mollie.mollie.operations.ListClients;
+import com.mollie.mollie.operations.UpdateBillingConfiguration;
 import com.mollie.mollie.utils.Headers;
 import com.mollie.mollie.utils.Options;
 import java.util.Optional;
@@ -135,6 +143,135 @@ public class AsyncClients {
     public CompletableFuture<GetClientResponse> get(GetClientRequest request, Optional<Options> options) {
         AsyncRequestOperation<GetClientRequest, GetClientResponse> operation
               = new GetClient.Async(
+                                    sdkConfiguration, options, sdkConfiguration.retryScheduler(),
+                                    _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * Get billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Retrieve the billing configuration for a single client.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @return The async call builder
+     */
+    public GetBillingConfigurationRequestBuilder getBillingConfiguration() {
+        return new GetBillingConfigurationRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Get billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Retrieve the billing configuration for a single client.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @return {@code CompletableFuture<GetBillingConfigurationResponse>} - The async response
+     */
+    public CompletableFuture<GetBillingConfigurationResponse> getBillingConfiguration(GetBillingConfigurationRequest request) {
+        return getBillingConfiguration(request, Optional.empty());
+    }
+
+    /**
+     * Get billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Retrieve the billing configuration for a single client.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return {@code CompletableFuture<GetBillingConfigurationResponse>} - The async response
+     */
+    public CompletableFuture<GetBillingConfigurationResponse> getBillingConfiguration(GetBillingConfigurationRequest request, Optional<Options> options) {
+        AsyncRequestOperation<GetBillingConfigurationRequest, GetBillingConfigurationResponse> operation
+              = new GetBillingConfiguration.Async(
+                                    sdkConfiguration, options, sdkConfiguration.retryScheduler(),
+                                    _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * Update billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice
+     * template.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @return The async call builder
+     */
+    public UpdateBillingConfigurationRequestBuilder updateBillingConfiguration() {
+        return new UpdateBillingConfigurationRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Update billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice
+     * template.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @return {@code CompletableFuture<UpdateBillingConfigurationResponse>} - The async response
+     */
+    public CompletableFuture<UpdateBillingConfigurationResponse> updateBillingConfiguration(UpdateBillingConfigurationRequest request) {
+        return updateBillingConfiguration(request, Optional.empty());
+    }
+
+    /**
+     * Update billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice
+     * template.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return {@code CompletableFuture<UpdateBillingConfigurationResponse>} - The async response
+     */
+    public CompletableFuture<UpdateBillingConfigurationResponse> updateBillingConfiguration(UpdateBillingConfigurationRequest request, Optional<Options> options) {
+        AsyncRequestOperation<UpdateBillingConfigurationRequest, UpdateBillingConfigurationResponse> operation
+              = new UpdateBillingConfiguration.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
         return operation.doRequest(request)

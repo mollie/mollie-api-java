@@ -6,14 +6,22 @@ package com.mollie.mollie;
 
 import static com.mollie.mollie.operations.Operations.RequestOperation;
 
+import com.mollie.mollie.models.operations.GetBillingConfigurationRequest;
+import com.mollie.mollie.models.operations.GetBillingConfigurationRequestBuilder;
+import com.mollie.mollie.models.operations.GetBillingConfigurationResponse;
 import com.mollie.mollie.models.operations.GetClientRequest;
 import com.mollie.mollie.models.operations.GetClientRequestBuilder;
 import com.mollie.mollie.models.operations.GetClientResponse;
 import com.mollie.mollie.models.operations.ListClientsRequest;
 import com.mollie.mollie.models.operations.ListClientsRequestBuilder;
 import com.mollie.mollie.models.operations.ListClientsResponse;
+import com.mollie.mollie.models.operations.UpdateBillingConfigurationRequest;
+import com.mollie.mollie.models.operations.UpdateBillingConfigurationRequestBuilder;
+import com.mollie.mollie.models.operations.UpdateBillingConfigurationResponse;
+import com.mollie.mollie.operations.GetBillingConfiguration;
 import com.mollie.mollie.operations.GetClient;
 import com.mollie.mollie.operations.ListClients;
+import com.mollie.mollie.operations.UpdateBillingConfiguration;
 import com.mollie.mollie.utils.Headers;
 import com.mollie.mollie.utils.Options;
 import java.util.Optional;
@@ -133,6 +141,131 @@ public class Clients {
     public GetClientResponse get(GetClientRequest request, Optional<Options> options) {
         RequestOperation<GetClientRequest, GetClientResponse> operation
               = new GetClient.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Get billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Retrieve the billing configuration for a single client.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @return The call builder
+     */
+    public GetBillingConfigurationRequestBuilder getBillingConfiguration() {
+        return new GetBillingConfigurationRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Get billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Retrieve the billing configuration for a single client.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetBillingConfigurationResponse getBillingConfiguration(GetBillingConfigurationRequest request) {
+        return getBillingConfiguration(request, Optional.empty());
+    }
+
+    /**
+     * Get billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Retrieve the billing configuration for a single client.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetBillingConfigurationResponse getBillingConfiguration(GetBillingConfigurationRequest request, Optional<Options> options) {
+        RequestOperation<GetBillingConfigurationRequest, GetBillingConfigurationResponse> operation
+              = new GetBillingConfiguration.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Update billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice
+     * template.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @return The call builder
+     */
+    public UpdateBillingConfigurationRequestBuilder updateBillingConfiguration() {
+        return new UpdateBillingConfigurationRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Update billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice
+     * template.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateBillingConfigurationResponse updateBillingConfiguration(UpdateBillingConfigurationRequest request) {
+        return updateBillingConfiguration(request, Optional.empty());
+    }
+
+    /**
+     * Update billing configuration
+     * 
+     * <p>&gt; 🚧 Beta feature
+     * &gt;
+     * &gt; This feature is currently in private beta, and the final specification may still change. To
+     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * 
+     * <p>Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice
+     * template.
+     * 
+     * <p>If set, this operation will use Security#advancedAccessToken from the global security.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateBillingConfigurationResponse updateBillingConfiguration(UpdateBillingConfigurationRequest request, Optional<Options> options) {
+        RequestOperation<UpdateBillingConfigurationRequest, UpdateBillingConfigurationResponse> operation
+              = new UpdateBillingConfiguration.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

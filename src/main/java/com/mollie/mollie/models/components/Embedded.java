@@ -13,64 +13,48 @@ import com.mollie.mollie.utils.Utils;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
-import java.util.List;
 import java.util.Optional;
 
 /**
  * Embedded
  * 
- * <p>An object with the embedded resources you requested via the `embed` query string parameter. Only
- * present
- * when the `embed` parameter was used.
+ * <p>Objects embedded via the `_embed` query string parameter, if requested and present.
  */
 public class Embedded {
-    /**
-     * Evidence files submitted by the customer or supplied by the payment method provider.
-     * 
-     * <p>Every file download link is single-use and expires 10 minutes after this response was generated.
-     * Fetch the
-     * dispute again with `embed=evidence` to get fresh links.
-     */
+
     @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("evidence")
-    private Optional<? extends List<EntityDisputeEmbeddedEvidence>> evidence;
+    @JsonProperty("taxScheme")
+    private Optional<? extends EntityTaxScheme> taxScheme;
 
 
     @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("resolution")
-    private Optional<? extends EntityDisputeResolution> resolution;
+    @JsonProperty("invoiceTemplate")
+    private Optional<? extends EntityInvoiceTemplate> invoiceTemplate;
 
     @JsonCreator
     public Embedded(
-            @JsonProperty("evidence") Optional<? extends List<EntityDisputeEmbeddedEvidence>> evidence,
-            @JsonProperty("resolution") Optional<? extends EntityDisputeResolution> resolution) {
-        Utils.checkNotNull(evidence, "evidence");
-        Utils.checkNotNull(resolution, "resolution");
-        this.evidence = evidence;
-        this.resolution = resolution;
+            @JsonProperty("taxScheme") Optional<? extends EntityTaxScheme> taxScheme,
+            @JsonProperty("invoiceTemplate") Optional<? extends EntityInvoiceTemplate> invoiceTemplate) {
+        Utils.checkNotNull(taxScheme, "taxScheme");
+        Utils.checkNotNull(invoiceTemplate, "invoiceTemplate");
+        this.taxScheme = taxScheme;
+        this.invoiceTemplate = invoiceTemplate;
     }
     
     public Embedded() {
         this(Optional.empty(), Optional.empty());
     }
 
-    /**
-     * Evidence files submitted by the customer or supplied by the payment method provider.
-     * 
-     * <p>Every file download link is single-use and expires 10 minutes after this response was generated.
-     * Fetch the
-     * dispute again with `embed=evidence` to get fresh links.
-     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<List<EntityDisputeEmbeddedEvidence>> evidence() {
-        return (Optional<List<EntityDisputeEmbeddedEvidence>>) evidence;
+    public Optional<EntityTaxScheme> taxScheme() {
+        return (Optional<EntityTaxScheme>) taxScheme;
     }
 
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<EntityDisputeResolution> resolution() {
-        return (Optional<EntityDisputeResolution>) resolution;
+    public Optional<EntityInvoiceTemplate> invoiceTemplate() {
+        return (Optional<EntityInvoiceTemplate>) invoiceTemplate;
     }
 
     public static Builder builder() {
@@ -78,43 +62,29 @@ public class Embedded {
     }
 
 
-    /**
-     * Evidence files submitted by the customer or supplied by the payment method provider.
-     * 
-     * <p>Every file download link is single-use and expires 10 minutes after this response was generated.
-     * Fetch the
-     * dispute again with `embed=evidence` to get fresh links.
-     */
-    public Embedded withEvidence(List<EntityDisputeEmbeddedEvidence> evidence) {
-        Utils.checkNotNull(evidence, "evidence");
-        this.evidence = Optional.ofNullable(evidence);
+    public Embedded withTaxScheme(EntityTaxScheme taxScheme) {
+        Utils.checkNotNull(taxScheme, "taxScheme");
+        this.taxScheme = Optional.ofNullable(taxScheme);
         return this;
     }
 
 
-    /**
-     * Evidence files submitted by the customer or supplied by the payment method provider.
-     * 
-     * <p>Every file download link is single-use and expires 10 minutes after this response was generated.
-     * Fetch the
-     * dispute again with `embed=evidence` to get fresh links.
-     */
-    public Embedded withEvidence(Optional<? extends List<EntityDisputeEmbeddedEvidence>> evidence) {
-        Utils.checkNotNull(evidence, "evidence");
-        this.evidence = evidence;
+    public Embedded withTaxScheme(Optional<? extends EntityTaxScheme> taxScheme) {
+        Utils.checkNotNull(taxScheme, "taxScheme");
+        this.taxScheme = taxScheme;
         return this;
     }
 
-    public Embedded withResolution(EntityDisputeResolution resolution) {
-        Utils.checkNotNull(resolution, "resolution");
-        this.resolution = Optional.ofNullable(resolution);
+    public Embedded withInvoiceTemplate(EntityInvoiceTemplate invoiceTemplate) {
+        Utils.checkNotNull(invoiceTemplate, "invoiceTemplate");
+        this.invoiceTemplate = Optional.ofNullable(invoiceTemplate);
         return this;
     }
 
 
-    public Embedded withResolution(Optional<? extends EntityDisputeResolution> resolution) {
-        Utils.checkNotNull(resolution, "resolution");
-        this.resolution = resolution;
+    public Embedded withInvoiceTemplate(Optional<? extends EntityInvoiceTemplate> invoiceTemplate) {
+        Utils.checkNotNull(invoiceTemplate, "invoiceTemplate");
+        this.invoiceTemplate = invoiceTemplate;
         return this;
     }
 
@@ -128,78 +98,64 @@ public class Embedded {
         }
         Embedded other = (Embedded) o;
         return 
-            Utils.enhancedDeepEquals(this.evidence, other.evidence) &&
-            Utils.enhancedDeepEquals(this.resolution, other.resolution);
+            Utils.enhancedDeepEquals(this.taxScheme, other.taxScheme) &&
+            Utils.enhancedDeepEquals(this.invoiceTemplate, other.invoiceTemplate);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            evidence, resolution);
+            taxScheme, invoiceTemplate);
     }
     
     @Override
     public String toString() {
         return Utils.toString(Embedded.class,
-                "evidence", evidence,
-                "resolution", resolution);
+                "taxScheme", taxScheme,
+                "invoiceTemplate", invoiceTemplate);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private Optional<? extends List<EntityDisputeEmbeddedEvidence>> evidence = Optional.empty();
+        private Optional<? extends EntityTaxScheme> taxScheme = Optional.empty();
 
-        private Optional<? extends EntityDisputeResolution> resolution = Optional.empty();
+        private Optional<? extends EntityInvoiceTemplate> invoiceTemplate = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
         }
 
 
-        /**
-         * Evidence files submitted by the customer or supplied by the payment method provider.
-         * 
-         * <p>Every file download link is single-use and expires 10 minutes after this response was generated.
-         * Fetch the
-         * dispute again with `embed=evidence` to get fresh links.
-         */
-        public Builder evidence(List<EntityDisputeEmbeddedEvidence> evidence) {
-            Utils.checkNotNull(evidence, "evidence");
-            this.evidence = Optional.ofNullable(evidence);
+        public Builder taxScheme(EntityTaxScheme taxScheme) {
+            Utils.checkNotNull(taxScheme, "taxScheme");
+            this.taxScheme = Optional.ofNullable(taxScheme);
             return this;
         }
 
-        /**
-         * Evidence files submitted by the customer or supplied by the payment method provider.
-         * 
-         * <p>Every file download link is single-use and expires 10 minutes after this response was generated.
-         * Fetch the
-         * dispute again with `embed=evidence` to get fresh links.
-         */
-        public Builder evidence(Optional<? extends List<EntityDisputeEmbeddedEvidence>> evidence) {
-            Utils.checkNotNull(evidence, "evidence");
-            this.evidence = evidence;
+        public Builder taxScheme(Optional<? extends EntityTaxScheme> taxScheme) {
+            Utils.checkNotNull(taxScheme, "taxScheme");
+            this.taxScheme = taxScheme;
             return this;
         }
 
 
-        public Builder resolution(EntityDisputeResolution resolution) {
-            Utils.checkNotNull(resolution, "resolution");
-            this.resolution = Optional.ofNullable(resolution);
+        public Builder invoiceTemplate(EntityInvoiceTemplate invoiceTemplate) {
+            Utils.checkNotNull(invoiceTemplate, "invoiceTemplate");
+            this.invoiceTemplate = Optional.ofNullable(invoiceTemplate);
             return this;
         }
 
-        public Builder resolution(Optional<? extends EntityDisputeResolution> resolution) {
-            Utils.checkNotNull(resolution, "resolution");
-            this.resolution = resolution;
+        public Builder invoiceTemplate(Optional<? extends EntityInvoiceTemplate> invoiceTemplate) {
+            Utils.checkNotNull(invoiceTemplate, "invoiceTemplate");
+            this.invoiceTemplate = invoiceTemplate;
             return this;
         }
 
         public Embedded build() {
 
             return new Embedded(
-                evidence, resolution);
+                taxScheme, invoiceTemplate);
         }
 
     }
