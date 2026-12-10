@@ -200,7 +200,7 @@ public class DeleteTaxScheme {
                 // no content
                 return res;
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "403", "404", "409", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "401", "403", "404", "409", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     throw ErrorResponse.from(response);
                 } else {
@@ -284,7 +284,7 @@ public class DeleteTaxScheme {
                 // no content
                 return CompletableFuture.completedFuture(res);
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "403", "404", "409", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "401", "403", "404", "409", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     return ErrorResponse.fromAsync(response)
                             .thenCompose(CompletableFuture::failedFuture);

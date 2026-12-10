@@ -214,7 +214,7 @@ public class RevokeMandate {
                 // no content
                 return res;
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "404", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "401", "404", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     throw ErrorResponse.from(response);
                 } else {
@@ -298,7 +298,7 @@ public class RevokeMandate {
                 // no content
                 return CompletableFuture.completedFuture(res);
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "404", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "401", "404", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     return ErrorResponse.fromAsync(response)
                             .thenCompose(CompletableFuture::failedFuture);
