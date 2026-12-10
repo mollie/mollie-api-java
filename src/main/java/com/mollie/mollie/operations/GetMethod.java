@@ -217,7 +217,7 @@ public class GetMethod {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "404", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "404", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     throw ErrorResponse.from(response);
                 } else {
@@ -305,7 +305,7 @@ public class GetMethod {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "404", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "404", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     return ErrorResponse.fromAsync(response)
                             .thenCompose(CompletableFuture::failedFuture);

@@ -216,7 +216,7 @@ public class OauthRevokeTokens {
                 // no content
                 return res;
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "401", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     throw ErrorResponse.from(response);
                 } else {
@@ -301,7 +301,7 @@ public class OauthRevokeTokens {
                 // no content
                 return CompletableFuture.completedFuture(res);
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "401", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     return ErrorResponse.fromAsync(response)
                             .thenCompose(CompletableFuture::failedFuture);

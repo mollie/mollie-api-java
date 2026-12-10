@@ -216,7 +216,7 @@ public class CreateReport {
                 // no content
                 return res;
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "403", "422", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "422", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     throw ErrorResponse.from(response);
                 } else {
@@ -300,7 +300,7 @@ public class CreateReport {
                 // no content
                 return CompletableFuture.completedFuture(res);
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "403", "422", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "422", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     return ErrorResponse.fromAsync(response)
                             .thenCompose(CompletableFuture::failedFuture);
