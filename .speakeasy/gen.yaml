@@ -31,7 +31,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 java:
-  version: 1.12.2
+  version: 1.12.3
   additionalDependencies: []
   additionalPlugins: []
   artifactID: mollie

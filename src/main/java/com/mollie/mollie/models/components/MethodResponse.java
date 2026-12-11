@@ -57,10 +57,12 @@ public class MethodResponse {
     public static final MethodResponse VIPPS = new MethodResponse("vipps");
     public static final MethodResponse VOUCHER = new MethodResponse("voucher");
     public static final MethodResponse WERO = new MethodResponse("wero");
+    public static final MethodResponse GIROPAY = new MethodResponse("giropay");
     public static final MethodResponse KLARNAPAYLATER = new MethodResponse("klarnapaylater");
     public static final MethodResponse KLARNAPAYNOW = new MethodResponse("klarnapaynow");
     public static final MethodResponse KLARNASLICEIT = new MethodResponse("klarnasliceit");
     public static final MethodResponse PAYCONIQ = new MethodResponse("payconiq");
+    public static final MethodResponse SOFORT = new MethodResponse("sofort");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -170,10 +172,12 @@ public class MethodResponse {
         map.put("vipps", VIPPS);
         map.put("voucher", VOUCHER);
         map.put("wero", WERO);
+        map.put("giropay", GIROPAY);
         map.put("klarnapaylater", KLARNAPAYLATER);
         map.put("klarnapaynow", KLARNAPAYNOW);
         map.put("klarnasliceit", KLARNASLICEIT);
         map.put("payconiq", PAYCONIQ);
+        map.put("sofort", SOFORT);
         return map;
     }
 
@@ -215,10 +219,12 @@ public class MethodResponse {
         map.put("vipps", MethodResponseEnum.VIPPS);
         map.put("voucher", MethodResponseEnum.VOUCHER);
         map.put("wero", MethodResponseEnum.WERO);
+        map.put("giropay", MethodResponseEnum.GIROPAY);
         map.put("klarnapaylater", MethodResponseEnum.KLARNAPAYLATER);
         map.put("klarnapaynow", MethodResponseEnum.KLARNAPAYNOW);
         map.put("klarnasliceit", MethodResponseEnum.KLARNASLICEIT);
         map.put("payconiq", MethodResponseEnum.PAYCONIQ);
+        map.put("sofort", MethodResponseEnum.SOFORT);
         return map;
     }
     
@@ -261,10 +267,12 @@ public class MethodResponse {
         VIPPS("vipps"),
         VOUCHER("voucher"),
         WERO("wero"),
+        GIROPAY("giropay"),
         KLARNAPAYLATER("klarnapaylater"),
         KLARNAPAYNOW("klarnapaynow"),
         KLARNASLICEIT("klarnasliceit"),
-        PAYCONIQ("payconiq"),;
+        PAYCONIQ("payconiq"),
+        SOFORT("sofort"),;
 
         private final String value;
 

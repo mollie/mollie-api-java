@@ -2009,3 +2009,13 @@ Based on:
 - [java v1.12.2] .
 ### Releases
 - [Maven Central v1.12.2] https://central.sonatype.com/artifact/com.mollie/mollie/1.12.2 - .
+
+## 2026-12-11 10:05:37
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v1.12.3] .
+### Releases
+- [Maven Central v1.12.3] https://central.sonatype.com/artifact/com.mollie/mollie/1.12.3 - .
