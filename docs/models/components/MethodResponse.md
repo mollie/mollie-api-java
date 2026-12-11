@@ -52,7 +52,9 @@ MethodResponse custom = MethodResponse.of("custom_value");
 | `VIPPS`          | vipps            |
 | `VOUCHER`        | voucher          |
 | `WERO`           | wero             |
+| `GIROPAY`        | giropay          |
 | `KLARNAPAYLATER` | klarnapaylater   |
 | `KLARNAPAYNOW`   | klarnapaynow     |
 | `KLARNASLICEIT`  | klarnasliceit    |
 | `PAYCONIQ`       | payconiq         |
+| `SOFORT`         | sofort           |
