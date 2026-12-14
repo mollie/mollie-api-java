@@ -329,10 +329,16 @@ public class ListSettlementPaymentResponse {
     @JsonProperty("mandateId")
     private JsonNullable<String> mandateId;
 
-
+    /**
+     * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for
+     * recurring
+     * payments, but can also be used on regular payments to enable single-click payments.
+     * 
+     * <p>If `sequenceType` is set to `recurring`, this field is required.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("customerId")
-    private Optional<String> customerId;
+    private JsonNullable<String> customerId;
 
     /**
      * The identifier referring to the [profile](get-profile) this entity belongs to.
@@ -499,7 +505,7 @@ public class ListSettlementPaymentResponse {
             @JsonProperty("sequenceType") SequenceTypeResponse sequenceType,
             @JsonProperty("subscriptionId") JsonNullable<String> subscriptionId,
             @JsonProperty("mandateId") JsonNullable<String> mandateId,
-            @JsonProperty("customerId") Optional<String> customerId,
+            @JsonProperty("customerId") JsonNullable<String> customerId,
             @JsonProperty("profileId") String profileId,
             @JsonProperty("settlementId") JsonNullable<String> settlementId,
             @JsonProperty("orderId") JsonNullable<String> orderId,
@@ -628,7 +634,7 @@ public class ListSettlementPaymentResponse {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), sequenceType, JsonNullable.undefined(),
-            JsonNullable.undefined(), Optional.empty(), profileId,
+            JsonNullable.undefined(), JsonNullable.undefined(), profileId,
             JsonNullable.undefined(), JsonNullable.undefined(), status,
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             createdAt, JsonNullable.undefined(), JsonNullable.undefined(),
@@ -985,8 +991,15 @@ public class ListSettlementPaymentResponse {
         return mandateId;
     }
 
+    /**
+     * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for
+     * recurring
+     * payments, but can also be used on regular payments to enable single-click payments.
+     * 
+     * <p>If `sequenceType` is set to `recurring`, this field is required.
+     */
     @JsonIgnore
-    public Optional<String> customerId() {
+    public JsonNullable<String> customerId() {
         return customerId;
     }
 
@@ -1819,14 +1832,27 @@ public class ListSettlementPaymentResponse {
         return this;
     }
 
+    /**
+     * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for
+     * recurring
+     * payments, but can also be used on regular payments to enable single-click payments.
+     * 
+     * <p>If `sequenceType` is set to `recurring`, this field is required.
+     */
     public ListSettlementPaymentResponse withCustomerId(String customerId) {
         Utils.checkNotNull(customerId, "customerId");
-        this.customerId = Optional.ofNullable(customerId);
+        this.customerId = JsonNullable.of(customerId);
         return this;
     }
 
-
-    public ListSettlementPaymentResponse withCustomerId(Optional<String> customerId) {
+    /**
+     * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for
+     * recurring
+     * payments, but can also be used on regular payments to enable single-click payments.
+     * 
+     * <p>If `sequenceType` is set to `recurring`, this field is required.
+     */
+    public ListSettlementPaymentResponse withCustomerId(JsonNullable<String> customerId) {
         Utils.checkNotNull(customerId, "customerId");
         this.customerId = customerId;
         return this;
@@ -2316,7 +2342,7 @@ public class ListSettlementPaymentResponse {
 
         private JsonNullable<String> mandateId = JsonNullable.undefined();
 
-        private Optional<String> customerId = Optional.empty();
+        private JsonNullable<String> customerId = JsonNullable.undefined();
 
         private String profileId;
 
@@ -3044,13 +3070,27 @@ public class ListSettlementPaymentResponse {
         }
 
 
+        /**
+         * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for
+         * recurring
+         * payments, but can also be used on regular payments to enable single-click payments.
+         * 
+         * <p>If `sequenceType` is set to `recurring`, this field is required.
+         */
         public Builder customerId(String customerId) {
             Utils.checkNotNull(customerId, "customerId");
-            this.customerId = Optional.ofNullable(customerId);
+            this.customerId = JsonNullable.of(customerId);
             return this;
         }
 
-        public Builder customerId(Optional<String> customerId) {
+        /**
+         * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for
+         * recurring
+         * payments, but can also be used on regular payments to enable single-click payments.
+         * 
+         * <p>If `sequenceType` is set to `recurring`, this field is required.
+         */
+        public Builder customerId(JsonNullable<String> customerId) {
             Utils.checkNotNull(customerId, "customerId");
             this.customerId = customerId;
             return this;
