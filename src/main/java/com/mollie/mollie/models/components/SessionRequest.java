@@ -60,7 +60,9 @@ public class SessionRequest {
     /**
      * &gt; 🚧 Private beta
      * &gt;
-     * &gt; This property is currently in private beta, and the final specification may still change.
+     * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+     * can
+     * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
      * 
      * <p>Declare which customer details should be collected during checkout. Mollie can collect these details
      * for you
@@ -85,7 +87,9 @@ public class SessionRequest {
     /**
      * &gt; 🚧 Private beta
      * &gt;
-     * &gt; This property is currently in private beta, and the final specification may still change.
+     * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+     * can
+     * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
      * 
      * <p>Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
      * 
@@ -253,7 +257,9 @@ public class SessionRequest {
     /**
      * &gt; 🚧 Private beta
      * &gt;
-     * &gt; This property is currently in private beta, and the final specification may still change.
+     * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+     * can
+     * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
      * 
      * <p>Declare which customer details should be collected during checkout. Mollie can collect these details
      * for you
@@ -282,7 +288,9 @@ public class SessionRequest {
     /**
      * &gt; 🚧 Private beta
      * &gt;
-     * &gt; This property is currently in private beta, and the final specification may still change.
+     * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+     * can
+     * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
      * 
      * <p>Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
      * 
@@ -409,7 +417,9 @@ public class SessionRequest {
     /**
      * &gt; 🚧 Private beta
      * &gt;
-     * &gt; This property is currently in private beta, and the final specification may still change.
+     * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+     * can
+     * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
      * 
      * <p>Declare which customer details should be collected during checkout. Mollie can collect these details
      * for you
@@ -427,7 +437,9 @@ public class SessionRequest {
     /**
      * &gt; 🚧 Private beta
      * &gt;
-     * &gt; This property is currently in private beta, and the final specification may still change.
+     * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+     * can
+     * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
      * 
      * <p>Declare which customer details should be collected during checkout. Mollie can collect these details
      * for you
@@ -470,7 +482,9 @@ public class SessionRequest {
     /**
      * &gt; 🚧 Private beta
      * &gt;
-     * &gt; This property is currently in private beta, and the final specification may still change.
+     * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+     * can
+     * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
      * 
      * <p>Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
      * 
@@ -488,7 +502,9 @@ public class SessionRequest {
     /**
      * &gt; 🚧 Private beta
      * &gt;
-     * &gt; This property is currently in private beta, and the final specification may still change.
+     * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+     * can
+     * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
      * 
      * <p>Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
      * 
@@ -774,7 +790,9 @@ public class SessionRequest {
         /**
          * &gt; 🚧 Private beta
          * &gt;
-         * &gt; This property is currently in private beta, and the final specification may still change.
+         * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+         * can
+         * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
          * 
          * <p>Declare which customer details should be collected during checkout. Mollie can collect these details
          * for you
@@ -791,7 +809,9 @@ public class SessionRequest {
         /**
          * &gt; 🚧 Private beta
          * &gt;
-         * &gt; This property is currently in private beta, and the final specification may still change.
+         * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+         * can
+         * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
          * 
          * <p>Declare which customer details should be collected during checkout. Mollie can collect these details
          * for you
@@ -835,7 +855,9 @@ public class SessionRequest {
         /**
          * &gt; 🚧 Private beta
          * &gt;
-         * &gt; This property is currently in private beta, and the final specification may still change.
+         * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+         * can
+         * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
          * 
          * <p>Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
          * 
@@ -852,7 +874,9 @@ public class SessionRequest {
         /**
          * &gt; 🚧 Private beta
          * &gt;
-         * &gt; This property is currently in private beta, and the final specification may still change.
+         * &gt; This feature of Mollie Components is in private beta. If you are interested in early access you
+         * can
+         * &gt; [reach out to us](mailto:mollie-components-beta@mollie.com).
          * 
          * <p>Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
          * 

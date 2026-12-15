@@ -43,12 +43,6 @@ public class CheckoutSessions {
     /**
      * Create Checkout Session
      * 
-     * <p>&gt; 🚧 Beta feature
-     * &gt;
-     * &gt; This feature is currently in beta.
-     * &gt;
-     * &gt; The `shipping` and `requiredCustomerDetails` properties are still in private beta.
-     * 
      * <p>Create a Checkout Session to start a checkout process with Mollie Components.
      * 
      * <p>If set, this operation will use one of Security#apiKey, Security#advancedAccessToken, or
@@ -62,12 +56,6 @@ public class CheckoutSessions {
 
     /**
      * Create Checkout Session
-     * 
-     * <p>&gt; 🚧 Beta feature
-     * &gt;
-     * &gt; This feature is currently in beta.
-     * &gt;
-     * &gt; The `shipping` and `requiredCustomerDetails` properties are still in private beta.
      * 
      * <p>Create a Checkout Session to start a checkout process with Mollie Components.
      * 
@@ -84,12 +72,6 @@ public class CheckoutSessions {
 
     /**
      * Create Checkout Session
-     * 
-     * <p>&gt; 🚧 Beta feature
-     * &gt;
-     * &gt; This feature is currently in beta.
-     * &gt;
-     * &gt; The `shipping` and `requiredCustomerDetails` properties are still in private beta.
      * 
      * <p>Create a Checkout Session to start a checkout process with Mollie Components.
      * 
@@ -112,12 +94,6 @@ public class CheckoutSessions {
 
     /**
      * Create Checkout Session
-     * 
-     * <p>&gt; 🚧 Beta feature
-     * &gt;
-     * &gt; This feature is currently in beta.
-     * &gt;
-     * &gt; The `shipping` and `requiredCustomerDetails` properties are still in private beta.
      * 
      * <p>Create a Checkout Session to start a checkout process with Mollie Components.
      * 
@@ -152,12 +128,6 @@ public class CheckoutSessions {
     /**
      * Get Checkout Session
      * 
-     * <p>&gt; 🚧 Beta feature
-     * &gt;
-     * &gt; This feature is currently in beta.
-     * &gt;
-     * &gt; The `shipping` and `requiredCustomerDetails` properties are still in private beta.
-     * 
      * <p>Retrieve a Checkout Session to view its details and status to inform your customers about the
      * checkout process.
      * 
@@ -172,12 +142,6 @@ public class CheckoutSessions {
 
     /**
      * Get Checkout Session
-     * 
-     * <p>&gt; 🚧 Beta feature
-     * &gt;
-     * &gt; This feature is currently in beta.
-     * &gt;
-     * &gt; The `shipping` and `requiredCustomerDetails` properties are still in private beta.
      * 
      * <p>Retrieve a Checkout Session to view its details and status to inform your customers about the
      * checkout process.
@@ -196,12 +160,6 @@ public class CheckoutSessions {
 
     /**
      * Get Checkout Session
-     * 
-     * <p>&gt; 🚧 Beta feature
-     * &gt;
-     * &gt; This feature is currently in beta.
-     * &gt;
-     * &gt; The `shipping` and `requiredCustomerDetails` properties are still in private beta.
      * 
      * <p>Retrieve a Checkout Session to view its details and status to inform your customers about the
      * checkout process.
@@ -225,12 +183,6 @@ public class CheckoutSessions {
 
     /**
      * Get Checkout Session
-     * 
-     * <p>&gt; 🚧 Beta feature
-     * &gt;
-     * &gt; This feature is currently in beta.
-     * &gt;
-     * &gt; The `shipping` and `requiredCustomerDetails` properties are still in private beta.
      * 
      * <p>Retrieve a Checkout Session to view its details and status to inform your customers about the
      * checkout process.
