@@ -2,6 +2,11 @@
 
 A failure code to help understand why the payment failed.
 
+Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+as-is (title case, with a space), unlike every other value in this enum.
+It's distinct from `unknown_reason`, which is the equivalent fallback for
+card payments.
+
 ## Example Usage
 
 ```java
@@ -26,10 +31,13 @@ PaymentDetailsFailureReasonResponse custom = PaymentDetailsFailureReasonResponse
 | `CARD_EXPIRED`                   | card_expired                     |
 | `INACTIVE_CARD`                  | inactive_card                    |
 | `INSUFFICIENT_FUNDS`             | insufficient_funds               |
+| `INVALID_ACCOUNT`                | invalid_account                  |
 | `INVALID_CVV`                    | invalid_cvv                      |
 | `INVALID_CARD_HOLDER_NAME`       | invalid_card_holder_name         |
 | `INVALID_CARD_NUMBER`            | invalid_card_number              |
 | `INVALID_CARD_TYPE`              | invalid_card_type                |
 | `POSSIBLE_FRAUD`                 | possible_fraud                   |
 | `REFUSED_BY_ISSUER`              | refused_by_issuer                |
-| `UNKNOWN_REASON`                 | unknown_reason                   |
+| `SHOPPER_BLOCKED_CARD`           | shopper_blocked_card             |
+| `UNKNOWN_REASON_LOWER`           | unknown_reason                   |
+| `UNKNOWN_REASON_MIXED`           | Unknown reason                   |

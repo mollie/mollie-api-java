@@ -6,7 +6,7 @@ package com.mollie.mollie.models.operations;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.mollie.mollie.models.components.CaptureResponse;
+import com.mollie.mollie.models.components.CaptureResponseEmbedded;
 import com.mollie.mollie.utils.Response;
 import com.mollie.mollie.utils.Utils;
 import java.io.InputStream;
@@ -37,22 +37,22 @@ public class GetCaptureResponse implements Response {
     /**
      * The capture object.
      */
-    private Optional<? extends CaptureResponse> captureResponse;
+    private Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded;
 
     @JsonCreator
     public GetCaptureResponse(
             String contentType,
             int statusCode,
             HttpResponse<InputStream> rawResponse,
-            Optional<? extends CaptureResponse> captureResponse) {
+            Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded) {
         Utils.checkNotNull(contentType, "contentType");
         Utils.checkNotNull(statusCode, "statusCode");
         Utils.checkNotNull(rawResponse, "rawResponse");
-        Utils.checkNotNull(captureResponse, "captureResponse");
+        Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
         this.contentType = contentType;
         this.statusCode = statusCode;
         this.rawResponse = rawResponse;
-        this.captureResponse = captureResponse;
+        this.captureResponseEmbedded = captureResponseEmbedded;
     }
     
     public GetCaptureResponse(
@@ -92,8 +92,8 @@ public class GetCaptureResponse implements Response {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<CaptureResponse> captureResponse() {
-        return (Optional<CaptureResponse>) captureResponse;
+    public Optional<CaptureResponseEmbedded> captureResponseEmbedded() {
+        return (Optional<CaptureResponseEmbedded>) captureResponseEmbedded;
     }
 
     public static Builder builder() {
@@ -131,9 +131,9 @@ public class GetCaptureResponse implements Response {
     /**
      * The capture object.
      */
-    public GetCaptureResponse withCaptureResponse(CaptureResponse captureResponse) {
-        Utils.checkNotNull(captureResponse, "captureResponse");
-        this.captureResponse = Optional.ofNullable(captureResponse);
+    public GetCaptureResponse withCaptureResponseEmbedded(CaptureResponseEmbedded captureResponseEmbedded) {
+        Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
+        this.captureResponseEmbedded = Optional.ofNullable(captureResponseEmbedded);
         return this;
     }
 
@@ -141,9 +141,9 @@ public class GetCaptureResponse implements Response {
     /**
      * The capture object.
      */
-    public GetCaptureResponse withCaptureResponse(Optional<? extends CaptureResponse> captureResponse) {
-        Utils.checkNotNull(captureResponse, "captureResponse");
-        this.captureResponse = captureResponse;
+    public GetCaptureResponse withCaptureResponseEmbedded(Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded) {
+        Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
+        this.captureResponseEmbedded = captureResponseEmbedded;
         return this;
     }
 
@@ -160,14 +160,14 @@ public class GetCaptureResponse implements Response {
             Utils.enhancedDeepEquals(this.contentType, other.contentType) &&
             Utils.enhancedDeepEquals(this.statusCode, other.statusCode) &&
             Utils.enhancedDeepEquals(this.rawResponse, other.rawResponse) &&
-            Utils.enhancedDeepEquals(this.captureResponse, other.captureResponse);
+            Utils.enhancedDeepEquals(this.captureResponseEmbedded, other.captureResponseEmbedded);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             contentType, statusCode, rawResponse,
-            captureResponse);
+            captureResponseEmbedded);
     }
     
     @Override
@@ -176,7 +176,7 @@ public class GetCaptureResponse implements Response {
                 "contentType", contentType,
                 "statusCode", statusCode,
                 "rawResponse", rawResponse,
-                "captureResponse", captureResponse);
+                "captureResponseEmbedded", captureResponseEmbedded);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -188,7 +188,7 @@ public class GetCaptureResponse implements Response {
 
         private HttpResponse<InputStream> rawResponse;
 
-        private Optional<? extends CaptureResponse> captureResponse = Optional.empty();
+        private Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -228,18 +228,18 @@ public class GetCaptureResponse implements Response {
         /**
          * The capture object.
          */
-        public Builder captureResponse(CaptureResponse captureResponse) {
-            Utils.checkNotNull(captureResponse, "captureResponse");
-            this.captureResponse = Optional.ofNullable(captureResponse);
+        public Builder captureResponseEmbedded(CaptureResponseEmbedded captureResponseEmbedded) {
+            Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
+            this.captureResponseEmbedded = Optional.ofNullable(captureResponseEmbedded);
             return this;
         }
 
         /**
          * The capture object.
          */
-        public Builder captureResponse(Optional<? extends CaptureResponse> captureResponse) {
-            Utils.checkNotNull(captureResponse, "captureResponse");
-            this.captureResponse = captureResponse;
+        public Builder captureResponseEmbedded(Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded) {
+            Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
+            this.captureResponseEmbedded = captureResponseEmbedded;
             return this;
         }
 
@@ -247,7 +247,7 @@ public class GetCaptureResponse implements Response {
 
             return new GetCaptureResponse(
                 contentType, statusCode, rawResponse,
-                captureResponse);
+                captureResponseEmbedded);
         }
 
     }

@@ -39,6 +39,8 @@ public class AsyncClient {
 
     private final AsyncBalanceTransfers balanceTransfers;
 
+    private final AsyncResellPricing resellPricing;
+
     private final AsyncInvoiceTemplates invoiceTemplates;
 
     private final AsyncTaxSchemes taxSchemes;
@@ -145,6 +147,10 @@ public class AsyncClient {
 
     public AsyncBalanceTransfers balanceTransfers() {
         return balanceTransfers;
+    }
+
+    public AsyncResellPricing resellPricing() {
+        return resellPricing;
     }
 
     public AsyncInvoiceTemplates invoiceTemplates() {
@@ -264,6 +270,7 @@ public class AsyncClient {
         this.webhooks = new AsyncWebhooks(syncSDK.webhooks(), sdkConfiguration);
         this.webhookEvents = new AsyncWebhookEvents(syncSDK.webhookEvents(), sdkConfiguration);
         this.balanceTransfers = new AsyncBalanceTransfers(syncSDK.balanceTransfers(), sdkConfiguration);
+        this.resellPricing = new AsyncResellPricing(syncSDK.resellPricing(), sdkConfiguration);
         this.invoiceTemplates = new AsyncInvoiceTemplates(syncSDK.invoiceTemplates(), sdkConfiguration);
         this.taxSchemes = new AsyncTaxSchemes(syncSDK.taxSchemes(), sdkConfiguration);
         this.payments = new AsyncPayments(syncSDK.payments(), sdkConfiguration);

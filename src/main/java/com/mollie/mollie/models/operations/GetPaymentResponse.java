@@ -6,7 +6,7 @@ package com.mollie.mollie.models.operations;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.mollie.mollie.models.components.PaymentResponse;
+import com.mollie.mollie.models.components.PaymentResponseEmbedded;
 import com.mollie.mollie.utils.Response;
 import com.mollie.mollie.utils.Utils;
 import java.io.InputStream;
@@ -37,22 +37,22 @@ public class GetPaymentResponse implements Response {
     /**
      * The payment object.
      */
-    private Optional<? extends PaymentResponse> paymentResponse;
+    private Optional<? extends PaymentResponseEmbedded> paymentResponseEmbedded;
 
     @JsonCreator
     public GetPaymentResponse(
             String contentType,
             int statusCode,
             HttpResponse<InputStream> rawResponse,
-            Optional<? extends PaymentResponse> paymentResponse) {
+            Optional<? extends PaymentResponseEmbedded> paymentResponseEmbedded) {
         Utils.checkNotNull(contentType, "contentType");
         Utils.checkNotNull(statusCode, "statusCode");
         Utils.checkNotNull(rawResponse, "rawResponse");
-        Utils.checkNotNull(paymentResponse, "paymentResponse");
+        Utils.checkNotNull(paymentResponseEmbedded, "paymentResponseEmbedded");
         this.contentType = contentType;
         this.statusCode = statusCode;
         this.rawResponse = rawResponse;
-        this.paymentResponse = paymentResponse;
+        this.paymentResponseEmbedded = paymentResponseEmbedded;
     }
     
     public GetPaymentResponse(
@@ -92,8 +92,8 @@ public class GetPaymentResponse implements Response {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<PaymentResponse> paymentResponse() {
-        return (Optional<PaymentResponse>) paymentResponse;
+    public Optional<PaymentResponseEmbedded> paymentResponseEmbedded() {
+        return (Optional<PaymentResponseEmbedded>) paymentResponseEmbedded;
     }
 
     public static Builder builder() {
@@ -131,9 +131,9 @@ public class GetPaymentResponse implements Response {
     /**
      * The payment object.
      */
-    public GetPaymentResponse withPaymentResponse(PaymentResponse paymentResponse) {
-        Utils.checkNotNull(paymentResponse, "paymentResponse");
-        this.paymentResponse = Optional.ofNullable(paymentResponse);
+    public GetPaymentResponse withPaymentResponseEmbedded(PaymentResponseEmbedded paymentResponseEmbedded) {
+        Utils.checkNotNull(paymentResponseEmbedded, "paymentResponseEmbedded");
+        this.paymentResponseEmbedded = Optional.ofNullable(paymentResponseEmbedded);
         return this;
     }
 
@@ -141,9 +141,9 @@ public class GetPaymentResponse implements Response {
     /**
      * The payment object.
      */
-    public GetPaymentResponse withPaymentResponse(Optional<? extends PaymentResponse> paymentResponse) {
-        Utils.checkNotNull(paymentResponse, "paymentResponse");
-        this.paymentResponse = paymentResponse;
+    public GetPaymentResponse withPaymentResponseEmbedded(Optional<? extends PaymentResponseEmbedded> paymentResponseEmbedded) {
+        Utils.checkNotNull(paymentResponseEmbedded, "paymentResponseEmbedded");
+        this.paymentResponseEmbedded = paymentResponseEmbedded;
         return this;
     }
 
@@ -160,14 +160,14 @@ public class GetPaymentResponse implements Response {
             Utils.enhancedDeepEquals(this.contentType, other.contentType) &&
             Utils.enhancedDeepEquals(this.statusCode, other.statusCode) &&
             Utils.enhancedDeepEquals(this.rawResponse, other.rawResponse) &&
-            Utils.enhancedDeepEquals(this.paymentResponse, other.paymentResponse);
+            Utils.enhancedDeepEquals(this.paymentResponseEmbedded, other.paymentResponseEmbedded);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             contentType, statusCode, rawResponse,
-            paymentResponse);
+            paymentResponseEmbedded);
     }
     
     @Override
@@ -176,7 +176,7 @@ public class GetPaymentResponse implements Response {
                 "contentType", contentType,
                 "statusCode", statusCode,
                 "rawResponse", rawResponse,
-                "paymentResponse", paymentResponse);
+                "paymentResponseEmbedded", paymentResponseEmbedded);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -188,7 +188,7 @@ public class GetPaymentResponse implements Response {
 
         private HttpResponse<InputStream> rawResponse;
 
-        private Optional<? extends PaymentResponse> paymentResponse = Optional.empty();
+        private Optional<? extends PaymentResponseEmbedded> paymentResponseEmbedded = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -228,18 +228,18 @@ public class GetPaymentResponse implements Response {
         /**
          * The payment object.
          */
-        public Builder paymentResponse(PaymentResponse paymentResponse) {
-            Utils.checkNotNull(paymentResponse, "paymentResponse");
-            this.paymentResponse = Optional.ofNullable(paymentResponse);
+        public Builder paymentResponseEmbedded(PaymentResponseEmbedded paymentResponseEmbedded) {
+            Utils.checkNotNull(paymentResponseEmbedded, "paymentResponseEmbedded");
+            this.paymentResponseEmbedded = Optional.ofNullable(paymentResponseEmbedded);
             return this;
         }
 
         /**
          * The payment object.
          */
-        public Builder paymentResponse(Optional<? extends PaymentResponse> paymentResponse) {
-            Utils.checkNotNull(paymentResponse, "paymentResponse");
-            this.paymentResponse = paymentResponse;
+        public Builder paymentResponseEmbedded(Optional<? extends PaymentResponseEmbedded> paymentResponseEmbedded) {
+            Utils.checkNotNull(paymentResponseEmbedded, "paymentResponseEmbedded");
+            this.paymentResponseEmbedded = paymentResponseEmbedded;
             return this;
         }
 
@@ -247,7 +247,7 @@ public class GetPaymentResponse implements Response {
 
             return new GetPaymentResponse(
                 contentType, statusCode, rawResponse,
-                paymentResponse);
+                paymentResponseEmbedded);
         }
 
     }

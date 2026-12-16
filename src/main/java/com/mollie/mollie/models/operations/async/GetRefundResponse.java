@@ -6,7 +6,7 @@ package com.mollie.mollie.models.operations.async;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.mollie.mollie.models.components.RefundResponse;
+import com.mollie.mollie.models.components.RefundResponseEmbedded;
 import com.mollie.mollie.utils.AsyncResponse;
 import com.mollie.mollie.utils.Blob;
 import com.mollie.mollie.utils.Utils;
@@ -37,22 +37,22 @@ public class GetRefundResponse implements AsyncResponse {
     /**
      * The payment object.
      */
-    private Optional<? extends RefundResponse> refundResponse;
+    private Optional<? extends RefundResponseEmbedded> refundResponseEmbedded;
 
     @JsonCreator
     public GetRefundResponse(
             String contentType,
             int statusCode,
             HttpResponse<Blob> rawResponse,
-            Optional<? extends RefundResponse> refundResponse) {
+            Optional<? extends RefundResponseEmbedded> refundResponseEmbedded) {
         Utils.checkNotNull(contentType, "contentType");
         Utils.checkNotNull(statusCode, "statusCode");
         Utils.checkNotNull(rawResponse, "rawResponse");
-        Utils.checkNotNull(refundResponse, "refundResponse");
+        Utils.checkNotNull(refundResponseEmbedded, "refundResponseEmbedded");
         this.contentType = contentType;
         this.statusCode = statusCode;
         this.rawResponse = rawResponse;
-        this.refundResponse = refundResponse;
+        this.refundResponseEmbedded = refundResponseEmbedded;
     }
     
     public GetRefundResponse(
@@ -92,8 +92,8 @@ public class GetRefundResponse implements AsyncResponse {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<RefundResponse> refundResponse() {
-        return (Optional<RefundResponse>) refundResponse;
+    public Optional<RefundResponseEmbedded> refundResponseEmbedded() {
+        return (Optional<RefundResponseEmbedded>) refundResponseEmbedded;
     }
 
     public static Builder builder() {
@@ -131,9 +131,9 @@ public class GetRefundResponse implements AsyncResponse {
     /**
      * The payment object.
      */
-    public GetRefundResponse withRefundResponse(RefundResponse refundResponse) {
-        Utils.checkNotNull(refundResponse, "refundResponse");
-        this.refundResponse = Optional.ofNullable(refundResponse);
+    public GetRefundResponse withRefundResponseEmbedded(RefundResponseEmbedded refundResponseEmbedded) {
+        Utils.checkNotNull(refundResponseEmbedded, "refundResponseEmbedded");
+        this.refundResponseEmbedded = Optional.ofNullable(refundResponseEmbedded);
         return this;
     }
 
@@ -141,9 +141,9 @@ public class GetRefundResponse implements AsyncResponse {
     /**
      * The payment object.
      */
-    public GetRefundResponse withRefundResponse(Optional<? extends RefundResponse> refundResponse) {
-        Utils.checkNotNull(refundResponse, "refundResponse");
-        this.refundResponse = refundResponse;
+    public GetRefundResponse withRefundResponseEmbedded(Optional<? extends RefundResponseEmbedded> refundResponseEmbedded) {
+        Utils.checkNotNull(refundResponseEmbedded, "refundResponseEmbedded");
+        this.refundResponseEmbedded = refundResponseEmbedded;
         return this;
     }
 
@@ -160,14 +160,14 @@ public class GetRefundResponse implements AsyncResponse {
             Utils.enhancedDeepEquals(this.contentType, other.contentType) &&
             Utils.enhancedDeepEquals(this.statusCode, other.statusCode) &&
             Utils.enhancedDeepEquals(this.rawResponse, other.rawResponse) &&
-            Utils.enhancedDeepEquals(this.refundResponse, other.refundResponse);
+            Utils.enhancedDeepEquals(this.refundResponseEmbedded, other.refundResponseEmbedded);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             contentType, statusCode, rawResponse,
-            refundResponse);
+            refundResponseEmbedded);
     }
     
     @Override
@@ -176,7 +176,7 @@ public class GetRefundResponse implements AsyncResponse {
                 "contentType", contentType,
                 "statusCode", statusCode,
                 "rawResponse", rawResponse,
-                "refundResponse", refundResponse);
+                "refundResponseEmbedded", refundResponseEmbedded);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -188,7 +188,7 @@ public class GetRefundResponse implements AsyncResponse {
 
         private HttpResponse<Blob> rawResponse;
 
-        private Optional<? extends RefundResponse> refundResponse = Optional.empty();
+        private Optional<? extends RefundResponseEmbedded> refundResponseEmbedded = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -228,18 +228,18 @@ public class GetRefundResponse implements AsyncResponse {
         /**
          * The payment object.
          */
-        public Builder refundResponse(RefundResponse refundResponse) {
-            Utils.checkNotNull(refundResponse, "refundResponse");
-            this.refundResponse = Optional.ofNullable(refundResponse);
+        public Builder refundResponseEmbedded(RefundResponseEmbedded refundResponseEmbedded) {
+            Utils.checkNotNull(refundResponseEmbedded, "refundResponseEmbedded");
+            this.refundResponseEmbedded = Optional.ofNullable(refundResponseEmbedded);
             return this;
         }
 
         /**
          * The payment object.
          */
-        public Builder refundResponse(Optional<? extends RefundResponse> refundResponse) {
-            Utils.checkNotNull(refundResponse, "refundResponse");
-            this.refundResponse = refundResponse;
+        public Builder refundResponseEmbedded(Optional<? extends RefundResponseEmbedded> refundResponseEmbedded) {
+            Utils.checkNotNull(refundResponseEmbedded, "refundResponseEmbedded");
+            this.refundResponseEmbedded = refundResponseEmbedded;
             return this;
         }
 
@@ -247,7 +247,7 @@ public class GetRefundResponse implements AsyncResponse {
 
             return new GetRefundResponse(
                 contentType, statusCode, rawResponse,
-                refundResponse);
+                refundResponseEmbedded);
         }
 
     }

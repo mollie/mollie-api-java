@@ -11,7 +11,7 @@ import static com.mollie.mollie.operations.Operations.AsyncRequestOperation;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.mollie.mollie.SDKConfiguration;
 import com.mollie.mollie.SecuritySource;
-import com.mollie.mollie.models.components.EntityChargeback;
+import com.mollie.mollie.models.components.EntityChargebackEmbedded;
 import com.mollie.mollie.models.errors.APIException;
 import com.mollie.mollie.models.errors.ErrorResponse;
 import com.mollie.mollie.models.operations.GetChargebackRequest;
@@ -210,7 +210,7 @@ public class GetChargeback {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return res.withEntityChargeback(Utils.unmarshal(response, new TypeReference<EntityChargeback>() {}));
+                    return res.withEntityChargebackEmbedded(Utils.unmarshal(response, new TypeReference<EntityChargebackEmbedded>() {}));
                 } else {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
@@ -297,8 +297,8 @@ public class GetChargeback {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return Utils.unmarshalAsync(response, new TypeReference<EntityChargeback>() {})
-                            .thenApply(res::withEntityChargeback);
+                    return Utils.unmarshalAsync(response, new TypeReference<EntityChargebackEmbedded>() {})
+                            .thenApply(res::withEntityChargebackEmbedded);
                 } else {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }

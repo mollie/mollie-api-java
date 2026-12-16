@@ -56,8 +56,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Create a new invoice template for your organization.
      * 
@@ -74,8 +73,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Create a new invoice template for your organization.
      * 
@@ -95,8 +93,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Create a new invoice template for your organization.
      * 
@@ -121,8 +118,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Create a new invoice template for your organization.
      * 
@@ -158,8 +154,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Retrieve a paginated list of all invoice templates for your organization. If no invoice templates
      * are available,
@@ -178,8 +173,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Retrieve a paginated list of all invoice templates for your organization. If no invoice templates
      * are available,
@@ -200,8 +194,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Retrieve a paginated list of all invoice templates for your organization. If no invoice templates
      * are available,
@@ -225,8 +218,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Retrieve a single invoice template by its ID.
      * 
@@ -243,8 +235,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Retrieve a single invoice template by its ID.
      * 
@@ -264,8 +255,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Retrieve a single invoice template by its ID.
      * 
@@ -290,8 +280,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Retrieve a single invoice template by its ID.
      * 
@@ -327,8 +316,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Update one or more fields of an invoice template. Fields that are omitted are left unchanged.
      * Updating a template
@@ -347,8 +335,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Update one or more fields of an invoice template. Fields that are omitted are left unchanged.
      * Updating a template
@@ -369,8 +356,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Update one or more fields of an invoice template. Fields that are omitted are left unchanged.
      * Updating a template
@@ -394,8 +380,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Delete an invoice template. All client billing configurations referencing it are detached from it as
      * part of the
@@ -414,8 +399,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Delete an invoice template. All client billing configurations referencing it are detached from it as
      * part of the
@@ -437,8 +421,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Delete an invoice template. All client billing configurations referencing it are detached from it as
      * part of the
@@ -465,8 +448,7 @@ public class InvoiceTemplates {
      * 
      * <p>&gt; 🚧 Beta feature
      * &gt;
-     * &gt; This feature is currently in private beta, and the final specification may still change. To
-     * &gt; join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+     * &gt; This feature is currently in private beta, and the final specification may still change.
      * 
      * <p>Delete an invoice template. All client billing configurations referencing it are detached from it as
      * part of the
