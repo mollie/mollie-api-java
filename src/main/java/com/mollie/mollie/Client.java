@@ -77,6 +77,9 @@ public class Client {
     private final BalanceTransfers balanceTransfers;
 
 
+    private final ResellPricing resellPricing;
+
+
     private final InvoiceTemplates invoiceTemplates;
 
 
@@ -221,6 +224,11 @@ public class Client {
 
     public BalanceTransfers balanceTransfers() {
         return balanceTransfers;
+    }
+
+
+    public ResellPricing resellPricing() {
+        return resellPricing;
     }
 
 
@@ -556,6 +564,7 @@ public class Client {
         this.webhooks = new Webhooks(sdkConfiguration);
         this.webhookEvents = new WebhookEvents(sdkConfiguration);
         this.balanceTransfers = new BalanceTransfers(sdkConfiguration);
+        this.resellPricing = new ResellPricing(sdkConfiguration);
         this.invoiceTemplates = new InvoiceTemplates(sdkConfiguration);
         this.taxSchemes = new TaxSchemes(sdkConfiguration);
         this.payments = new Payments(sdkConfiguration);

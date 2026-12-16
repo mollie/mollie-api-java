@@ -6,7 +6,7 @@ package com.mollie.mollie.models.operations.async;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.mollie.mollie.models.components.EntityChargeback;
+import com.mollie.mollie.models.components.EntityChargebackEmbedded;
 import com.mollie.mollie.utils.AsyncResponse;
 import com.mollie.mollie.utils.Blob;
 import com.mollie.mollie.utils.Utils;
@@ -37,22 +37,22 @@ public class GetChargebackResponse implements AsyncResponse {
     /**
      * The chargeback object.
      */
-    private Optional<? extends EntityChargeback> entityChargeback;
+    private Optional<? extends EntityChargebackEmbedded> entityChargebackEmbedded;
 
     @JsonCreator
     public GetChargebackResponse(
             String contentType,
             int statusCode,
             HttpResponse<Blob> rawResponse,
-            Optional<? extends EntityChargeback> entityChargeback) {
+            Optional<? extends EntityChargebackEmbedded> entityChargebackEmbedded) {
         Utils.checkNotNull(contentType, "contentType");
         Utils.checkNotNull(statusCode, "statusCode");
         Utils.checkNotNull(rawResponse, "rawResponse");
-        Utils.checkNotNull(entityChargeback, "entityChargeback");
+        Utils.checkNotNull(entityChargebackEmbedded, "entityChargebackEmbedded");
         this.contentType = contentType;
         this.statusCode = statusCode;
         this.rawResponse = rawResponse;
-        this.entityChargeback = entityChargeback;
+        this.entityChargebackEmbedded = entityChargebackEmbedded;
     }
     
     public GetChargebackResponse(
@@ -92,8 +92,8 @@ public class GetChargebackResponse implements AsyncResponse {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<EntityChargeback> entityChargeback() {
-        return (Optional<EntityChargeback>) entityChargeback;
+    public Optional<EntityChargebackEmbedded> entityChargebackEmbedded() {
+        return (Optional<EntityChargebackEmbedded>) entityChargebackEmbedded;
     }
 
     public static Builder builder() {
@@ -131,9 +131,9 @@ public class GetChargebackResponse implements AsyncResponse {
     /**
      * The chargeback object.
      */
-    public GetChargebackResponse withEntityChargeback(EntityChargeback entityChargeback) {
-        Utils.checkNotNull(entityChargeback, "entityChargeback");
-        this.entityChargeback = Optional.ofNullable(entityChargeback);
+    public GetChargebackResponse withEntityChargebackEmbedded(EntityChargebackEmbedded entityChargebackEmbedded) {
+        Utils.checkNotNull(entityChargebackEmbedded, "entityChargebackEmbedded");
+        this.entityChargebackEmbedded = Optional.ofNullable(entityChargebackEmbedded);
         return this;
     }
 
@@ -141,9 +141,9 @@ public class GetChargebackResponse implements AsyncResponse {
     /**
      * The chargeback object.
      */
-    public GetChargebackResponse withEntityChargeback(Optional<? extends EntityChargeback> entityChargeback) {
-        Utils.checkNotNull(entityChargeback, "entityChargeback");
-        this.entityChargeback = entityChargeback;
+    public GetChargebackResponse withEntityChargebackEmbedded(Optional<? extends EntityChargebackEmbedded> entityChargebackEmbedded) {
+        Utils.checkNotNull(entityChargebackEmbedded, "entityChargebackEmbedded");
+        this.entityChargebackEmbedded = entityChargebackEmbedded;
         return this;
     }
 
@@ -160,14 +160,14 @@ public class GetChargebackResponse implements AsyncResponse {
             Utils.enhancedDeepEquals(this.contentType, other.contentType) &&
             Utils.enhancedDeepEquals(this.statusCode, other.statusCode) &&
             Utils.enhancedDeepEquals(this.rawResponse, other.rawResponse) &&
-            Utils.enhancedDeepEquals(this.entityChargeback, other.entityChargeback);
+            Utils.enhancedDeepEquals(this.entityChargebackEmbedded, other.entityChargebackEmbedded);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             contentType, statusCode, rawResponse,
-            entityChargeback);
+            entityChargebackEmbedded);
     }
     
     @Override
@@ -176,7 +176,7 @@ public class GetChargebackResponse implements AsyncResponse {
                 "contentType", contentType,
                 "statusCode", statusCode,
                 "rawResponse", rawResponse,
-                "entityChargeback", entityChargeback);
+                "entityChargebackEmbedded", entityChargebackEmbedded);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -188,7 +188,7 @@ public class GetChargebackResponse implements AsyncResponse {
 
         private HttpResponse<Blob> rawResponse;
 
-        private Optional<? extends EntityChargeback> entityChargeback = Optional.empty();
+        private Optional<? extends EntityChargebackEmbedded> entityChargebackEmbedded = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -228,18 +228,18 @@ public class GetChargebackResponse implements AsyncResponse {
         /**
          * The chargeback object.
          */
-        public Builder entityChargeback(EntityChargeback entityChargeback) {
-            Utils.checkNotNull(entityChargeback, "entityChargeback");
-            this.entityChargeback = Optional.ofNullable(entityChargeback);
+        public Builder entityChargebackEmbedded(EntityChargebackEmbedded entityChargebackEmbedded) {
+            Utils.checkNotNull(entityChargebackEmbedded, "entityChargebackEmbedded");
+            this.entityChargebackEmbedded = Optional.ofNullable(entityChargebackEmbedded);
             return this;
         }
 
         /**
          * The chargeback object.
          */
-        public Builder entityChargeback(Optional<? extends EntityChargeback> entityChargeback) {
-            Utils.checkNotNull(entityChargeback, "entityChargeback");
-            this.entityChargeback = entityChargeback;
+        public Builder entityChargebackEmbedded(Optional<? extends EntityChargebackEmbedded> entityChargebackEmbedded) {
+            Utils.checkNotNull(entityChargebackEmbedded, "entityChargebackEmbedded");
+            this.entityChargebackEmbedded = entityChargebackEmbedded;
             return this;
         }
 
@@ -247,7 +247,7 @@ public class GetChargebackResponse implements AsyncResponse {
 
             return new GetChargebackResponse(
                 contentType, statusCode, rawResponse,
-                entityChargeback);
+                entityChargebackEmbedded);
         }
 
     }

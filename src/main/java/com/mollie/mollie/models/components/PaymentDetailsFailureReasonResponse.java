@@ -23,6 +23,11 @@ import java.util.Optional;
  * PaymentDetailsFailureReasonResponse
  * 
  * <p>A failure code to help understand why the payment failed.
+ * 
+ * <p>Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+ * as-is (title case, with a space), unlike every other value in this enum.
+ * It's distinct from `unknown_reason`, which is the equivalent fallback for
+ * card payments.
  */
 public class PaymentDetailsFailureReasonResponse {
 
@@ -34,13 +39,16 @@ public class PaymentDetailsFailureReasonResponse {
     public static final PaymentDetailsFailureReasonResponse CARD_EXPIRED = new PaymentDetailsFailureReasonResponse("card_expired");
     public static final PaymentDetailsFailureReasonResponse INACTIVE_CARD = new PaymentDetailsFailureReasonResponse("inactive_card");
     public static final PaymentDetailsFailureReasonResponse INSUFFICIENT_FUNDS = new PaymentDetailsFailureReasonResponse("insufficient_funds");
+    public static final PaymentDetailsFailureReasonResponse INVALID_ACCOUNT = new PaymentDetailsFailureReasonResponse("invalid_account");
     public static final PaymentDetailsFailureReasonResponse INVALID_CVV = new PaymentDetailsFailureReasonResponse("invalid_cvv");
     public static final PaymentDetailsFailureReasonResponse INVALID_CARD_HOLDER_NAME = new PaymentDetailsFailureReasonResponse("invalid_card_holder_name");
     public static final PaymentDetailsFailureReasonResponse INVALID_CARD_NUMBER = new PaymentDetailsFailureReasonResponse("invalid_card_number");
     public static final PaymentDetailsFailureReasonResponse INVALID_CARD_TYPE = new PaymentDetailsFailureReasonResponse("invalid_card_type");
     public static final PaymentDetailsFailureReasonResponse POSSIBLE_FRAUD = new PaymentDetailsFailureReasonResponse("possible_fraud");
     public static final PaymentDetailsFailureReasonResponse REFUSED_BY_ISSUER = new PaymentDetailsFailureReasonResponse("refused_by_issuer");
-    public static final PaymentDetailsFailureReasonResponse UNKNOWN_REASON = new PaymentDetailsFailureReasonResponse("unknown_reason");
+    public static final PaymentDetailsFailureReasonResponse SHOPPER_BLOCKED_CARD = new PaymentDetailsFailureReasonResponse("shopper_blocked_card");
+    public static final PaymentDetailsFailureReasonResponse UNKNOWN_REASON_LOWER = new PaymentDetailsFailureReasonResponse("unknown_reason");
+    public static final PaymentDetailsFailureReasonResponse UNKNOWN_REASON_MIXED = new PaymentDetailsFailureReasonResponse("Unknown reason");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -122,13 +130,16 @@ public class PaymentDetailsFailureReasonResponse {
         map.put("card_expired", CARD_EXPIRED);
         map.put("inactive_card", INACTIVE_CARD);
         map.put("insufficient_funds", INSUFFICIENT_FUNDS);
+        map.put("invalid_account", INVALID_ACCOUNT);
         map.put("invalid_cvv", INVALID_CVV);
         map.put("invalid_card_holder_name", INVALID_CARD_HOLDER_NAME);
         map.put("invalid_card_number", INVALID_CARD_NUMBER);
         map.put("invalid_card_type", INVALID_CARD_TYPE);
         map.put("possible_fraud", POSSIBLE_FRAUD);
         map.put("refused_by_issuer", REFUSED_BY_ISSUER);
-        map.put("unknown_reason", UNKNOWN_REASON);
+        map.put("shopper_blocked_card", SHOPPER_BLOCKED_CARD);
+        map.put("unknown_reason", UNKNOWN_REASON_LOWER);
+        map.put("Unknown reason", UNKNOWN_REASON_MIXED);
         return map;
     }
 
@@ -142,13 +153,16 @@ public class PaymentDetailsFailureReasonResponse {
         map.put("card_expired", PaymentDetailsFailureReasonResponseEnum.CARD_EXPIRED);
         map.put("inactive_card", PaymentDetailsFailureReasonResponseEnum.INACTIVE_CARD);
         map.put("insufficient_funds", PaymentDetailsFailureReasonResponseEnum.INSUFFICIENT_FUNDS);
+        map.put("invalid_account", PaymentDetailsFailureReasonResponseEnum.INVALID_ACCOUNT);
         map.put("invalid_cvv", PaymentDetailsFailureReasonResponseEnum.INVALID_CVV);
         map.put("invalid_card_holder_name", PaymentDetailsFailureReasonResponseEnum.INVALID_CARD_HOLDER_NAME);
         map.put("invalid_card_number", PaymentDetailsFailureReasonResponseEnum.INVALID_CARD_NUMBER);
         map.put("invalid_card_type", PaymentDetailsFailureReasonResponseEnum.INVALID_CARD_TYPE);
         map.put("possible_fraud", PaymentDetailsFailureReasonResponseEnum.POSSIBLE_FRAUD);
         map.put("refused_by_issuer", PaymentDetailsFailureReasonResponseEnum.REFUSED_BY_ISSUER);
-        map.put("unknown_reason", PaymentDetailsFailureReasonResponseEnum.UNKNOWN_REASON);
+        map.put("shopper_blocked_card", PaymentDetailsFailureReasonResponseEnum.SHOPPER_BLOCKED_CARD);
+        map.put("unknown_reason", PaymentDetailsFailureReasonResponseEnum.UNKNOWN_REASON_LOWER);
+        map.put("Unknown reason", PaymentDetailsFailureReasonResponseEnum.UNKNOWN_REASON_MIXED);
         return map;
     }
     
@@ -163,13 +177,16 @@ public class PaymentDetailsFailureReasonResponse {
         CARD_EXPIRED("card_expired"),
         INACTIVE_CARD("inactive_card"),
         INSUFFICIENT_FUNDS("insufficient_funds"),
+        INVALID_ACCOUNT("invalid_account"),
         INVALID_CVV("invalid_cvv"),
         INVALID_CARD_HOLDER_NAME("invalid_card_holder_name"),
         INVALID_CARD_NUMBER("invalid_card_number"),
         INVALID_CARD_TYPE("invalid_card_type"),
         POSSIBLE_FRAUD("possible_fraud"),
         REFUSED_BY_ISSUER("refused_by_issuer"),
-        UNKNOWN_REASON("unknown_reason"),;
+        SHOPPER_BLOCKED_CARD("shopper_blocked_card"),
+        UNKNOWN_REASON_LOWER("unknown_reason"),
+        UNKNOWN_REASON_MIXED("Unknown reason"),;
 
         private final String value;
 

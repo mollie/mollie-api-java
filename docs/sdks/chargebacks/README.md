@@ -205,8 +205,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.entityChargeback().isPresent()) {
-            System.out.println(res.entityChargeback().get());
+        if (res.entityChargebackEmbedded().isPresent()) {
+            System.out.println(res.entityChargebackEmbedded().get());
         }
     }
 }
@@ -248,8 +248,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.entityChargeback().isPresent()) {
-            System.out.println(res.entityChargeback().get());
+        if (res.entityChargebackEmbedded().isPresent()) {
+            System.out.println(res.entityChargebackEmbedded().get());
         }
     }
 }

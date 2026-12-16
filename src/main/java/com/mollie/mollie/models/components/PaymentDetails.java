@@ -207,6 +207,11 @@ public class PaymentDetails {
 
     /**
      * A failure code to help understand why the payment failed.
+     * 
+     * <p>Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+     * as-is (title case, with a space), unlike every other value in this enum.
+     * It's distinct from `unknown_reason`, which is the equivalent fallback for
+     * card payments.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("failureReason")
@@ -817,6 +822,11 @@ public class PaymentDetails {
 
     /**
      * A failure code to help understand why the payment failed.
+     * 
+     * <p>Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+     * as-is (title case, with a space), unlike every other value in this enum.
+     * It's distinct from `unknown_reason`, which is the equivalent fallback for
+     * card payments.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -1530,6 +1540,11 @@ public class PaymentDetails {
 
     /**
      * A failure code to help understand why the payment failed.
+     * 
+     * <p>Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+     * as-is (title case, with a space), unlike every other value in this enum.
+     * It's distinct from `unknown_reason`, which is the equivalent fallback for
+     * card payments.
      */
     public PaymentDetails withFailureReason(PaymentDetailsFailureReasonResponse failureReason) {
         Utils.checkNotNull(failureReason, "failureReason");
@@ -1539,6 +1554,11 @@ public class PaymentDetails {
 
     /**
      * A failure code to help understand why the payment failed.
+     * 
+     * <p>Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+     * as-is (title case, with a space), unlike every other value in this enum.
+     * It's distinct from `unknown_reason`, which is the equivalent fallback for
+     * card payments.
      */
     public PaymentDetails withFailureReason(JsonNullable<? extends PaymentDetailsFailureReasonResponse> failureReason) {
         Utils.checkNotNull(failureReason, "failureReason");
@@ -2827,6 +2847,11 @@ public class PaymentDetails {
 
         /**
          * A failure code to help understand why the payment failed.
+         * 
+         * <p>Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+         * as-is (title case, with a space), unlike every other value in this enum.
+         * It's distinct from `unknown_reason`, which is the equivalent fallback for
+         * card payments.
          */
         public Builder failureReason(PaymentDetailsFailureReasonResponse failureReason) {
             Utils.checkNotNull(failureReason, "failureReason");
@@ -2836,6 +2861,11 @@ public class PaymentDetails {
 
         /**
          * A failure code to help understand why the payment failed.
+         * 
+         * <p>Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+         * as-is (title case, with a space), unlike every other value in this enum.
+         * It's distinct from `unknown_reason`, which is the equivalent fallback for
+         * card payments.
          */
         public Builder failureReason(JsonNullable<? extends PaymentDetailsFailureReasonResponse> failureReason) {
             Utils.checkNotNull(failureReason, "failureReason");

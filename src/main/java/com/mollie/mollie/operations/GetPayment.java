@@ -11,7 +11,7 @@ import static com.mollie.mollie.operations.Operations.AsyncRequestOperation;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.mollie.mollie.SDKConfiguration;
 import com.mollie.mollie.SecuritySource;
-import com.mollie.mollie.models.components.PaymentResponse;
+import com.mollie.mollie.models.components.PaymentResponseEmbedded;
 import com.mollie.mollie.models.errors.APIException;
 import com.mollie.mollie.models.errors.ErrorResponse;
 import com.mollie.mollie.models.operations.GetPaymentRequest;
@@ -210,7 +210,7 @@ public class GetPayment {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return res.withPaymentResponse(Utils.unmarshal(response, new TypeReference<PaymentResponse>() {}));
+                    return res.withPaymentResponseEmbedded(Utils.unmarshal(response, new TypeReference<PaymentResponseEmbedded>() {}));
                 } else {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
@@ -297,8 +297,8 @@ public class GetPayment {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return Utils.unmarshalAsync(response, new TypeReference<PaymentResponse>() {})
-                            .thenApply(res::withPaymentResponse);
+                    return Utils.unmarshalAsync(response, new TypeReference<PaymentResponseEmbedded>() {})
+                            .thenApply(res::withPaymentResponseEmbedded);
                 } else {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }

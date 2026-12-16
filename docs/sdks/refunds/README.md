@@ -264,8 +264,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.refundResponse().isPresent()) {
-            System.out.println(res.refundResponse().get());
+        if (res.refundResponseEmbedded().isPresent()) {
+            System.out.println(res.refundResponseEmbedded().get());
         }
     }
 }

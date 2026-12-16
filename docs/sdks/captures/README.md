@@ -287,8 +287,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.captureResponse().isPresent()) {
-            System.out.println(res.captureResponse().get());
+        if (res.captureResponseEmbedded().isPresent()) {
+            System.out.println(res.captureResponseEmbedded().get());
         }
     }
 }
@@ -330,8 +330,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.captureResponse().isPresent()) {
-            System.out.println(res.captureResponse().get());
+        if (res.captureResponseEmbedded().isPresent()) {
+            System.out.println(res.captureResponseEmbedded().get());
         }
     }
 }
