@@ -6,6 +6,7 @@ package com.mollie.mollie.models.operations;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.mollie.mollie.models.components.TwoHundred;
 import com.mollie.mollie.utils.Response;
 import com.mollie.mollie.utils.Utils;
 import java.io.InputStream;
@@ -36,22 +37,22 @@ public class ListCustomerPaymentsResponse implements Response {
     /**
      * A list of payment objects.
      */
-    private Optional<? extends ListCustomerPaymentsResponseBody> object;
+    private Optional<? extends TwoHundred> twoHundred;
 
     @JsonCreator
     public ListCustomerPaymentsResponse(
             String contentType,
             int statusCode,
             HttpResponse<InputStream> rawResponse,
-            Optional<? extends ListCustomerPaymentsResponseBody> object) {
+            Optional<? extends TwoHundred> twoHundred) {
         Utils.checkNotNull(contentType, "contentType");
         Utils.checkNotNull(statusCode, "statusCode");
         Utils.checkNotNull(rawResponse, "rawResponse");
-        Utils.checkNotNull(object, "object");
+        Utils.checkNotNull(twoHundred, "twoHundred");
         this.contentType = contentType;
         this.statusCode = statusCode;
         this.rawResponse = rawResponse;
-        this.object = object;
+        this.twoHundred = twoHundred;
     }
     
     public ListCustomerPaymentsResponse(
@@ -91,8 +92,8 @@ public class ListCustomerPaymentsResponse implements Response {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<ListCustomerPaymentsResponseBody> object() {
-        return (Optional<ListCustomerPaymentsResponseBody>) object;
+    public Optional<TwoHundred> twoHundred() {
+        return (Optional<TwoHundred>) twoHundred;
     }
 
     public static Builder builder() {
@@ -130,9 +131,9 @@ public class ListCustomerPaymentsResponse implements Response {
     /**
      * A list of payment objects.
      */
-    public ListCustomerPaymentsResponse withObject(ListCustomerPaymentsResponseBody object) {
-        Utils.checkNotNull(object, "object");
-        this.object = Optional.ofNullable(object);
+    public ListCustomerPaymentsResponse withTwoHundred(TwoHundred twoHundred) {
+        Utils.checkNotNull(twoHundred, "twoHundred");
+        this.twoHundred = Optional.ofNullable(twoHundred);
         return this;
     }
 
@@ -140,9 +141,9 @@ public class ListCustomerPaymentsResponse implements Response {
     /**
      * A list of payment objects.
      */
-    public ListCustomerPaymentsResponse withObject(Optional<? extends ListCustomerPaymentsResponseBody> object) {
-        Utils.checkNotNull(object, "object");
-        this.object = object;
+    public ListCustomerPaymentsResponse withTwoHundred(Optional<? extends TwoHundred> twoHundred) {
+        Utils.checkNotNull(twoHundred, "twoHundred");
+        this.twoHundred = twoHundred;
         return this;
     }
 
@@ -159,14 +160,14 @@ public class ListCustomerPaymentsResponse implements Response {
             Utils.enhancedDeepEquals(this.contentType, other.contentType) &&
             Utils.enhancedDeepEquals(this.statusCode, other.statusCode) &&
             Utils.enhancedDeepEquals(this.rawResponse, other.rawResponse) &&
-            Utils.enhancedDeepEquals(this.object, other.object);
+            Utils.enhancedDeepEquals(this.twoHundred, other.twoHundred);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             contentType, statusCode, rawResponse,
-            object);
+            twoHundred);
     }
     
     @Override
@@ -175,7 +176,7 @@ public class ListCustomerPaymentsResponse implements Response {
                 "contentType", contentType,
                 "statusCode", statusCode,
                 "rawResponse", rawResponse,
-                "object", object);
+                "twoHundred", twoHundred);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -187,7 +188,7 @@ public class ListCustomerPaymentsResponse implements Response {
 
         private HttpResponse<InputStream> rawResponse;
 
-        private Optional<? extends ListCustomerPaymentsResponseBody> object = Optional.empty();
+        private Optional<? extends TwoHundred> twoHundred = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -227,18 +228,18 @@ public class ListCustomerPaymentsResponse implements Response {
         /**
          * A list of payment objects.
          */
-        public Builder object(ListCustomerPaymentsResponseBody object) {
-            Utils.checkNotNull(object, "object");
-            this.object = Optional.ofNullable(object);
+        public Builder twoHundred(TwoHundred twoHundred) {
+            Utils.checkNotNull(twoHundred, "twoHundred");
+            this.twoHundred = Optional.ofNullable(twoHundred);
             return this;
         }
 
         /**
          * A list of payment objects.
          */
-        public Builder object(Optional<? extends ListCustomerPaymentsResponseBody> object) {
-            Utils.checkNotNull(object, "object");
-            this.object = object;
+        public Builder twoHundred(Optional<? extends TwoHundred> twoHundred) {
+            Utils.checkNotNull(twoHundred, "twoHundred");
+            this.twoHundred = twoHundred;
             return this;
         }
 
@@ -246,7 +247,7 @@ public class ListCustomerPaymentsResponse implements Response {
 
             return new ListCustomerPaymentsResponse(
                 contentType, statusCode, rawResponse,
-                object);
+                twoHundred);
         }
 
     }

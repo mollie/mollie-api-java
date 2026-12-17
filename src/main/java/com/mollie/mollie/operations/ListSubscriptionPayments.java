@@ -11,11 +11,11 @@ import static com.mollie.mollie.operations.Operations.AsyncRequestOperation;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.mollie.mollie.SDKConfiguration;
 import com.mollie.mollie.SecuritySource;
+import com.mollie.mollie.models.components.TwoHundred;
 import com.mollie.mollie.models.errors.APIException;
 import com.mollie.mollie.models.errors.ErrorResponse;
 import com.mollie.mollie.models.operations.ListSubscriptionPaymentsRequest;
 import com.mollie.mollie.models.operations.ListSubscriptionPaymentsResponse;
-import com.mollie.mollie.models.operations.ListSubscriptionPaymentsResponseBody;
 import com.mollie.mollie.utils.AsyncRetries;
 import com.mollie.mollie.utils.BackoffStrategy;
 import com.mollie.mollie.utils.Blob;
@@ -269,12 +269,12 @@ public class ListSubscriptionPayments {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return res.withObject(Utils.unmarshal(response, new TypeReference<ListSubscriptionPaymentsResponseBody>() {}));
+                    return res.withTwoHundred(Utils.unmarshal(response, new TypeReference<TwoHundred>() {}));
                 } else {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "404", "422", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     throw ErrorResponse.from(response);
                 } else {
@@ -384,13 +384,13 @@ public class ListSubscriptionPayments {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return Utils.unmarshalAsync(response, new TypeReference<ListSubscriptionPaymentsResponseBody>() {})
-                            .thenApply(res::withObject);
+                    return Utils.unmarshalAsync(response, new TypeReference<TwoHundred>() {})
+                            .thenApply(res::withTwoHundred);
                 } else {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "429")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "404", "422", "429")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
                     return ErrorResponse.fromAsync(response)
                             .thenCompose(CompletableFuture::failedFuture);
