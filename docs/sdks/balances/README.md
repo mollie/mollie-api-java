@@ -235,7 +235,7 @@ public class Application {
 
 | Error Type                  | Status Code                 | Content Type                |
 | --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 401, 404, 429               | application/hal+json        |
+| models/errors/ErrorResponse | 400, 401, 404, 429          | application/hal+json        |
 | models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
 
 ## getPrimary
@@ -297,7 +297,7 @@ public class Application {
 
 | Error Type                  | Status Code                 | Content Type                |
 | --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 401, 429                    | application/hal+json        |
+| models/errors/ErrorResponse | 400, 401, 429               | application/hal+json        |
 | models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
 
 ## getReport
@@ -460,7 +460,7 @@ public class Application {
 
 | Error Type                  | Status Code                 | Content Type                |
 | --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 401, 404, 422, 429          | application/hal+json        |
+| models/errors/ErrorResponse | 400, 401, 404, 422, 429     | application/hal+json        |
 | models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
 
 ## listTransactions

@@ -190,7 +190,7 @@ public class Application {
 
 | Error Type                  | Status Code                 | Content Type                |
 | --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 401, 403, 429               | application/hal+json        |
+| models/errors/ErrorResponse | 400, 401, 403, 429          | application/hal+json        |
 | models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
 
 ## get
@@ -254,7 +254,7 @@ public class Application {
 
 | Error Type                  | Status Code                 | Content Type                |
 | --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 401, 403, 404, 429          | application/hal+json        |
+| models/errors/ErrorResponse | 400, 401, 403, 404, 429     | application/hal+json        |
 | models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
 
 ## update
@@ -326,10 +326,10 @@ public class Application {
 
 ### Errors
 
-| Error Type                  | Status Code                 | Content Type                |
-| --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 401, 403, 404, 422, 429     | application/hal+json        |
-| models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| models/errors/ErrorResponse  | 400, 401, 403, 404, 422, 429 | application/hal+json         |
+| models/errors/APIException   | 4XX, 5XX                     | \*/\*                        |
 
 ## delete
 
@@ -389,7 +389,7 @@ public class Application {
 
 ### Errors
 
-| Error Type                  | Status Code                 | Content Type                |
-| --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 401, 403, 404, 409, 429     | application/hal+json        |
-| models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| models/errors/ErrorResponse  | 400, 401, 403, 404, 409, 429 | application/hal+json         |
+| models/errors/APIException   | 4XX, 5XX                     | \*/\*                        |
