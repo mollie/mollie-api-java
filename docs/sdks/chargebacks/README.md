@@ -23,8 +23,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListChargebacksRequest;
-import com.mollie.mollie.models.operations.ListChargebacksResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -42,7 +41,7 @@ public class Application {
                 .paymentId("tr_5B8cwPMGnU")
                 .from("chb_xFzwUN4ci8HAmSGUACS4J")
                 .limit(50L)
-                .embed("payment")
+                .embed(ListChargebacksQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -67,8 +66,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListChargebacksRequest;
-import com.mollie.mollie.models.operations.ListChargebacksResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -86,7 +84,7 @@ public class Application {
                 .paymentId("tr_5B8cwPMGnU")
                 .from("chb_xFzwUN4ci8HAmSGUACS4J")
                 .limit(50L)
-                .embed("payment")
+                .embed(ListChargebacksQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -111,8 +109,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListChargebacksRequest;
-import com.mollie.mollie.models.operations.ListChargebacksResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -130,7 +127,7 @@ public class Application {
                 .paymentId("tr_5B8cwPMGnU")
                 .from("chb_xFzwUN4ci8HAmSGUACS4J")
                 .limit(50L)
-                .embed("payment")
+                .embed(ListChargebacksQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -177,8 +174,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.GetChargebackRequest;
-import com.mollie.mollie.models.operations.GetChargebackResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -195,7 +191,7 @@ public class Application {
         GetChargebackRequest req = GetChargebackRequest.builder()
                 .paymentId("tr_5B8cwPMGnU")
                 .chargebackId("chb_xFzwUN4ci8HAmSGUACS4J")
-                .embed("payment")
+                .embed(GetChargebackQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -205,8 +201,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.entityChargebackEmbedded().isPresent()) {
-            System.out.println(res.entityChargebackEmbedded().get());
+        if (res.entityChargeback().isPresent()) {
+            System.out.println(res.entityChargeback().get());
         }
     }
 }
@@ -220,8 +216,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.GetChargebackRequest;
-import com.mollie.mollie.models.operations.GetChargebackResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -238,7 +233,7 @@ public class Application {
         GetChargebackRequest req = GetChargebackRequest.builder()
                 .paymentId("tr_5B8cwPMGnU")
                 .chargebackId("chb_xFzwUN4ci8HAmSGUACS4J")
-                .embed("payment")
+                .embed(GetChargebackQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -248,8 +243,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.entityChargebackEmbedded().isPresent()) {
-            System.out.println(res.entityChargebackEmbedded().get());
+        if (res.entityChargeback().isPresent()) {
+            System.out.println(res.entityChargeback().get());
         }
     }
 }
@@ -288,8 +283,7 @@ import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.components.Sorting;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListAllChargebacksRequest;
-import com.mollie.mollie.models.operations.ListAllChargebacksResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -307,7 +301,7 @@ public class Application {
         ListAllChargebacksRequest req = ListAllChargebacksRequest.builder()
                 .from("chb_xFzwUN4ci8HAmSGUACS4J")
                 .limit(50L)
-                .embed("payment")
+                .embed(ListAllChargebacksQueryParamEmbed.PAYMENT)
                 .sort(Sorting.DESC)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
@@ -334,8 +328,7 @@ import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.components.Sorting;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListAllChargebacksRequest;
-import com.mollie.mollie.models.operations.ListAllChargebacksResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -353,7 +346,7 @@ public class Application {
         ListAllChargebacksRequest req = ListAllChargebacksRequest.builder()
                 .from("chb_xFzwUN4ci8HAmSGUACS4J")
                 .limit(50L)
-                .embed("payment")
+                .embed(ListAllChargebacksQueryParamEmbed.PAYMENT)
                 .sort(Sorting.DESC)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
@@ -380,8 +373,7 @@ import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.components.Sorting;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListAllChargebacksRequest;
-import com.mollie.mollie.models.operations.ListAllChargebacksResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -399,7 +391,7 @@ public class Application {
         ListAllChargebacksRequest req = ListAllChargebacksRequest.builder()
                 .from("chb_xFzwUN4ci8HAmSGUACS4J")
                 .limit(50L)
-                .embed("payment")
+                .embed(ListAllChargebacksQueryParamEmbed.PAYMENT)
                 .sort(Sorting.DESC)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")

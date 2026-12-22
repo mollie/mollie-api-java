@@ -11,8 +11,8 @@ import com.mollie.mollie.utils.Utils;
 import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.Optional;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 
 public class GetCaptureRequest {
@@ -33,7 +33,7 @@ public class GetCaptureRequest {
      * `embed` query string parameter.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=embed")
-    private JsonNullable<String> embed;
+    private Optional<? extends GetCaptureQueryParamEmbed> embed;
 
     /**
      * Most API credentials are specifically created for either live mode or test mode. In those cases the
@@ -71,7 +71,7 @@ public class GetCaptureRequest {
     public GetCaptureRequest(
             String paymentId,
             String captureId,
-            JsonNullable<String> embed,
+            Optional<? extends GetCaptureQueryParamEmbed> embed,
             Optional<Boolean> testmode,
             Optional<String> idempotencyKey,
             Optional<String> xClientSignature,
@@ -95,7 +95,7 @@ public class GetCaptureRequest {
     public GetCaptureRequest(
             String paymentId,
             String captureId) {
-        this(paymentId, captureId, JsonNullable.undefined(),
+        this(paymentId, captureId, Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty());
     }
@@ -120,9 +120,10 @@ public class GetCaptureRequest {
      * This endpoint allows you to embed additional resources via the
      * `embed` query string parameter.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<String> embed() {
-        return embed;
+    public Optional<GetCaptureQueryParamEmbed> embed() {
+        return (Optional<GetCaptureQueryParamEmbed>) embed;
     }
 
     /**
@@ -192,17 +193,18 @@ public class GetCaptureRequest {
      * This endpoint allows you to embed additional resources via the
      * `embed` query string parameter.
      */
-    public GetCaptureRequest withEmbed(String embed) {
+    public GetCaptureRequest withEmbed(GetCaptureQueryParamEmbed embed) {
         Utils.checkNotNull(embed, "embed");
-        this.embed = JsonNullable.of(embed);
+        this.embed = Optional.ofNullable(embed);
         return this;
     }
+
 
     /**
      * This endpoint allows you to embed additional resources via the
      * `embed` query string parameter.
      */
-    public GetCaptureRequest withEmbed(JsonNullable<String> embed) {
+    public GetCaptureRequest withEmbed(Optional<? extends GetCaptureQueryParamEmbed> embed) {
         Utils.checkNotNull(embed, "embed");
         this.embed = embed;
         return this;
@@ -346,7 +348,7 @@ public class GetCaptureRequest {
 
         private String captureId;
 
-        private JsonNullable<String> embed = JsonNullable.undefined();
+        private Optional<? extends GetCaptureQueryParamEmbed> embed = Optional.empty();
 
         private Optional<Boolean> testmode = Optional.empty();
 
@@ -385,9 +387,9 @@ public class GetCaptureRequest {
          * This endpoint allows you to embed additional resources via the
          * `embed` query string parameter.
          */
-        public Builder embed(String embed) {
+        public Builder embed(GetCaptureQueryParamEmbed embed) {
             Utils.checkNotNull(embed, "embed");
-            this.embed = JsonNullable.of(embed);
+            this.embed = Optional.ofNullable(embed);
             return this;
         }
 
@@ -395,7 +397,7 @@ public class GetCaptureRequest {
          * This endpoint allows you to embed additional resources via the
          * `embed` query string parameter.
          */
-        public Builder embed(JsonNullable<String> embed) {
+        public Builder embed(Optional<? extends GetCaptureQueryParamEmbed> embed) {
             Utils.checkNotNull(embed, "embed");
             this.embed = embed;
             return this;

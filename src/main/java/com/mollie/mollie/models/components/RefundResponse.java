@@ -118,6 +118,16 @@ public class RefundResponse {
     @JsonProperty("_links")
     private RefundResponseLinks links;
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("_embedded")
+    private Optional<? extends RefundResponseEmbedded> embedded;
+
     @JsonCreator
     public RefundResponse(
             @JsonProperty("resource") String resource,
@@ -132,7 +142,8 @@ public class RefundResponse {
             @JsonProperty("createdAt") String createdAt,
             @JsonProperty("externalReference") Optional<? extends RefundResponseExternalReference> externalReference,
             @JsonProperty("routingReversals") JsonNullable<? extends List<RefundResponseRoutingReversals>> routingReversals,
-            @JsonProperty("_links") RefundResponseLinks links) {
+            @JsonProperty("_links") RefundResponseLinks links,
+            @JsonProperty("_embedded") Optional<? extends RefundResponseEmbedded> embedded) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(mode, "mode");
@@ -146,6 +157,7 @@ public class RefundResponse {
         Utils.checkNotNull(externalReference, "externalReference");
         Utils.checkNotNull(routingReversals, "routingReversals");
         Utils.checkNotNull(links, "links");
+        Utils.checkNotNull(embedded, "embedded");
         this.resource = resource;
         this.id = id;
         this.mode = mode;
@@ -159,6 +171,7 @@ public class RefundResponse {
         this.externalReference = externalReference;
         this.routingReversals = routingReversals;
         this.links = links;
+        this.embedded = embedded;
     }
     
     public RefundResponse(
@@ -174,7 +187,7 @@ public class RefundResponse {
             Optional.empty(), amount, Optional.empty(),
             paymentId, JsonNullable.undefined(), status,
             createdAt, Optional.empty(), JsonNullable.undefined(),
-            links);
+            links, Optional.empty());
     }
 
     /**
@@ -296,6 +309,18 @@ public class RefundResponse {
     @JsonIgnore
     public RefundResponseLinks links() {
         return links;
+    }
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<RefundResponseEmbedded> embedded() {
+        return (Optional<RefundResponseEmbedded>) embedded;
     }
 
     public static Builder builder() {
@@ -494,6 +519,31 @@ public class RefundResponse {
         return this;
     }
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     */
+    public RefundResponse withEmbedded(RefundResponseEmbedded embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = Optional.ofNullable(embedded);
+        return this;
+    }
+
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     */
+    public RefundResponse withEmbedded(Optional<? extends RefundResponseEmbedded> embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = embedded;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -516,7 +566,8 @@ public class RefundResponse {
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
             Utils.enhancedDeepEquals(this.externalReference, other.externalReference) &&
             Utils.enhancedDeepEquals(this.routingReversals, other.routingReversals) &&
-            Utils.enhancedDeepEquals(this.links, other.links);
+            Utils.enhancedDeepEquals(this.links, other.links) &&
+            Utils.enhancedDeepEquals(this.embedded, other.embedded);
     }
     
     @Override
@@ -526,7 +577,7 @@ public class RefundResponse {
             description, amount, metadata,
             paymentId, settlementId, status,
             createdAt, externalReference, routingReversals,
-            links);
+            links, embedded);
     }
     
     @Override
@@ -544,7 +595,8 @@ public class RefundResponse {
                 "createdAt", createdAt,
                 "externalReference", externalReference,
                 "routingReversals", routingReversals,
-                "links", links);
+                "links", links,
+                "embedded", embedded);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -575,6 +627,8 @@ public class RefundResponse {
         private JsonNullable<? extends List<RefundResponseRoutingReversals>> routingReversals = JsonNullable.undefined();
 
         private RefundResponseLinks links;
+
+        private Optional<? extends RefundResponseEmbedded> embedded = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -781,6 +835,31 @@ public class RefundResponse {
             return this;
         }
 
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get refund when the `embed` parameter was used; never present on other refund
+         * operations.
+         */
+        public Builder embedded(RefundResponseEmbedded embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = Optional.ofNullable(embedded);
+            return this;
+        }
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get refund when the `embed` parameter was used; never present on other refund
+         * operations.
+         */
+        public Builder embedded(Optional<? extends RefundResponseEmbedded> embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = embedded;
+            return this;
+        }
+
         public RefundResponse build() {
 
             return new RefundResponse(
@@ -788,7 +867,7 @@ public class RefundResponse {
                 description, amount, metadata,
                 paymentId, settlementId, status,
                 createdAt, externalReference, routingReversals,
-                links);
+                links, embedded);
         }
 
     }

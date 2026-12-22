@@ -148,8 +148,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListCapturesRequest;
-import com.mollie.mollie.models.operations.ListCapturesResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -167,7 +166,7 @@ public class Application {
                 .paymentId("tr_5B8cwPMGnU")
                 .from("cpt_vytxeTZskVKR7C7WgdSP3d")
                 .limit(50L)
-                .embed("payment")
+                .embed(ListCapturesQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -192,8 +191,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListCapturesRequest;
-import com.mollie.mollie.models.operations.ListCapturesResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -211,7 +209,7 @@ public class Application {
                 .paymentId("tr_5B8cwPMGnU")
                 .from("cpt_vytxeTZskVKR7C7WgdSP3d")
                 .limit(50L)
-                .embed("payment")
+                .embed(ListCapturesQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -259,8 +257,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.GetCaptureRequest;
-import com.mollie.mollie.models.operations.GetCaptureResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -277,7 +274,7 @@ public class Application {
         GetCaptureRequest req = GetCaptureRequest.builder()
                 .paymentId("tr_5B8cwPMGnU")
                 .captureId("cpt_vytxeTZskVKR7C7WgdSP3d")
-                .embed("payment")
+                .embed(GetCaptureQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -287,8 +284,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.captureResponseEmbedded().isPresent()) {
-            System.out.println(res.captureResponseEmbedded().get());
+        if (res.captureResponse().isPresent()) {
+            System.out.println(res.captureResponse().get());
         }
     }
 }
@@ -302,8 +299,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.GetCaptureRequest;
-import com.mollie.mollie.models.operations.GetCaptureResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -320,7 +316,7 @@ public class Application {
         GetCaptureRequest req = GetCaptureRequest.builder()
                 .paymentId("tr_5B8cwPMGnU")
                 .captureId("cpt_vytxeTZskVKR7C7WgdSP3d")
-                .embed("payment")
+                .embed(GetCaptureQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -330,8 +326,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.captureResponseEmbedded().isPresent()) {
-            System.out.println(res.captureResponseEmbedded().get());
+        if (res.captureResponse().isPresent()) {
+            System.out.println(res.captureResponse().get());
         }
     }
 }

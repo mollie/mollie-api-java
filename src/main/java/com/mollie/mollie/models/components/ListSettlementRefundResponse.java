@@ -96,7 +96,7 @@ public class ListSettlementRefundResponse {
 
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("externalReference")
-    private Optional<? extends ExternalReference> externalReference;
+    private Optional<? extends ListSettlementRefundResponseExternalReference> externalReference;
 
     /**
      * *This feature is only available to marketplace operators.*
@@ -122,6 +122,16 @@ public class ListSettlementRefundResponse {
     private ListSettlementRefundResponseLinks links;
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("_embedded")
+    private Optional<? extends ListSettlementRefundResponseEmbedded> embedded;
+
+    /**
      * The amount deducted from your account balance for this refund, converted to the currency your
      * account is
      * settled in. Always a **negative** amount.
@@ -144,9 +154,10 @@ public class ListSettlementRefundResponse {
             @JsonProperty("settlementId") JsonNullable<String> settlementId,
             @JsonProperty("status") SettlementRefundStatus status,
             @JsonProperty("createdAt") String createdAt,
-            @JsonProperty("externalReference") Optional<? extends ExternalReference> externalReference,
+            @JsonProperty("externalReference") Optional<? extends ListSettlementRefundResponseExternalReference> externalReference,
             @JsonProperty("routingReversals") JsonNullable<? extends List<ListSettlementRefundResponseRoutingReversals>> routingReversals,
             @JsonProperty("_links") ListSettlementRefundResponseLinks links,
+            @JsonProperty("_embedded") Optional<? extends ListSettlementRefundResponseEmbedded> embedded,
             @JsonProperty("settlementAmount") JsonNullable<? extends ListSettlementRefundResponseSettlementAmount> settlementAmount) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
@@ -161,6 +172,7 @@ public class ListSettlementRefundResponse {
         Utils.checkNotNull(externalReference, "externalReference");
         Utils.checkNotNull(routingReversals, "routingReversals");
         Utils.checkNotNull(links, "links");
+        Utils.checkNotNull(embedded, "embedded");
         Utils.checkNotNull(settlementAmount, "settlementAmount");
         this.resource = resource;
         this.id = id;
@@ -175,6 +187,7 @@ public class ListSettlementRefundResponse {
         this.externalReference = externalReference;
         this.routingReversals = routingReversals;
         this.links = links;
+        this.embedded = embedded;
         this.settlementAmount = settlementAmount;
     }
     
@@ -191,7 +204,7 @@ public class ListSettlementRefundResponse {
             Optional.empty(), amount, Optional.empty(),
             paymentId, JsonNullable.undefined(), status,
             createdAt, Optional.empty(), JsonNullable.undefined(),
-            links, JsonNullable.undefined());
+            links, Optional.empty(), JsonNullable.undefined());
     }
 
     /**
@@ -288,8 +301,8 @@ public class ListSettlementRefundResponse {
 
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<ExternalReference> externalReference() {
-        return (Optional<ExternalReference>) externalReference;
+    public Optional<ListSettlementRefundResponseExternalReference> externalReference() {
+        return (Optional<ListSettlementRefundResponseExternalReference>) externalReference;
     }
 
     /**
@@ -317,6 +330,18 @@ public class ListSettlementRefundResponse {
     @JsonIgnore
     public ListSettlementRefundResponseLinks links() {
         return links;
+    }
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<ListSettlementRefundResponseEmbedded> embedded() {
+        return (Optional<ListSettlementRefundResponseEmbedded>) embedded;
     }
 
     /**
@@ -472,14 +497,14 @@ public class ListSettlementRefundResponse {
         return this;
     }
 
-    public ListSettlementRefundResponse withExternalReference(ExternalReference externalReference) {
+    public ListSettlementRefundResponse withExternalReference(ListSettlementRefundResponseExternalReference externalReference) {
         Utils.checkNotNull(externalReference, "externalReference");
         this.externalReference = Optional.ofNullable(externalReference);
         return this;
     }
 
 
-    public ListSettlementRefundResponse withExternalReference(Optional<? extends ExternalReference> externalReference) {
+    public ListSettlementRefundResponse withExternalReference(Optional<? extends ListSettlementRefundResponseExternalReference> externalReference) {
         Utils.checkNotNull(externalReference, "externalReference");
         this.externalReference = externalReference;
         return this;
@@ -533,6 +558,31 @@ public class ListSettlementRefundResponse {
     }
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     */
+    public ListSettlementRefundResponse withEmbedded(ListSettlementRefundResponseEmbedded embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = Optional.ofNullable(embedded);
+        return this;
+    }
+
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     */
+    public ListSettlementRefundResponse withEmbedded(Optional<? extends ListSettlementRefundResponseEmbedded> embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = embedded;
+        return this;
+    }
+
+    /**
      * The amount deducted from your account balance for this refund, converted to the currency your
      * account is
      * settled in. Always a **negative** amount.
@@ -581,6 +631,7 @@ public class ListSettlementRefundResponse {
             Utils.enhancedDeepEquals(this.externalReference, other.externalReference) &&
             Utils.enhancedDeepEquals(this.routingReversals, other.routingReversals) &&
             Utils.enhancedDeepEquals(this.links, other.links) &&
+            Utils.enhancedDeepEquals(this.embedded, other.embedded) &&
             Utils.enhancedDeepEquals(this.settlementAmount, other.settlementAmount);
     }
     
@@ -591,7 +642,7 @@ public class ListSettlementRefundResponse {
             description, amount, metadata,
             paymentId, settlementId, status,
             createdAt, externalReference, routingReversals,
-            links, settlementAmount);
+            links, embedded, settlementAmount);
     }
     
     @Override
@@ -610,6 +661,7 @@ public class ListSettlementRefundResponse {
                 "externalReference", externalReference,
                 "routingReversals", routingReversals,
                 "links", links,
+                "embedded", embedded,
                 "settlementAmount", settlementAmount);
     }
 
@@ -636,11 +688,13 @@ public class ListSettlementRefundResponse {
 
         private String createdAt;
 
-        private Optional<? extends ExternalReference> externalReference = Optional.empty();
+        private Optional<? extends ListSettlementRefundResponseExternalReference> externalReference = Optional.empty();
 
         private JsonNullable<? extends List<ListSettlementRefundResponseRoutingReversals>> routingReversals = JsonNullable.undefined();
 
         private ListSettlementRefundResponseLinks links;
+
+        private Optional<? extends ListSettlementRefundResponseEmbedded> embedded = Optional.empty();
 
         private JsonNullable<? extends ListSettlementRefundResponseSettlementAmount> settlementAmount = JsonNullable.undefined();
 
@@ -792,13 +846,13 @@ public class ListSettlementRefundResponse {
         }
 
 
-        public Builder externalReference(ExternalReference externalReference) {
+        public Builder externalReference(ListSettlementRefundResponseExternalReference externalReference) {
             Utils.checkNotNull(externalReference, "externalReference");
             this.externalReference = Optional.ofNullable(externalReference);
             return this;
         }
 
-        public Builder externalReference(Optional<? extends ExternalReference> externalReference) {
+        public Builder externalReference(Optional<? extends ListSettlementRefundResponseExternalReference> externalReference) {
             Utils.checkNotNull(externalReference, "externalReference");
             this.externalReference = externalReference;
             return this;
@@ -855,6 +909,31 @@ public class ListSettlementRefundResponse {
 
 
         /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get refund when the `embed` parameter was used; never present on other refund
+         * operations.
+         */
+        public Builder embedded(ListSettlementRefundResponseEmbedded embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = Optional.ofNullable(embedded);
+            return this;
+        }
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get refund when the `embed` parameter was used; never present on other refund
+         * operations.
+         */
+        public Builder embedded(Optional<? extends ListSettlementRefundResponseEmbedded> embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = embedded;
+            return this;
+        }
+
+
+        /**
          * The amount deducted from your account balance for this refund, converted to the currency your
          * account is
          * settled in. Always a **negative** amount.
@@ -887,7 +966,7 @@ public class ListSettlementRefundResponse {
                 description, amount, metadata,
                 paymentId, settlementId, status,
                 createdAt, externalReference, routingReversals,
-                links, settlementAmount);
+                links, embedded, settlementAmount);
         }
 
     }

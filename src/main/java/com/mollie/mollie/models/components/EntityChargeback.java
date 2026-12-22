@@ -13,6 +13,7 @@ import com.mollie.mollie.utils.Utils;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
+import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 
@@ -83,6 +84,16 @@ public class EntityChargeback {
     @JsonProperty("_links")
     private EntityChargebackLinks links;
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("_embedded")
+    private Optional<? extends EntityChargebackEmbedded> embedded;
+
     @JsonCreator
     public EntityChargeback(
             @JsonProperty("resource") String resource,
@@ -93,7 +104,8 @@ public class EntityChargeback {
             @JsonProperty("settlementId") JsonNullable<String> settlementId,
             @JsonProperty("createdAt") String createdAt,
             @JsonProperty("reversedAt") JsonNullable<String> reversedAt,
-            @JsonProperty("_links") EntityChargebackLinks links) {
+            @JsonProperty("_links") EntityChargebackLinks links,
+            @JsonProperty("_embedded") Optional<? extends EntityChargebackEmbedded> embedded) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(amount, "amount");
@@ -103,6 +115,7 @@ public class EntityChargeback {
         Utils.checkNotNull(createdAt, "createdAt");
         Utils.checkNotNull(reversedAt, "reversedAt");
         Utils.checkNotNull(links, "links");
+        Utils.checkNotNull(embedded, "embedded");
         this.resource = resource;
         this.id = id;
         this.amount = amount;
@@ -112,6 +125,7 @@ public class EntityChargeback {
         this.createdAt = createdAt;
         this.reversedAt = reversedAt;
         this.links = links;
+        this.embedded = embedded;
     }
     
     public EntityChargeback(
@@ -123,7 +137,8 @@ public class EntityChargeback {
             EntityChargebackLinks links) {
         this(resource, id, amount,
             JsonNullable.undefined(), paymentId, JsonNullable.undefined(),
-            createdAt, JsonNullable.undefined(), links);
+            createdAt, JsonNullable.undefined(), links,
+            Optional.empty());
     }
 
     /**
@@ -206,6 +221,18 @@ public class EntityChargeback {
     @JsonIgnore
     public EntityChargebackLinks links() {
         return links;
+    }
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<EntityChargebackEmbedded> embedded() {
+        return (Optional<EntityChargebackEmbedded>) embedded;
     }
 
     public static Builder builder() {
@@ -334,6 +361,31 @@ public class EntityChargeback {
         return this;
     }
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     */
+    public EntityChargeback withEmbedded(EntityChargebackEmbedded embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = Optional.ofNullable(embedded);
+        return this;
+    }
+
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     */
+    public EntityChargeback withEmbedded(Optional<? extends EntityChargebackEmbedded> embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = embedded;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -352,7 +404,8 @@ public class EntityChargeback {
             Utils.enhancedDeepEquals(this.settlementId, other.settlementId) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
             Utils.enhancedDeepEquals(this.reversedAt, other.reversedAt) &&
-            Utils.enhancedDeepEquals(this.links, other.links);
+            Utils.enhancedDeepEquals(this.links, other.links) &&
+            Utils.enhancedDeepEquals(this.embedded, other.embedded);
     }
     
     @Override
@@ -360,7 +413,8 @@ public class EntityChargeback {
         return Utils.enhancedHash(
             resource, id, amount,
             reason, paymentId, settlementId,
-            createdAt, reversedAt, links);
+            createdAt, reversedAt, links,
+            embedded);
     }
     
     @Override
@@ -374,7 +428,8 @@ public class EntityChargeback {
                 "settlementId", settlementId,
                 "createdAt", createdAt,
                 "reversedAt", reversedAt,
-                "links", links);
+                "links", links,
+                "embedded", embedded);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -397,6 +452,8 @@ public class EntityChargeback {
         private JsonNullable<String> reversedAt = JsonNullable.undefined();
 
         private EntityChargebackLinks links;
+
+        private Optional<? extends EntityChargebackEmbedded> embedded = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -532,12 +589,38 @@ public class EntityChargeback {
             return this;
         }
 
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+         * chargebacks.
+         */
+        public Builder embedded(EntityChargebackEmbedded embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = Optional.ofNullable(embedded);
+            return this;
+        }
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+         * chargebacks.
+         */
+        public Builder embedded(Optional<? extends EntityChargebackEmbedded> embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = embedded;
+            return this;
+        }
+
         public EntityChargeback build() {
 
             return new EntityChargeback(
                 resource, id, amount,
                 reason, paymentId, settlementId,
-                createdAt, reversedAt, links);
+                createdAt, reversedAt, links,
+                embedded);
         }
 
     }

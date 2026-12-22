@@ -12,6 +12,7 @@ import java.lang.Boolean;
 import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -43,7 +44,7 @@ public class ListRefundsRequest {
      * parameter.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=embed")
-    private JsonNullable<String> embed;
+    private Optional<? extends QueryParamEmbed> embed;
 
     /**
      * Most API credentials are specifically created for either live mode or test mode. In those cases the
@@ -82,7 +83,7 @@ public class ListRefundsRequest {
             String paymentId,
             Optional<String> from,
             JsonNullable<Long> limit,
-            JsonNullable<String> embed,
+            Optional<? extends QueryParamEmbed> embed,
             Optional<Boolean> testmode,
             Optional<String> idempotencyKey,
             Optional<String> xClientSignature,
@@ -108,7 +109,7 @@ public class ListRefundsRequest {
     public ListRefundsRequest(
             String paymentId) {
         this(paymentId, Optional.empty(), JsonNullable.undefined(),
-            JsonNullable.undefined(), Optional.empty(), Optional.empty(),
+            Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty());
     }
 
@@ -143,9 +144,10 @@ public class ListRefundsRequest {
      * query string
      * parameter.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<String> embed() {
-        return embed;
+    public Optional<QueryParamEmbed> embed() {
+        return (Optional<QueryParamEmbed>) embed;
     }
 
     /**
@@ -248,18 +250,19 @@ public class ListRefundsRequest {
      * query string
      * parameter.
      */
-    public ListRefundsRequest withEmbed(String embed) {
+    public ListRefundsRequest withEmbed(QueryParamEmbed embed) {
         Utils.checkNotNull(embed, "embed");
-        this.embed = JsonNullable.of(embed);
+        this.embed = Optional.ofNullable(embed);
         return this;
     }
+
 
     /**
      * This endpoint allows embedding related API items by appending the following values via the `embed`
      * query string
      * parameter.
      */
-    public ListRefundsRequest withEmbed(JsonNullable<String> embed) {
+    public ListRefundsRequest withEmbed(Optional<? extends QueryParamEmbed> embed) {
         Utils.checkNotNull(embed, "embed");
         this.embed = embed;
         return this;
@@ -407,7 +410,7 @@ public class ListRefundsRequest {
 
         private JsonNullable<Long> limit = JsonNullable.undefined();
 
-        private JsonNullable<String> embed = JsonNullable.undefined();
+        private Optional<? extends QueryParamEmbed> embed = Optional.empty();
 
         private Optional<Boolean> testmode = Optional.empty();
 
@@ -479,9 +482,9 @@ public class ListRefundsRequest {
          * query string
          * parameter.
          */
-        public Builder embed(String embed) {
+        public Builder embed(QueryParamEmbed embed) {
             Utils.checkNotNull(embed, "embed");
-            this.embed = JsonNullable.of(embed);
+            this.embed = Optional.ofNullable(embed);
             return this;
         }
 
@@ -490,7 +493,7 @@ public class ListRefundsRequest {
          * query string
          * parameter.
          */
-        public Builder embed(JsonNullable<String> embed) {
+        public Builder embed(Optional<? extends QueryParamEmbed> embed) {
             Utils.checkNotNull(embed, "embed");
             this.embed = embed;
             return this;

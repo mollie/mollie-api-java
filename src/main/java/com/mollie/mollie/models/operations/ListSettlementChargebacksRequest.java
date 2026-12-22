@@ -12,6 +12,7 @@ import java.lang.Boolean;
 import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -41,7 +42,7 @@ public class ListSettlementChargebacksRequest {
      * This endpoint allows you to embed additional information via the `embed` query string parameter.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=embed")
-    private JsonNullable<String> embed;
+    private Optional<? extends Embed> embed;
 
     /**
      * Most API credentials are specifically created for either live mode or test mode. In those cases the
@@ -80,7 +81,7 @@ public class ListSettlementChargebacksRequest {
             String settlementId,
             Optional<String> from,
             JsonNullable<Long> limit,
-            JsonNullable<String> embed,
+            Optional<? extends Embed> embed,
             Optional<Boolean> testmode,
             Optional<String> idempotencyKey,
             Optional<String> xClientSignature,
@@ -106,7 +107,7 @@ public class ListSettlementChargebacksRequest {
     public ListSettlementChargebacksRequest(
             String settlementId) {
         this(settlementId, Optional.empty(), JsonNullable.undefined(),
-            JsonNullable.undefined(), Optional.empty(), Optional.empty(),
+            Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty());
     }
 
@@ -139,9 +140,10 @@ public class ListSettlementChargebacksRequest {
     /**
      * This endpoint allows you to embed additional information via the `embed` query string parameter.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<String> embed() {
-        return embed;
+    public Optional<Embed> embed() {
+        return (Optional<Embed>) embed;
     }
 
     /**
@@ -242,16 +244,17 @@ public class ListSettlementChargebacksRequest {
     /**
      * This endpoint allows you to embed additional information via the `embed` query string parameter.
      */
-    public ListSettlementChargebacksRequest withEmbed(String embed) {
+    public ListSettlementChargebacksRequest withEmbed(Embed embed) {
         Utils.checkNotNull(embed, "embed");
-        this.embed = JsonNullable.of(embed);
+        this.embed = Optional.ofNullable(embed);
         return this;
     }
+
 
     /**
      * This endpoint allows you to embed additional information via the `embed` query string parameter.
      */
-    public ListSettlementChargebacksRequest withEmbed(JsonNullable<String> embed) {
+    public ListSettlementChargebacksRequest withEmbed(Optional<? extends Embed> embed) {
         Utils.checkNotNull(embed, "embed");
         this.embed = embed;
         return this;
@@ -399,7 +402,7 @@ public class ListSettlementChargebacksRequest {
 
         private JsonNullable<Long> limit = JsonNullable.undefined();
 
-        private JsonNullable<String> embed = JsonNullable.undefined();
+        private Optional<? extends Embed> embed = Optional.empty();
 
         private Optional<Boolean> testmode = Optional.empty();
 
@@ -469,16 +472,16 @@ public class ListSettlementChargebacksRequest {
         /**
          * This endpoint allows you to embed additional information via the `embed` query string parameter.
          */
-        public Builder embed(String embed) {
+        public Builder embed(Embed embed) {
             Utils.checkNotNull(embed, "embed");
-            this.embed = JsonNullable.of(embed);
+            this.embed = Optional.ofNullable(embed);
             return this;
         }
 
         /**
          * This endpoint allows you to embed additional information via the `embed` query string parameter.
          */
-        public Builder embed(JsonNullable<String> embed) {
+        public Builder embed(Optional<? extends Embed> embed) {
             Utils.checkNotNull(embed, "embed");
             this.embed = embed;
             return this;

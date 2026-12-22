@@ -11,7 +11,7 @@ import static com.mollie.mollie.operations.Operations.AsyncRequestOperation;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.mollie.mollie.SDKConfiguration;
 import com.mollie.mollie.SecuritySource;
-import com.mollie.mollie.models.components.RefundResponseEmbedded;
+import com.mollie.mollie.models.components.RefundResponse;
 import com.mollie.mollie.models.errors.APIException;
 import com.mollie.mollie.models.errors.ErrorResponse;
 import com.mollie.mollie.models.operations.GetRefundRequest;
@@ -210,7 +210,7 @@ public class GetRefund {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return res.withRefundResponseEmbedded(Utils.unmarshal(response, new TypeReference<RefundResponseEmbedded>() {}));
+                    return res.withRefundResponse(Utils.unmarshal(response, new TypeReference<RefundResponse>() {}));
                 } else {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
@@ -297,8 +297,8 @@ public class GetRefund {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return Utils.unmarshalAsync(response, new TypeReference<RefundResponseEmbedded>() {})
-                            .thenApply(res::withRefundResponseEmbedded);
+                    return Utils.unmarshalAsync(response, new TypeReference<RefundResponse>() {})
+                            .thenApply(res::withRefundResponse);
                 } else {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }

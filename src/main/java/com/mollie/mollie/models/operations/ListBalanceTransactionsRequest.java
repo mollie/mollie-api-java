@@ -18,7 +18,8 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 public class ListBalanceTransactionsRequest {
     /**
-     * Provide the ID of the related balance.
+     * Provide the ID of the related balance, or the alias `primary` to refer to
+     * the organization's primary balance.
      */
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=balanceId")
     private String balanceId;
@@ -98,7 +99,8 @@ public class ListBalanceTransactionsRequest {
     }
 
     /**
-     * Provide the ID of the related balance.
+     * Provide the ID of the related balance, or the alias `primary` to refer to
+     * the organization's primary balance.
      */
     @JsonIgnore
     public String balanceId() {
@@ -165,7 +167,8 @@ public class ListBalanceTransactionsRequest {
 
 
     /**
-     * Provide the ID of the related balance.
+     * Provide the ID of the related balance, or the alias `primary` to refer to
+     * the organization's primary balance.
      */
     public ListBalanceTransactionsRequest withBalanceId(String balanceId) {
         Utils.checkNotNull(balanceId, "balanceId");
@@ -359,7 +362,8 @@ public class ListBalanceTransactionsRequest {
 
 
         /**
-         * Provide the ID of the related balance.
+         * Provide the ID of the related balance, or the alias `primary` to refer to
+         * the organization's primary balance.
          */
         public Builder balanceId(String balanceId) {
             Utils.checkNotNull(balanceId, "balanceId");

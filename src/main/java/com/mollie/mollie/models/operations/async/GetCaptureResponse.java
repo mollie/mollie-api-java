@@ -6,7 +6,7 @@ package com.mollie.mollie.models.operations.async;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.mollie.mollie.models.components.CaptureResponseEmbedded;
+import com.mollie.mollie.models.components.CaptureResponse;
 import com.mollie.mollie.utils.AsyncResponse;
 import com.mollie.mollie.utils.Blob;
 import com.mollie.mollie.utils.Utils;
@@ -37,22 +37,22 @@ public class GetCaptureResponse implements AsyncResponse {
     /**
      * The capture object.
      */
-    private Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded;
+    private Optional<? extends CaptureResponse> captureResponse;
 
     @JsonCreator
     public GetCaptureResponse(
             String contentType,
             int statusCode,
             HttpResponse<Blob> rawResponse,
-            Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded) {
+            Optional<? extends CaptureResponse> captureResponse) {
         Utils.checkNotNull(contentType, "contentType");
         Utils.checkNotNull(statusCode, "statusCode");
         Utils.checkNotNull(rawResponse, "rawResponse");
-        Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
+        Utils.checkNotNull(captureResponse, "captureResponse");
         this.contentType = contentType;
         this.statusCode = statusCode;
         this.rawResponse = rawResponse;
-        this.captureResponseEmbedded = captureResponseEmbedded;
+        this.captureResponse = captureResponse;
     }
     
     public GetCaptureResponse(
@@ -92,8 +92,8 @@ public class GetCaptureResponse implements AsyncResponse {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<CaptureResponseEmbedded> captureResponseEmbedded() {
-        return (Optional<CaptureResponseEmbedded>) captureResponseEmbedded;
+    public Optional<CaptureResponse> captureResponse() {
+        return (Optional<CaptureResponse>) captureResponse;
     }
 
     public static Builder builder() {
@@ -131,9 +131,9 @@ public class GetCaptureResponse implements AsyncResponse {
     /**
      * The capture object.
      */
-    public GetCaptureResponse withCaptureResponseEmbedded(CaptureResponseEmbedded captureResponseEmbedded) {
-        Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
-        this.captureResponseEmbedded = Optional.ofNullable(captureResponseEmbedded);
+    public GetCaptureResponse withCaptureResponse(CaptureResponse captureResponse) {
+        Utils.checkNotNull(captureResponse, "captureResponse");
+        this.captureResponse = Optional.ofNullable(captureResponse);
         return this;
     }
 
@@ -141,9 +141,9 @@ public class GetCaptureResponse implements AsyncResponse {
     /**
      * The capture object.
      */
-    public GetCaptureResponse withCaptureResponseEmbedded(Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded) {
-        Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
-        this.captureResponseEmbedded = captureResponseEmbedded;
+    public GetCaptureResponse withCaptureResponse(Optional<? extends CaptureResponse> captureResponse) {
+        Utils.checkNotNull(captureResponse, "captureResponse");
+        this.captureResponse = captureResponse;
         return this;
     }
 
@@ -160,14 +160,14 @@ public class GetCaptureResponse implements AsyncResponse {
             Utils.enhancedDeepEquals(this.contentType, other.contentType) &&
             Utils.enhancedDeepEquals(this.statusCode, other.statusCode) &&
             Utils.enhancedDeepEquals(this.rawResponse, other.rawResponse) &&
-            Utils.enhancedDeepEquals(this.captureResponseEmbedded, other.captureResponseEmbedded);
+            Utils.enhancedDeepEquals(this.captureResponse, other.captureResponse);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             contentType, statusCode, rawResponse,
-            captureResponseEmbedded);
+            captureResponse);
     }
     
     @Override
@@ -176,7 +176,7 @@ public class GetCaptureResponse implements AsyncResponse {
                 "contentType", contentType,
                 "statusCode", statusCode,
                 "rawResponse", rawResponse,
-                "captureResponseEmbedded", captureResponseEmbedded);
+                "captureResponse", captureResponse);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -188,7 +188,7 @@ public class GetCaptureResponse implements AsyncResponse {
 
         private HttpResponse<Blob> rawResponse;
 
-        private Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded = Optional.empty();
+        private Optional<? extends CaptureResponse> captureResponse = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -228,18 +228,18 @@ public class GetCaptureResponse implements AsyncResponse {
         /**
          * The capture object.
          */
-        public Builder captureResponseEmbedded(CaptureResponseEmbedded captureResponseEmbedded) {
-            Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
-            this.captureResponseEmbedded = Optional.ofNullable(captureResponseEmbedded);
+        public Builder captureResponse(CaptureResponse captureResponse) {
+            Utils.checkNotNull(captureResponse, "captureResponse");
+            this.captureResponse = Optional.ofNullable(captureResponse);
             return this;
         }
 
         /**
          * The capture object.
          */
-        public Builder captureResponseEmbedded(Optional<? extends CaptureResponseEmbedded> captureResponseEmbedded) {
-            Utils.checkNotNull(captureResponseEmbedded, "captureResponseEmbedded");
-            this.captureResponseEmbedded = captureResponseEmbedded;
+        public Builder captureResponse(Optional<? extends CaptureResponse> captureResponse) {
+            Utils.checkNotNull(captureResponse, "captureResponse");
+            this.captureResponse = captureResponse;
             return this;
         }
 
@@ -247,7 +247,7 @@ public class GetCaptureResponse implements AsyncResponse {
 
             return new GetCaptureResponse(
                 contentType, statusCode, rawResponse,
-                captureResponseEmbedded);
+                captureResponse);
         }
 
     }

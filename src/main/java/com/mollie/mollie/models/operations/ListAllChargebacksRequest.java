@@ -38,7 +38,7 @@ public class ListAllChargebacksRequest {
      * `embed` query string parameter.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=embed")
-    private JsonNullable<String> embed;
+    private Optional<? extends ListAllChargebacksQueryParamEmbed> embed;
 
     /**
      * Used for setting the direction of the result set. Defaults to descending order, meaning the results
@@ -97,7 +97,7 @@ public class ListAllChargebacksRequest {
     public ListAllChargebacksRequest(
             Optional<String> from,
             JsonNullable<Long> limit,
-            JsonNullable<String> embed,
+            Optional<? extends ListAllChargebacksQueryParamEmbed> embed,
             Optional<? extends Sorting> sort,
             Optional<String> profileId,
             Optional<Boolean> testmode,
@@ -125,7 +125,7 @@ public class ListAllChargebacksRequest {
     }
     
     public ListAllChargebacksRequest() {
-        this(Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
+        this(Optional.empty(), JsonNullable.undefined(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty());
     }
@@ -152,9 +152,10 @@ public class ListAllChargebacksRequest {
      * This endpoint allows you to embed additional information via the
      * `embed` query string parameter.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<String> embed() {
-        return embed;
+    public Optional<ListAllChargebacksQueryParamEmbed> embed() {
+        return (Optional<ListAllChargebacksQueryParamEmbed>) embed;
     }
 
     /**
@@ -273,17 +274,18 @@ public class ListAllChargebacksRequest {
      * This endpoint allows you to embed additional information via the
      * `embed` query string parameter.
      */
-    public ListAllChargebacksRequest withEmbed(String embed) {
+    public ListAllChargebacksRequest withEmbed(ListAllChargebacksQueryParamEmbed embed) {
         Utils.checkNotNull(embed, "embed");
-        this.embed = JsonNullable.of(embed);
+        this.embed = Optional.ofNullable(embed);
         return this;
     }
+
 
     /**
      * This endpoint allows you to embed additional information via the
      * `embed` query string parameter.
      */
-    public ListAllChargebacksRequest withEmbed(JsonNullable<String> embed) {
+    public ListAllChargebacksRequest withEmbed(Optional<? extends ListAllChargebacksQueryParamEmbed> embed) {
         Utils.checkNotNull(embed, "embed");
         this.embed = embed;
         return this;
@@ -487,7 +489,7 @@ public class ListAllChargebacksRequest {
 
         private JsonNullable<Long> limit = JsonNullable.undefined();
 
-        private JsonNullable<String> embed = JsonNullable.undefined();
+        private Optional<? extends ListAllChargebacksQueryParamEmbed> embed = Optional.empty();
 
         private Optional<? extends Sorting> sort = Optional.empty();
 
@@ -552,9 +554,9 @@ public class ListAllChargebacksRequest {
          * This endpoint allows you to embed additional information via the
          * `embed` query string parameter.
          */
-        public Builder embed(String embed) {
+        public Builder embed(ListAllChargebacksQueryParamEmbed embed) {
             Utils.checkNotNull(embed, "embed");
-            this.embed = JsonNullable.of(embed);
+            this.embed = Optional.ofNullable(embed);
             return this;
         }
 
@@ -562,7 +564,7 @@ public class ListAllChargebacksRequest {
          * This endpoint allows you to embed additional information via the
          * `embed` query string parameter.
          */
-        public Builder embed(JsonNullable<String> embed) {
+        public Builder embed(Optional<? extends ListAllChargebacksQueryParamEmbed> embed) {
             Utils.checkNotNull(embed, "embed");
             this.embed = embed;
             return this;

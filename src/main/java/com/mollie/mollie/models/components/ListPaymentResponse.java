@@ -468,6 +468,17 @@ public class ListPaymentResponse {
     @JsonProperty("_links")
     private ListPaymentResponseLinks links;
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses
+     * of
+     * Create, Update, or Cancel payment.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("_embedded")
+    private Optional<? extends ListPaymentResponseEmbedded> embedded;
+
     @JsonCreator
     public ListPaymentResponse(
             @JsonProperty("resource") String resource,
@@ -513,7 +524,8 @@ public class ListPaymentResponse {
             @JsonProperty("expiresAt") JsonNullable<String> expiresAt,
             @JsonProperty("expiredAt") JsonNullable<String> expiredAt,
             @JsonProperty("failedAt") JsonNullable<String> failedAt,
-            @JsonProperty("_links") ListPaymentResponseLinks links) {
+            @JsonProperty("_links") ListPaymentResponseLinks links,
+            @JsonProperty("_embedded") Optional<? extends ListPaymentResponseEmbedded> embedded) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(mode, "mode");
@@ -558,6 +570,7 @@ public class ListPaymentResponse {
         Utils.checkNotNull(expiredAt, "expiredAt");
         Utils.checkNotNull(failedAt, "failedAt");
         Utils.checkNotNull(links, "links");
+        Utils.checkNotNull(embedded, "embedded");
         this.resource = resource;
         this.id = id;
         this.mode = mode;
@@ -602,6 +615,7 @@ public class ListPaymentResponse {
         this.expiredAt = expiredAt;
         this.failedAt = failedAt;
         this.links = links;
+        this.embedded = embedded;
     }
     
     public ListPaymentResponse(
@@ -629,7 +643,7 @@ public class ListPaymentResponse {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             createdAt, JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            JsonNullable.undefined(), links);
+            JsonNullable.undefined(), links, Optional.empty());
     }
 
     /**
@@ -1139,6 +1153,19 @@ public class ListPaymentResponse {
     @JsonIgnore
     public ListPaymentResponseLinks links() {
         return links;
+    }
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses
+     * of
+     * Create, Update, or Cancel payment.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<ListPaymentResponseEmbedded> embedded() {
+        return (Optional<ListPaymentResponseEmbedded>) embedded;
     }
 
     public static Builder builder() {
@@ -2121,6 +2148,33 @@ public class ListPaymentResponse {
         return this;
     }
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses
+     * of
+     * Create, Update, or Cancel payment.
+     */
+    public ListPaymentResponse withEmbedded(ListPaymentResponseEmbedded embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = Optional.ofNullable(embedded);
+        return this;
+    }
+
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses
+     * of
+     * Create, Update, or Cancel payment.
+     */
+    public ListPaymentResponse withEmbedded(Optional<? extends ListPaymentResponseEmbedded> embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = embedded;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -2174,7 +2228,8 @@ public class ListPaymentResponse {
             Utils.enhancedDeepEquals(this.expiresAt, other.expiresAt) &&
             Utils.enhancedDeepEquals(this.expiredAt, other.expiredAt) &&
             Utils.enhancedDeepEquals(this.failedAt, other.failedAt) &&
-            Utils.enhancedDeepEquals(this.links, other.links);
+            Utils.enhancedDeepEquals(this.links, other.links) &&
+            Utils.enhancedDeepEquals(this.embedded, other.embedded);
     }
     
     @Override
@@ -2194,7 +2249,7 @@ public class ListPaymentResponse {
             statusReason, isCancelable, details,
             createdAt, authorizedAt, paidAt,
             canceledAt, expiresAt, expiredAt,
-            failedAt, links);
+            failedAt, links, embedded);
     }
     
     @Override
@@ -2243,7 +2298,8 @@ public class ListPaymentResponse {
                 "expiresAt", expiresAt,
                 "expiredAt", expiredAt,
                 "failedAt", failedAt,
-                "links", links);
+                "links", links,
+                "embedded", embedded);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -2336,6 +2392,8 @@ public class ListPaymentResponse {
         private JsonNullable<String> failedAt = JsonNullable.undefined();
 
         private ListPaymentResponseLinks links;
+
+        private Optional<? extends ListPaymentResponseEmbedded> embedded = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -3354,6 +3412,33 @@ public class ListPaymentResponse {
             return this;
         }
 
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get payment when the `embed` parameter was used; never present on the responses
+         * of
+         * Create, Update, or Cancel payment.
+         */
+        public Builder embedded(ListPaymentResponseEmbedded embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = Optional.ofNullable(embedded);
+            return this;
+        }
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get payment when the `embed` parameter was used; never present on the responses
+         * of
+         * Create, Update, or Cancel payment.
+         */
+        public Builder embedded(Optional<? extends ListPaymentResponseEmbedded> embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = embedded;
+            return this;
+        }
+
         public ListPaymentResponse build() {
 
             return new ListPaymentResponse(
@@ -3371,7 +3456,7 @@ public class ListPaymentResponse {
                 statusReason, isCancelable, details,
                 createdAt, authorizedAt, paidAt,
                 canceledAt, expiresAt, expiredAt,
-                failedAt, links);
+                failedAt, links, embedded);
         }
 
     }

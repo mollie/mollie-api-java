@@ -104,6 +104,16 @@ public class CaptureResponse {
     @JsonProperty("_links")
     private CaptureResponseLinks links;
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get capture when the `embed` parameter was used; never present on other capture
+     * operations.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("_embedded")
+    private Optional<? extends CaptureResponseEmbedded> embedded;
+
     @JsonCreator
     public CaptureResponse(
             @JsonProperty("resource") String resource,
@@ -117,7 +127,8 @@ public class CaptureResponse {
             @JsonProperty("shipmentId") JsonNullable<String> shipmentId,
             @JsonProperty("settlementId") JsonNullable<String> settlementId,
             @JsonProperty("createdAt") String createdAt,
-            @JsonProperty("_links") CaptureResponseLinks links) {
+            @JsonProperty("_links") CaptureResponseLinks links,
+            @JsonProperty("_embedded") Optional<? extends CaptureResponseEmbedded> embedded) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(mode, "mode");
@@ -130,6 +141,7 @@ public class CaptureResponse {
         Utils.checkNotNull(settlementId, "settlementId");
         Utils.checkNotNull(createdAt, "createdAt");
         Utils.checkNotNull(links, "links");
+        Utils.checkNotNull(embedded, "embedded");
         this.resource = resource;
         this.id = id;
         this.mode = mode;
@@ -142,6 +154,7 @@ public class CaptureResponse {
         this.settlementId = settlementId;
         this.createdAt = createdAt;
         this.links = links;
+        this.embedded = embedded;
     }
     
     public CaptureResponse(
@@ -155,7 +168,8 @@ public class CaptureResponse {
         this(resource, id, mode,
             Optional.empty(), Optional.empty(), status,
             JsonNullable.undefined(), paymentId, JsonNullable.undefined(),
-            JsonNullable.undefined(), createdAt, links);
+            JsonNullable.undefined(), createdAt, links,
+            Optional.empty());
     }
 
     /**
@@ -262,6 +276,18 @@ public class CaptureResponse {
     @JsonIgnore
     public CaptureResponseLinks links() {
         return links;
+    }
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get capture when the `embed` parameter was used; never present on other capture
+     * operations.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<CaptureResponseEmbedded> embedded() {
+        return (Optional<CaptureResponseEmbedded>) embedded;
     }
 
     public static Builder builder() {
@@ -439,6 +465,31 @@ public class CaptureResponse {
         return this;
     }
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get capture when the `embed` parameter was used; never present on other capture
+     * operations.
+     */
+    public CaptureResponse withEmbedded(CaptureResponseEmbedded embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = Optional.ofNullable(embedded);
+        return this;
+    }
+
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get capture when the `embed` parameter was used; never present on other capture
+     * operations.
+     */
+    public CaptureResponse withEmbedded(Optional<? extends CaptureResponseEmbedded> embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = embedded;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -460,7 +511,8 @@ public class CaptureResponse {
             Utils.enhancedDeepEquals(this.shipmentId, other.shipmentId) &&
             Utils.enhancedDeepEquals(this.settlementId, other.settlementId) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
-            Utils.enhancedDeepEquals(this.links, other.links);
+            Utils.enhancedDeepEquals(this.links, other.links) &&
+            Utils.enhancedDeepEquals(this.embedded, other.embedded);
     }
     
     @Override
@@ -469,7 +521,8 @@ public class CaptureResponse {
             resource, id, mode,
             description, amount, status,
             metadata, paymentId, shipmentId,
-            settlementId, createdAt, links);
+            settlementId, createdAt, links,
+            embedded);
     }
     
     @Override
@@ -486,7 +539,8 @@ public class CaptureResponse {
                 "shipmentId", shipmentId,
                 "settlementId", settlementId,
                 "createdAt", createdAt,
-                "links", links);
+                "links", links,
+                "embedded", embedded);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -515,6 +569,8 @@ public class CaptureResponse {
         private String createdAt;
 
         private CaptureResponseLinks links;
+
+        private Optional<? extends CaptureResponseEmbedded> embedded = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -700,13 +756,39 @@ public class CaptureResponse {
             return this;
         }
 
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get capture when the `embed` parameter was used; never present on other capture
+         * operations.
+         */
+        public Builder embedded(CaptureResponseEmbedded embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = Optional.ofNullable(embedded);
+            return this;
+        }
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get capture when the `embed` parameter was used; never present on other capture
+         * operations.
+         */
+        public Builder embedded(Optional<? extends CaptureResponseEmbedded> embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = embedded;
+            return this;
+        }
+
         public CaptureResponse build() {
 
             return new CaptureResponse(
                 resource, id, mode,
                 description, amount, status,
                 metadata, paymentId, shipmentId,
-                settlementId, createdAt, links);
+                settlementId, createdAt, links,
+                embedded);
         }
 
     }

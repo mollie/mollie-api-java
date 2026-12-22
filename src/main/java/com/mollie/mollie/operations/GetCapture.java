@@ -11,7 +11,7 @@ import static com.mollie.mollie.operations.Operations.AsyncRequestOperation;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.mollie.mollie.SDKConfiguration;
 import com.mollie.mollie.SecuritySource;
-import com.mollie.mollie.models.components.CaptureResponseEmbedded;
+import com.mollie.mollie.models.components.CaptureResponse;
 import com.mollie.mollie.models.errors.APIException;
 import com.mollie.mollie.models.errors.ErrorResponse;
 import com.mollie.mollie.models.operations.GetCaptureRequest;
@@ -210,7 +210,7 @@ public class GetCapture {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return res.withCaptureResponseEmbedded(Utils.unmarshal(response, new TypeReference<CaptureResponseEmbedded>() {}));
+                    return res.withCaptureResponse(Utils.unmarshal(response, new TypeReference<CaptureResponse>() {}));
                 } else {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
@@ -297,8 +297,8 @@ public class GetCapture {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/hal+json")) {
-                    return Utils.unmarshalAsync(response, new TypeReference<CaptureResponseEmbedded>() {})
-                            .thenApply(res::withCaptureResponseEmbedded);
+                    return Utils.unmarshalAsync(response, new TypeReference<CaptureResponse>() {})
+                            .thenApply(res::withCaptureResponse);
                 } else {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }

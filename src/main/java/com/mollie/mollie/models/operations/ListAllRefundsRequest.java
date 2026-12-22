@@ -47,7 +47,7 @@ public class ListAllRefundsRequest {
      * parameter.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=embed")
-    private JsonNullable<String> embed;
+    private Optional<? extends ListAllRefundsQueryParamEmbed> embed;
 
     /**
      * The identifier referring to the [profile](get-profile) you wish to
@@ -98,7 +98,7 @@ public class ListAllRefundsRequest {
             Optional<String> from,
             JsonNullable<Long> limit,
             Optional<? extends Sorting> sort,
-            JsonNullable<String> embed,
+            Optional<? extends ListAllRefundsQueryParamEmbed> embed,
             Optional<String> profileId,
             Optional<Boolean> testmode,
             Optional<String> idempotencyKey,
@@ -126,7 +126,7 @@ public class ListAllRefundsRequest {
     
     public ListAllRefundsRequest() {
         this(Optional.empty(), JsonNullable.undefined(), Optional.empty(),
-            JsonNullable.undefined(), Optional.empty(), Optional.empty(),
+            Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty());
     }
 
@@ -164,9 +164,10 @@ public class ListAllRefundsRequest {
      * query string
      * parameter.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<String> embed() {
-        return embed;
+    public Optional<ListAllRefundsQueryParamEmbed> embed() {
+        return (Optional<ListAllRefundsQueryParamEmbed>) embed;
     }
 
     /**
@@ -297,18 +298,19 @@ public class ListAllRefundsRequest {
      * query string
      * parameter.
      */
-    public ListAllRefundsRequest withEmbed(String embed) {
+    public ListAllRefundsRequest withEmbed(ListAllRefundsQueryParamEmbed embed) {
         Utils.checkNotNull(embed, "embed");
-        this.embed = JsonNullable.of(embed);
+        this.embed = Optional.ofNullable(embed);
         return this;
     }
+
 
     /**
      * This endpoint allows embedding related API items by appending the following values via the `embed`
      * query string
      * parameter.
      */
-    public ListAllRefundsRequest withEmbed(JsonNullable<String> embed) {
+    public ListAllRefundsRequest withEmbed(Optional<? extends ListAllRefundsQueryParamEmbed> embed) {
         Utils.checkNotNull(embed, "embed");
         this.embed = embed;
         return this;
@@ -489,7 +491,7 @@ public class ListAllRefundsRequest {
 
         private Optional<? extends Sorting> sort = Optional.empty();
 
-        private JsonNullable<String> embed = JsonNullable.undefined();
+        private Optional<? extends ListAllRefundsQueryParamEmbed> embed = Optional.empty();
 
         private Optional<String> profileId = Optional.empty();
 
@@ -576,9 +578,9 @@ public class ListAllRefundsRequest {
          * query string
          * parameter.
          */
-        public Builder embed(String embed) {
+        public Builder embed(ListAllRefundsQueryParamEmbed embed) {
             Utils.checkNotNull(embed, "embed");
-            this.embed = JsonNullable.of(embed);
+            this.embed = Optional.ofNullable(embed);
             return this;
         }
 
@@ -587,7 +589,7 @@ public class ListAllRefundsRequest {
          * query string
          * parameter.
          */
-        public Builder embed(JsonNullable<String> embed) {
+        public Builder embed(Optional<? extends ListAllRefundsQueryParamEmbed> embed) {
             Utils.checkNotNull(embed, "embed");
             this.embed = embed;
             return this;

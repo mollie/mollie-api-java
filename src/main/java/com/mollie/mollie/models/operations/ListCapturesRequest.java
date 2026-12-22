@@ -12,6 +12,7 @@ import java.lang.Boolean;
 import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -42,7 +43,7 @@ public class ListCapturesRequest {
      * `embed` query string parameter.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=embed")
-    private JsonNullable<String> embed;
+    private Optional<? extends ListCapturesQueryParamEmbed> embed;
 
     /**
      * Most API credentials are specifically created for either live mode or test mode. In those cases the
@@ -81,7 +82,7 @@ public class ListCapturesRequest {
             String paymentId,
             Optional<String> from,
             JsonNullable<Long> limit,
-            JsonNullable<String> embed,
+            Optional<? extends ListCapturesQueryParamEmbed> embed,
             Optional<Boolean> testmode,
             Optional<String> idempotencyKey,
             Optional<String> xClientSignature,
@@ -107,7 +108,7 @@ public class ListCapturesRequest {
     public ListCapturesRequest(
             String paymentId) {
         this(paymentId, Optional.empty(), JsonNullable.undefined(),
-            JsonNullable.undefined(), Optional.empty(), Optional.empty(),
+            Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty());
     }
 
@@ -141,9 +142,10 @@ public class ListCapturesRequest {
      * This endpoint allows you to embed additional resources via the
      * `embed` query string parameter.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<String> embed() {
-        return embed;
+    public Optional<ListCapturesQueryParamEmbed> embed() {
+        return (Optional<ListCapturesQueryParamEmbed>) embed;
     }
 
     /**
@@ -245,17 +247,18 @@ public class ListCapturesRequest {
      * This endpoint allows you to embed additional resources via the
      * `embed` query string parameter.
      */
-    public ListCapturesRequest withEmbed(String embed) {
+    public ListCapturesRequest withEmbed(ListCapturesQueryParamEmbed embed) {
         Utils.checkNotNull(embed, "embed");
-        this.embed = JsonNullable.of(embed);
+        this.embed = Optional.ofNullable(embed);
         return this;
     }
+
 
     /**
      * This endpoint allows you to embed additional resources via the
      * `embed` query string parameter.
      */
-    public ListCapturesRequest withEmbed(JsonNullable<String> embed) {
+    public ListCapturesRequest withEmbed(Optional<? extends ListCapturesQueryParamEmbed> embed) {
         Utils.checkNotNull(embed, "embed");
         this.embed = embed;
         return this;
@@ -403,7 +406,7 @@ public class ListCapturesRequest {
 
         private JsonNullable<Long> limit = JsonNullable.undefined();
 
-        private JsonNullable<String> embed = JsonNullable.undefined();
+        private Optional<? extends ListCapturesQueryParamEmbed> embed = Optional.empty();
 
         private Optional<Boolean> testmode = Optional.empty();
 
@@ -474,9 +477,9 @@ public class ListCapturesRequest {
          * This endpoint allows you to embed additional resources via the
          * `embed` query string parameter.
          */
-        public Builder embed(String embed) {
+        public Builder embed(ListCapturesQueryParamEmbed embed) {
             Utils.checkNotNull(embed, "embed");
-            this.embed = JsonNullable.of(embed);
+            this.embed = Optional.ofNullable(embed);
             return this;
         }
 
@@ -484,7 +487,7 @@ public class ListCapturesRequest {
          * This endpoint allows you to embed additional resources via the
          * `embed` query string parameter.
          */
-        public Builder embed(JsonNullable<String> embed) {
+        public Builder embed(Optional<? extends ListCapturesQueryParamEmbed> embed) {
             Utils.checkNotNull(embed, "embed");
             this.embed = embed;
             return this;
