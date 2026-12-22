@@ -17,7 +17,7 @@ permissions:
         description: optionally set a specific SDK version
         type: string
   schedule:
-    - cron: 0 10 * * 1-5
+    - cron: 0 10 * * 1
 jobs:
   pre-check:
     runs-on: ubuntu-latest
