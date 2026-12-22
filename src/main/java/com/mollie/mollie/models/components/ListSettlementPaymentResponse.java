@@ -470,6 +470,17 @@ public class ListSettlementPaymentResponse {
     @JsonProperty("_links")
     private ListSettlementPaymentResponseLinks links;
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses
+     * of
+     * Create, Update, or Cancel payment.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("_embedded")
+    private Optional<? extends ListSettlementPaymentResponseEmbedded> embedded;
+
 
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("settlementAmount")
@@ -521,6 +532,7 @@ public class ListSettlementPaymentResponse {
             @JsonProperty("expiredAt") JsonNullable<String> expiredAt,
             @JsonProperty("failedAt") JsonNullable<String> failedAt,
             @JsonProperty("_links") ListSettlementPaymentResponseLinks links,
+            @JsonProperty("_embedded") Optional<? extends ListSettlementPaymentResponseEmbedded> embedded,
             @JsonProperty("settlementAmount") Optional<? extends SettlementAmount> settlementAmount) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
@@ -566,6 +578,7 @@ public class ListSettlementPaymentResponse {
         Utils.checkNotNull(expiredAt, "expiredAt");
         Utils.checkNotNull(failedAt, "failedAt");
         Utils.checkNotNull(links, "links");
+        Utils.checkNotNull(embedded, "embedded");
         Utils.checkNotNull(settlementAmount, "settlementAmount");
         this.resource = resource;
         this.id = id;
@@ -611,6 +624,7 @@ public class ListSettlementPaymentResponse {
         this.expiredAt = expiredAt;
         this.failedAt = failedAt;
         this.links = links;
+        this.embedded = embedded;
         this.settlementAmount = settlementAmount;
     }
     
@@ -639,7 +653,8 @@ public class ListSettlementPaymentResponse {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             createdAt, JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            JsonNullable.undefined(), links, Optional.empty());
+            JsonNullable.undefined(), links, Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -1152,6 +1167,19 @@ public class ListSettlementPaymentResponse {
     @JsonIgnore
     public ListSettlementPaymentResponseLinks links() {
         return links;
+    }
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses
+     * of
+     * Create, Update, or Cancel payment.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<ListSettlementPaymentResponseEmbedded> embedded() {
+        return (Optional<ListSettlementPaymentResponseEmbedded>) embedded;
     }
 
     @SuppressWarnings("unchecked")
@@ -2143,6 +2171,33 @@ public class ListSettlementPaymentResponse {
         return this;
     }
 
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses
+     * of
+     * Create, Update, or Cancel payment.
+     */
+    public ListSettlementPaymentResponse withEmbedded(ListSettlementPaymentResponseEmbedded embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = Optional.ofNullable(embedded);
+        return this;
+    }
+
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses
+     * of
+     * Create, Update, or Cancel payment.
+     */
+    public ListSettlementPaymentResponse withEmbedded(Optional<? extends ListSettlementPaymentResponseEmbedded> embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = embedded;
+        return this;
+    }
+
     public ListSettlementPaymentResponse withSettlementAmount(SettlementAmount settlementAmount) {
         Utils.checkNotNull(settlementAmount, "settlementAmount");
         this.settlementAmount = Optional.ofNullable(settlementAmount);
@@ -2210,6 +2265,7 @@ public class ListSettlementPaymentResponse {
             Utils.enhancedDeepEquals(this.expiredAt, other.expiredAt) &&
             Utils.enhancedDeepEquals(this.failedAt, other.failedAt) &&
             Utils.enhancedDeepEquals(this.links, other.links) &&
+            Utils.enhancedDeepEquals(this.embedded, other.embedded) &&
             Utils.enhancedDeepEquals(this.settlementAmount, other.settlementAmount);
     }
     
@@ -2230,7 +2286,8 @@ public class ListSettlementPaymentResponse {
             statusReason, isCancelable, details,
             createdAt, authorizedAt, paidAt,
             canceledAt, expiresAt, expiredAt,
-            failedAt, links, settlementAmount);
+            failedAt, links, embedded,
+            settlementAmount);
     }
     
     @Override
@@ -2280,6 +2337,7 @@ public class ListSettlementPaymentResponse {
                 "expiredAt", expiredAt,
                 "failedAt", failedAt,
                 "links", links,
+                "embedded", embedded,
                 "settlementAmount", settlementAmount);
     }
 
@@ -2373,6 +2431,8 @@ public class ListSettlementPaymentResponse {
         private JsonNullable<String> failedAt = JsonNullable.undefined();
 
         private ListSettlementPaymentResponseLinks links;
+
+        private Optional<? extends ListSettlementPaymentResponseEmbedded> embedded = Optional.empty();
 
         private Optional<? extends SettlementAmount> settlementAmount = Optional.empty();
 
@@ -3397,6 +3457,33 @@ public class ListSettlementPaymentResponse {
         }
 
 
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get payment when the `embed` parameter was used; never present on the responses
+         * of
+         * Create, Update, or Cancel payment.
+         */
+        public Builder embedded(ListSettlementPaymentResponseEmbedded embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = Optional.ofNullable(embedded);
+            return this;
+        }
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get payment when the `embed` parameter was used; never present on the responses
+         * of
+         * Create, Update, or Cancel payment.
+         */
+        public Builder embedded(Optional<? extends ListSettlementPaymentResponseEmbedded> embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = embedded;
+            return this;
+        }
+
+
         public Builder settlementAmount(SettlementAmount settlementAmount) {
             Utils.checkNotNull(settlementAmount, "settlementAmount");
             this.settlementAmount = Optional.ofNullable(settlementAmount);
@@ -3426,7 +3513,8 @@ public class ListSettlementPaymentResponse {
                 statusReason, isCancelable, details,
                 createdAt, authorizedAt, paidAt,
                 canceledAt, expiresAt, expiredAt,
-                failedAt, links, settlementAmount);
+                failedAt, links, embedded,
+                settlementAmount);
         }
 
     }

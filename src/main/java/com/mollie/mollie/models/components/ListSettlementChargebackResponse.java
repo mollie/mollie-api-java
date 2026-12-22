@@ -85,6 +85,16 @@ public class ListSettlementChargebackResponse {
     private ListSettlementChargebackResponseLinks links;
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("_embedded")
+    private Optional<? extends ListSettlementChargebackResponseEmbedded> embedded;
+
+    /**
      * Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -111,6 +121,7 @@ public class ListSettlementChargebackResponse {
             @JsonProperty("createdAt") String createdAt,
             @JsonProperty("reversedAt") JsonNullable<String> reversedAt,
             @JsonProperty("_links") ListSettlementChargebackResponseLinks links,
+            @JsonProperty("_embedded") Optional<? extends ListSettlementChargebackResponseEmbedded> embedded,
             @JsonProperty("mode") Optional<? extends SettlementMode> mode,
             @JsonProperty("settlementAmount") JsonNullable<? extends ListSettlementChargebackResponseSettlementAmount> settlementAmount) {
         Utils.checkNotNull(resource, "resource");
@@ -122,6 +133,7 @@ public class ListSettlementChargebackResponse {
         Utils.checkNotNull(createdAt, "createdAt");
         Utils.checkNotNull(reversedAt, "reversedAt");
         Utils.checkNotNull(links, "links");
+        Utils.checkNotNull(embedded, "embedded");
         Utils.checkNotNull(mode, "mode");
         Utils.checkNotNull(settlementAmount, "settlementAmount");
         this.resource = resource;
@@ -133,6 +145,7 @@ public class ListSettlementChargebackResponse {
         this.createdAt = createdAt;
         this.reversedAt = reversedAt;
         this.links = links;
+        this.embedded = embedded;
         this.mode = mode;
         this.settlementAmount = settlementAmount;
     }
@@ -147,7 +160,7 @@ public class ListSettlementChargebackResponse {
         this(resource, id, amount,
             JsonNullable.undefined(), paymentId, JsonNullable.undefined(),
             createdAt, JsonNullable.undefined(), links,
-            Optional.empty(), JsonNullable.undefined());
+            Optional.empty(), Optional.empty(), JsonNullable.undefined());
     }
 
     /**
@@ -230,6 +243,18 @@ public class ListSettlementChargebackResponse {
     @JsonIgnore
     public ListSettlementChargebackResponseLinks links() {
         return links;
+    }
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<ListSettlementChargebackResponseEmbedded> embedded() {
+        return (Optional<ListSettlementChargebackResponseEmbedded>) embedded;
     }
 
     /**
@@ -379,6 +404,31 @@ public class ListSettlementChargebackResponse {
     }
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     */
+    public ListSettlementChargebackResponse withEmbedded(ListSettlementChargebackResponseEmbedded embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = Optional.ofNullable(embedded);
+        return this;
+    }
+
+
+    /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only
+     * present
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     */
+    public ListSettlementChargebackResponse withEmbedded(Optional<? extends ListSettlementChargebackResponseEmbedded> embedded) {
+        Utils.checkNotNull(embedded, "embedded");
+        this.embedded = embedded;
+        return this;
+    }
+
+    /**
      * Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
      */
     public ListSettlementChargebackResponse withMode(SettlementMode mode) {
@@ -438,6 +488,7 @@ public class ListSettlementChargebackResponse {
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
             Utils.enhancedDeepEquals(this.reversedAt, other.reversedAt) &&
             Utils.enhancedDeepEquals(this.links, other.links) &&
+            Utils.enhancedDeepEquals(this.embedded, other.embedded) &&
             Utils.enhancedDeepEquals(this.mode, other.mode) &&
             Utils.enhancedDeepEquals(this.settlementAmount, other.settlementAmount);
     }
@@ -448,7 +499,7 @@ public class ListSettlementChargebackResponse {
             resource, id, amount,
             reason, paymentId, settlementId,
             createdAt, reversedAt, links,
-            mode, settlementAmount);
+            embedded, mode, settlementAmount);
     }
     
     @Override
@@ -463,6 +514,7 @@ public class ListSettlementChargebackResponse {
                 "createdAt", createdAt,
                 "reversedAt", reversedAt,
                 "links", links,
+                "embedded", embedded,
                 "mode", mode,
                 "settlementAmount", settlementAmount);
     }
@@ -487,6 +539,8 @@ public class ListSettlementChargebackResponse {
         private JsonNullable<String> reversedAt = JsonNullable.undefined();
 
         private ListSettlementChargebackResponseLinks links;
+
+        private Optional<? extends ListSettlementChargebackResponseEmbedded> embedded = Optional.empty();
 
         private Optional<? extends SettlementMode> mode = Optional.empty();
 
@@ -628,6 +682,31 @@ public class ListSettlementChargebackResponse {
 
 
         /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+         * chargebacks.
+         */
+        public Builder embedded(ListSettlementChargebackResponseEmbedded embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = Optional.ofNullable(embedded);
+            return this;
+        }
+
+        /**
+         * An object with the embedded resources you requested via the `embed` query string parameter. Only
+         * present
+         * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+         * chargebacks.
+         */
+        public Builder embedded(Optional<? extends ListSettlementChargebackResponseEmbedded> embedded) {
+            Utils.checkNotNull(embedded, "embedded");
+            this.embedded = embedded;
+            return this;
+        }
+
+
+        /**
          * Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
          */
         public Builder mode(SettlementMode mode) {
@@ -674,7 +753,7 @@ public class ListSettlementChargebackResponse {
                 resource, id, amount,
                 reason, paymentId, settlementId,
                 createdAt, reversedAt, links,
-                mode, settlementAmount);
+                embedded, mode, settlementAmount);
         }
 
     }

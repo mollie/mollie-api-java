@@ -170,8 +170,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListRefundsRequest;
-import com.mollie.mollie.models.operations.ListRefundsResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -189,7 +188,7 @@ public class Application {
                 .paymentId("tr_5B8cwPMGnU")
                 .from("re_5B8cwPMGnU")
                 .limit(50L)
-                .embed("payment")
+                .embed(QueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -236,8 +235,7 @@ package hello.world;
 import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.GetRefundRequest;
-import com.mollie.mollie.models.operations.GetRefundResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -254,7 +252,7 @@ public class Application {
         GetRefundRequest req = GetRefundRequest.builder()
                 .paymentId("tr_5B8cwPMGnU")
                 .refundId("re_5B8cwPMGnU")
-                .embed("payment")
+                .embed(GetRefundQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")
@@ -264,8 +262,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.refundResponseEmbedded().isPresent()) {
-            System.out.println(res.refundResponseEmbedded().get());
+        if (res.refundResponse().isPresent()) {
+            System.out.println(res.refundResponse().get());
         }
     }
 }
@@ -370,8 +368,7 @@ import com.mollie.mollie.Client;
 import com.mollie.mollie.models.components.Security;
 import com.mollie.mollie.models.components.Sorting;
 import com.mollie.mollie.models.errors.ErrorResponse;
-import com.mollie.mollie.models.operations.ListAllRefundsRequest;
-import com.mollie.mollie.models.operations.ListAllRefundsResponse;
+import com.mollie.mollie.models.operations.*;
 import java.lang.Exception;
 
 public class Application {
@@ -390,7 +387,7 @@ public class Application {
                 .from("re_5B8cwPMGnU")
                 .limit(50L)
                 .sort(Sorting.DESC)
-                .embed("payment")
+                .embed(ListAllRefundsQueryParamEmbed.PAYMENT)
                 .idempotencyKey("123e4567-e89b-12d3-a456-426")
                 .xClientSignature("MEUCIQDx8sJvK3z...")
                 .xClientSignedAt("2025-01-01T12:00:00Z")

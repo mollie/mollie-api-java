@@ -3533,8 +3533,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.paymentResponseEmbedded().isPresent()) {
-            System.out.println(res.paymentResponseEmbedded().get());
+        if (res.paymentResponse().isPresent()) {
+            System.out.println(res.paymentResponse().get());
         }
     }
 }
@@ -3576,8 +3576,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.paymentResponseEmbedded().isPresent()) {
-            System.out.println(res.paymentResponseEmbedded().get());
+        if (res.paymentResponse().isPresent()) {
+            System.out.println(res.paymentResponse().get());
         }
     }
 }
@@ -3619,8 +3619,8 @@ public class Application {
                 .request(req)
                 .call();
 
-        if (res.paymentResponseEmbedded().isPresent()) {
-            System.out.println(res.paymentResponseEmbedded().get());
+        if (res.paymentResponse().isPresent()) {
+            System.out.println(res.paymentResponse().get());
         }
     }
 }

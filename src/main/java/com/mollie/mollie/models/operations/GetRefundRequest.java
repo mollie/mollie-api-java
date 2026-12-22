@@ -11,8 +11,8 @@ import com.mollie.mollie.utils.Utils;
 import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.Optional;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 
 public class GetRefundRequest {
@@ -34,7 +34,7 @@ public class GetRefundRequest {
      * parameter.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=embed")
-    private JsonNullable<String> embed;
+    private Optional<? extends GetRefundQueryParamEmbed> embed;
 
     /**
      * Most API credentials are specifically created for either live mode or test mode. In those cases the
@@ -72,7 +72,7 @@ public class GetRefundRequest {
     public GetRefundRequest(
             String paymentId,
             String refundId,
-            JsonNullable<String> embed,
+            Optional<? extends GetRefundQueryParamEmbed> embed,
             Optional<Boolean> testmode,
             Optional<String> idempotencyKey,
             Optional<String> xClientSignature,
@@ -96,7 +96,7 @@ public class GetRefundRequest {
     public GetRefundRequest(
             String paymentId,
             String refundId) {
-        this(paymentId, refundId, JsonNullable.undefined(),
+        this(paymentId, refundId, Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty());
     }
@@ -122,9 +122,10 @@ public class GetRefundRequest {
      * query string
      * parameter.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<String> embed() {
-        return embed;
+    public Optional<GetRefundQueryParamEmbed> embed() {
+        return (Optional<GetRefundQueryParamEmbed>) embed;
     }
 
     /**
@@ -195,18 +196,19 @@ public class GetRefundRequest {
      * query string
      * parameter.
      */
-    public GetRefundRequest withEmbed(String embed) {
+    public GetRefundRequest withEmbed(GetRefundQueryParamEmbed embed) {
         Utils.checkNotNull(embed, "embed");
-        this.embed = JsonNullable.of(embed);
+        this.embed = Optional.ofNullable(embed);
         return this;
     }
+
 
     /**
      * This endpoint allows embedding related API items by appending the following values via the `embed`
      * query string
      * parameter.
      */
-    public GetRefundRequest withEmbed(JsonNullable<String> embed) {
+    public GetRefundRequest withEmbed(Optional<? extends GetRefundQueryParamEmbed> embed) {
         Utils.checkNotNull(embed, "embed");
         this.embed = embed;
         return this;
@@ -350,7 +352,7 @@ public class GetRefundRequest {
 
         private String refundId;
 
-        private JsonNullable<String> embed = JsonNullable.undefined();
+        private Optional<? extends GetRefundQueryParamEmbed> embed = Optional.empty();
 
         private Optional<Boolean> testmode = Optional.empty();
 
@@ -390,9 +392,9 @@ public class GetRefundRequest {
          * query string
          * parameter.
          */
-        public Builder embed(String embed) {
+        public Builder embed(GetRefundQueryParamEmbed embed) {
             Utils.checkNotNull(embed, "embed");
-            this.embed = JsonNullable.of(embed);
+            this.embed = Optional.ofNullable(embed);
             return this;
         }
 
@@ -401,7 +403,7 @@ public class GetRefundRequest {
          * query string
          * parameter.
          */
-        public Builder embed(JsonNullable<String> embed) {
+        public Builder embed(Optional<? extends GetRefundQueryParamEmbed> embed) {
             Utils.checkNotNull(embed, "embed");
             this.embed = embed;
             return this;

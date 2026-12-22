@@ -14,223 +14,36 @@ import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
-import org.openapitools.jackson.nullable.JsonNullable;
 
-
+/**
+ * EntityChargebackEmbedded
+ * 
+ * <p>An object with the embedded resources you requested via the `embed` query string parameter. Only
+ * present
+ * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+ * chargebacks.
+ */
 public class EntityChargebackEmbedded {
-    /**
-     * Indicates the response contains a chargeback object. Will always contain the string `chargeback` for
-     * this
-     * endpoint.
-     */
-    @JsonProperty("resource")
-    private String resource;
 
-    /**
-     * The identifier uniquely referring to this chargeback. Example: `chb_n9z0tp`.
-     */
-    @JsonProperty("id")
-    private String id;
-
-    /**
-     * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
-     */
-    @JsonProperty("amount")
-    private Amount amount;
-
-    /**
-     * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
-     * payments.
-     */
     @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("reason")
-    private JsonNullable<? extends EntityChargebackEmbeddedReason> reason;
-
-    /**
-     * The unique identifier of the payment this chargeback was created for. For example:
-     * `tr_5B8cwPMGnU6qLbRvo7qEZo`.
-     * The full payment object can be retrieved via the payment URL in the `_links` object.
-     */
-    @JsonProperty("paymentId")
-    private String paymentId;
-
-    /**
-     * The identifier referring to the settlement this payment was settled with. For example,
-     * `stl_BkEjN2eBb`. This field
-     * is omitted if the refund is not settled (yet).
-     */
-    @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("settlementId")
-    private JsonNullable<String> settlementId;
-
-    /**
-     * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
-     * format.
-     */
-    @JsonProperty("createdAt")
-    private String createdAt;
-
-    /**
-     * The date and time the chargeback was reversed if applicable, in
-     * [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-     */
-    @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("reversedAt")
-    private JsonNullable<String> reversedAt;
-
-    /**
-     * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
-     */
-    @JsonProperty("_links")
-    private EntityChargebackEmbeddedLinks links;
-
-    /**
-     * An object with the embedded resources you requested via the `embed` query string parameter. Only
-     * present
-     * when the `embed` parameter was used.
-     */
-    @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("_embedded")
-    private Optional<? extends EntityChargebackEmbeddedEmbedded> embedded;
+    @JsonProperty("payment")
+    private Optional<? extends PaymentResponseCore> payment;
 
     @JsonCreator
     public EntityChargebackEmbedded(
-            @JsonProperty("resource") String resource,
-            @JsonProperty("id") String id,
-            @JsonProperty("amount") Amount amount,
-            @JsonProperty("reason") JsonNullable<? extends EntityChargebackEmbeddedReason> reason,
-            @JsonProperty("paymentId") String paymentId,
-            @JsonProperty("settlementId") JsonNullable<String> settlementId,
-            @JsonProperty("createdAt") String createdAt,
-            @JsonProperty("reversedAt") JsonNullable<String> reversedAt,
-            @JsonProperty("_links") EntityChargebackEmbeddedLinks links,
-            @JsonProperty("_embedded") Optional<? extends EntityChargebackEmbeddedEmbedded> embedded) {
-        Utils.checkNotNull(resource, "resource");
-        Utils.checkNotNull(id, "id");
-        Utils.checkNotNull(amount, "amount");
-        Utils.checkNotNull(reason, "reason");
-        Utils.checkNotNull(paymentId, "paymentId");
-        Utils.checkNotNull(settlementId, "settlementId");
-        Utils.checkNotNull(createdAt, "createdAt");
-        Utils.checkNotNull(reversedAt, "reversedAt");
-        Utils.checkNotNull(links, "links");
-        Utils.checkNotNull(embedded, "embedded");
-        this.resource = resource;
-        this.id = id;
-        this.amount = amount;
-        this.reason = reason;
-        this.paymentId = paymentId;
-        this.settlementId = settlementId;
-        this.createdAt = createdAt;
-        this.reversedAt = reversedAt;
-        this.links = links;
-        this.embedded = embedded;
+            @JsonProperty("payment") Optional<? extends PaymentResponseCore> payment) {
+        Utils.checkNotNull(payment, "payment");
+        this.payment = payment;
     }
     
-    public EntityChargebackEmbedded(
-            String resource,
-            String id,
-            Amount amount,
-            String paymentId,
-            String createdAt,
-            EntityChargebackEmbeddedLinks links) {
-        this(resource, id, amount,
-            JsonNullable.undefined(), paymentId, JsonNullable.undefined(),
-            createdAt, JsonNullable.undefined(), links,
-            Optional.empty());
+    public EntityChargebackEmbedded() {
+        this(Optional.empty());
     }
 
-    /**
-     * Indicates the response contains a chargeback object. Will always contain the string `chargeback` for
-     * this
-     * endpoint.
-     */
-    @JsonIgnore
-    public String resource() {
-        return resource;
-    }
-
-    /**
-     * The identifier uniquely referring to this chargeback. Example: `chb_n9z0tp`.
-     */
-    @JsonIgnore
-    public String id() {
-        return id;
-    }
-
-    /**
-     * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
-     */
-    @JsonIgnore
-    public Amount amount() {
-        return amount;
-    }
-
-    /**
-     * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
-     * payments.
-     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<EntityChargebackEmbeddedReason> reason() {
-        return (JsonNullable<EntityChargebackEmbeddedReason>) reason;
-    }
-
-    /**
-     * The unique identifier of the payment this chargeback was created for. For example:
-     * `tr_5B8cwPMGnU6qLbRvo7qEZo`.
-     * The full payment object can be retrieved via the payment URL in the `_links` object.
-     */
-    @JsonIgnore
-    public String paymentId() {
-        return paymentId;
-    }
-
-    /**
-     * The identifier referring to the settlement this payment was settled with. For example,
-     * `stl_BkEjN2eBb`. This field
-     * is omitted if the refund is not settled (yet).
-     */
-    @JsonIgnore
-    public JsonNullable<String> settlementId() {
-        return settlementId;
-    }
-
-    /**
-     * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
-     * format.
-     */
-    @JsonIgnore
-    public String createdAt() {
-        return createdAt;
-    }
-
-    /**
-     * The date and time the chargeback was reversed if applicable, in
-     * [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-     */
-    @JsonIgnore
-    public JsonNullable<String> reversedAt() {
-        return reversedAt;
-    }
-
-    /**
-     * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
-     */
-    @JsonIgnore
-    public EntityChargebackEmbeddedLinks links() {
-        return links;
-    }
-
-    /**
-     * An object with the embedded resources you requested via the `embed` query string parameter. Only
-     * present
-     * when the `embed` parameter was used.
-     */
-    @SuppressWarnings("unchecked")
-    @JsonIgnore
-    public Optional<EntityChargebackEmbeddedEmbedded> embedded() {
-        return (Optional<EntityChargebackEmbeddedEmbedded>) embedded;
+    public Optional<PaymentResponseCore> payment() {
+        return (Optional<PaymentResponseCore>) payment;
     }
 
     public static Builder builder() {
@@ -238,147 +51,16 @@ public class EntityChargebackEmbedded {
     }
 
 
-    /**
-     * Indicates the response contains a chargeback object. Will always contain the string `chargeback` for
-     * this
-     * endpoint.
-     */
-    public EntityChargebackEmbedded withResource(String resource) {
-        Utils.checkNotNull(resource, "resource");
-        this.resource = resource;
-        return this;
-    }
-
-    /**
-     * The identifier uniquely referring to this chargeback. Example: `chb_n9z0tp`.
-     */
-    public EntityChargebackEmbedded withId(String id) {
-        Utils.checkNotNull(id, "id");
-        this.id = id;
-        return this;
-    }
-
-    /**
-     * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
-     */
-    public EntityChargebackEmbedded withAmount(Amount amount) {
-        Utils.checkNotNull(amount, "amount");
-        this.amount = amount;
-        return this;
-    }
-
-    /**
-     * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
-     * payments.
-     */
-    public EntityChargebackEmbedded withReason(EntityChargebackEmbeddedReason reason) {
-        Utils.checkNotNull(reason, "reason");
-        this.reason = JsonNullable.of(reason);
-        return this;
-    }
-
-    /**
-     * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
-     * payments.
-     */
-    public EntityChargebackEmbedded withReason(JsonNullable<? extends EntityChargebackEmbeddedReason> reason) {
-        Utils.checkNotNull(reason, "reason");
-        this.reason = reason;
-        return this;
-    }
-
-    /**
-     * The unique identifier of the payment this chargeback was created for. For example:
-     * `tr_5B8cwPMGnU6qLbRvo7qEZo`.
-     * The full payment object can be retrieved via the payment URL in the `_links` object.
-     */
-    public EntityChargebackEmbedded withPaymentId(String paymentId) {
-        Utils.checkNotNull(paymentId, "paymentId");
-        this.paymentId = paymentId;
-        return this;
-    }
-
-    /**
-     * The identifier referring to the settlement this payment was settled with. For example,
-     * `stl_BkEjN2eBb`. This field
-     * is omitted if the refund is not settled (yet).
-     */
-    public EntityChargebackEmbedded withSettlementId(String settlementId) {
-        Utils.checkNotNull(settlementId, "settlementId");
-        this.settlementId = JsonNullable.of(settlementId);
-        return this;
-    }
-
-    /**
-     * The identifier referring to the settlement this payment was settled with. For example,
-     * `stl_BkEjN2eBb`. This field
-     * is omitted if the refund is not settled (yet).
-     */
-    public EntityChargebackEmbedded withSettlementId(JsonNullable<String> settlementId) {
-        Utils.checkNotNull(settlementId, "settlementId");
-        this.settlementId = settlementId;
-        return this;
-    }
-
-    /**
-     * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
-     * format.
-     */
-    public EntityChargebackEmbedded withCreatedAt(String createdAt) {
-        Utils.checkNotNull(createdAt, "createdAt");
-        this.createdAt = createdAt;
-        return this;
-    }
-
-    /**
-     * The date and time the chargeback was reversed if applicable, in
-     * [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-     */
-    public EntityChargebackEmbedded withReversedAt(String reversedAt) {
-        Utils.checkNotNull(reversedAt, "reversedAt");
-        this.reversedAt = JsonNullable.of(reversedAt);
-        return this;
-    }
-
-    /**
-     * The date and time the chargeback was reversed if applicable, in
-     * [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-     */
-    public EntityChargebackEmbedded withReversedAt(JsonNullable<String> reversedAt) {
-        Utils.checkNotNull(reversedAt, "reversedAt");
-        this.reversedAt = reversedAt;
-        return this;
-    }
-
-    /**
-     * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
-     */
-    public EntityChargebackEmbedded withLinks(EntityChargebackEmbeddedLinks links) {
-        Utils.checkNotNull(links, "links");
-        this.links = links;
-        return this;
-    }
-
-    /**
-     * An object with the embedded resources you requested via the `embed` query string parameter. Only
-     * present
-     * when the `embed` parameter was used.
-     */
-    public EntityChargebackEmbedded withEmbedded(EntityChargebackEmbeddedEmbedded embedded) {
-        Utils.checkNotNull(embedded, "embedded");
-        this.embedded = Optional.ofNullable(embedded);
+    public EntityChargebackEmbedded withPayment(PaymentResponseCore payment) {
+        Utils.checkNotNull(payment, "payment");
+        this.payment = Optional.ofNullable(payment);
         return this;
     }
 
 
-    /**
-     * An object with the embedded resources you requested via the `embed` query string parameter. Only
-     * present
-     * when the `embed` parameter was used.
-     */
-    public EntityChargebackEmbedded withEmbedded(Optional<? extends EntityChargebackEmbeddedEmbedded> embedded) {
-        Utils.checkNotNull(embedded, "embedded");
-        this.embedded = embedded;
+    public EntityChargebackEmbedded withPayment(Optional<? extends PaymentResponseCore> payment) {
+        Utils.checkNotNull(payment, "payment");
+        this.payment = payment;
         return this;
     }
 
@@ -392,229 +74,47 @@ public class EntityChargebackEmbedded {
         }
         EntityChargebackEmbedded other = (EntityChargebackEmbedded) o;
         return 
-            Utils.enhancedDeepEquals(this.resource, other.resource) &&
-            Utils.enhancedDeepEquals(this.id, other.id) &&
-            Utils.enhancedDeepEquals(this.amount, other.amount) &&
-            Utils.enhancedDeepEquals(this.reason, other.reason) &&
-            Utils.enhancedDeepEquals(this.paymentId, other.paymentId) &&
-            Utils.enhancedDeepEquals(this.settlementId, other.settlementId) &&
-            Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
-            Utils.enhancedDeepEquals(this.reversedAt, other.reversedAt) &&
-            Utils.enhancedDeepEquals(this.links, other.links) &&
-            Utils.enhancedDeepEquals(this.embedded, other.embedded);
+            Utils.enhancedDeepEquals(this.payment, other.payment);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            resource, id, amount,
-            reason, paymentId, settlementId,
-            createdAt, reversedAt, links,
-            embedded);
+            payment);
     }
     
     @Override
     public String toString() {
         return Utils.toString(EntityChargebackEmbedded.class,
-                "resource", resource,
-                "id", id,
-                "amount", amount,
-                "reason", reason,
-                "paymentId", paymentId,
-                "settlementId", settlementId,
-                "createdAt", createdAt,
-                "reversedAt", reversedAt,
-                "links", links,
-                "embedded", embedded);
+                "payment", payment);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String resource;
-
-        private String id;
-
-        private Amount amount;
-
-        private JsonNullable<? extends EntityChargebackEmbeddedReason> reason = JsonNullable.undefined();
-
-        private String paymentId;
-
-        private JsonNullable<String> settlementId = JsonNullable.undefined();
-
-        private String createdAt;
-
-        private JsonNullable<String> reversedAt = JsonNullable.undefined();
-
-        private EntityChargebackEmbeddedLinks links;
-
-        private Optional<? extends EntityChargebackEmbeddedEmbedded> embedded = Optional.empty();
+        private Optional<? extends PaymentResponseCore> payment = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
         }
 
 
-        /**
-         * Indicates the response contains a chargeback object. Will always contain the string `chargeback` for
-         * this
-         * endpoint.
-         */
-        public Builder resource(String resource) {
-            Utils.checkNotNull(resource, "resource");
-            this.resource = resource;
+        public Builder payment(PaymentResponseCore payment) {
+            Utils.checkNotNull(payment, "payment");
+            this.payment = Optional.ofNullable(payment);
             return this;
         }
 
-
-        /**
-         * The identifier uniquely referring to this chargeback. Example: `chb_n9z0tp`.
-         */
-        public Builder id(String id) {
-            Utils.checkNotNull(id, "id");
-            this.id = id;
-            return this;
-        }
-
-
-        /**
-         * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
-         */
-        public Builder amount(Amount amount) {
-            Utils.checkNotNull(amount, "amount");
-            this.amount = amount;
-            return this;
-        }
-
-
-        /**
-         * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
-         * payments.
-         */
-        public Builder reason(EntityChargebackEmbeddedReason reason) {
-            Utils.checkNotNull(reason, "reason");
-            this.reason = JsonNullable.of(reason);
-            return this;
-        }
-
-        /**
-         * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit
-         * payments.
-         */
-        public Builder reason(JsonNullable<? extends EntityChargebackEmbeddedReason> reason) {
-            Utils.checkNotNull(reason, "reason");
-            this.reason = reason;
-            return this;
-        }
-
-
-        /**
-         * The unique identifier of the payment this chargeback was created for. For example:
-         * `tr_5B8cwPMGnU6qLbRvo7qEZo`.
-         * The full payment object can be retrieved via the payment URL in the `_links` object.
-         */
-        public Builder paymentId(String paymentId) {
-            Utils.checkNotNull(paymentId, "paymentId");
-            this.paymentId = paymentId;
-            return this;
-        }
-
-
-        /**
-         * The identifier referring to the settlement this payment was settled with. For example,
-         * `stl_BkEjN2eBb`. This field
-         * is omitted if the refund is not settled (yet).
-         */
-        public Builder settlementId(String settlementId) {
-            Utils.checkNotNull(settlementId, "settlementId");
-            this.settlementId = JsonNullable.of(settlementId);
-            return this;
-        }
-
-        /**
-         * The identifier referring to the settlement this payment was settled with. For example,
-         * `stl_BkEjN2eBb`. This field
-         * is omitted if the refund is not settled (yet).
-         */
-        public Builder settlementId(JsonNullable<String> settlementId) {
-            Utils.checkNotNull(settlementId, "settlementId");
-            this.settlementId = settlementId;
-            return this;
-        }
-
-
-        /**
-         * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
-         * format.
-         */
-        public Builder createdAt(String createdAt) {
-            Utils.checkNotNull(createdAt, "createdAt");
-            this.createdAt = createdAt;
-            return this;
-        }
-
-
-        /**
-         * The date and time the chargeback was reversed if applicable, in
-         * [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-         */
-        public Builder reversedAt(String reversedAt) {
-            Utils.checkNotNull(reversedAt, "reversedAt");
-            this.reversedAt = JsonNullable.of(reversedAt);
-            return this;
-        }
-
-        /**
-         * The date and time the chargeback was reversed if applicable, in
-         * [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-         */
-        public Builder reversedAt(JsonNullable<String> reversedAt) {
-            Utils.checkNotNull(reversedAt, "reversedAt");
-            this.reversedAt = reversedAt;
-            return this;
-        }
-
-
-        /**
-         * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
-         */
-        public Builder links(EntityChargebackEmbeddedLinks links) {
-            Utils.checkNotNull(links, "links");
-            this.links = links;
-            return this;
-        }
-
-
-        /**
-         * An object with the embedded resources you requested via the `embed` query string parameter. Only
-         * present
-         * when the `embed` parameter was used.
-         */
-        public Builder embedded(EntityChargebackEmbeddedEmbedded embedded) {
-            Utils.checkNotNull(embedded, "embedded");
-            this.embedded = Optional.ofNullable(embedded);
-            return this;
-        }
-
-        /**
-         * An object with the embedded resources you requested via the `embed` query string parameter. Only
-         * present
-         * when the `embed` parameter was used.
-         */
-        public Builder embedded(Optional<? extends EntityChargebackEmbeddedEmbedded> embedded) {
-            Utils.checkNotNull(embedded, "embedded");
-            this.embedded = embedded;
+        public Builder payment(Optional<? extends PaymentResponseCore> payment) {
+            Utils.checkNotNull(payment, "payment");
+            this.payment = payment;
             return this;
         }
 
         public EntityChargebackEmbedded build() {
 
             return new EntityChargebackEmbedded(
-                resource, id, amount,
-                reason, paymentId, settlementId,
-                createdAt, reversedAt, links,
-                embedded);
+                payment);
         }
 
     }
