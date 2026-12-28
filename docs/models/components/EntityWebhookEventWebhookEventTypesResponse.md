@@ -1,4 +1,4 @@
-# EntityWebhookEventWebhookEventTypes
+# EntityWebhookEventWebhookEventTypesResponse
 
 The list of events to enable for this webhook. You may specify `'*'` to add all events, except those
 that require explicit selection.
@@ -6,12 +6,12 @@ that require explicit selection.
 ## Example Usage
 
 ```java
-import com.mollie.mollie.models.components.EntityWebhookEventWebhookEventTypes;
+import com.mollie.mollie.models.components.EntityWebhookEventWebhookEventTypesResponse;
 
-EntityWebhookEventWebhookEventTypes value = EntityWebhookEventWebhookEventTypes.PAYMENT_PAID;
+EntityWebhookEventWebhookEventTypesResponse value = EntityWebhookEventWebhookEventTypesResponse.PAYMENT_PAID;
 
 // Open enum: use .of() to create instances from custom string values
-EntityWebhookEventWebhookEventTypes custom = EntityWebhookEventWebhookEventTypes.of("custom_value");
+EntityWebhookEventWebhookEventTypesResponse custom = EntityWebhookEventWebhookEventTypesResponse.of("custom_value");
 ```
 
 

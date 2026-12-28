@@ -1182,6 +1182,7 @@ public class ListSettlementPaymentResponse {
         return (Optional<ListSettlementPaymentResponseEmbedded>) embedded;
     }
 
+
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<SettlementAmount> settlementAmount() {
@@ -2198,11 +2199,13 @@ public class ListSettlementPaymentResponse {
         return this;
     }
 
+
     public ListSettlementPaymentResponse withSettlementAmount(SettlementAmount settlementAmount) {
         Utils.checkNotNull(settlementAmount, "settlementAmount");
         this.settlementAmount = Optional.ofNullable(settlementAmount);
         return this;
     }
+
 
 
     public ListSettlementPaymentResponse withSettlementAmount(Optional<? extends SettlementAmount> settlementAmount) {
@@ -3484,11 +3487,13 @@ public class ListSettlementPaymentResponse {
         }
 
 
+
         public Builder settlementAmount(SettlementAmount settlementAmount) {
             Utils.checkNotNull(settlementAmount, "settlementAmount");
             this.settlementAmount = Optional.ofNullable(settlementAmount);
             return this;
         }
+
 
         public Builder settlementAmount(Optional<? extends SettlementAmount> settlementAmount) {
             Utils.checkNotNull(settlementAmount, "settlementAmount");

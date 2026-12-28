@@ -59,7 +59,7 @@ public class CreateWebhook {
      * The events types that are subscribed.
      */
     @JsonProperty("eventTypes")
-    private List<WebhookEventTypes> eventTypes;
+    private List<WebhookEventTypesResponse> eventTypes;
 
     /**
      * The subscription's current status.
@@ -93,7 +93,7 @@ public class CreateWebhook {
             @JsonProperty("profileId") Optional<String> profileId,
             @JsonProperty("createdAt") String createdAt,
             @JsonProperty("name") String name,
-            @JsonProperty("eventTypes") List<WebhookEventTypes> eventTypes,
+            @JsonProperty("eventTypes") List<WebhookEventTypesResponse> eventTypes,
             @JsonProperty("status") WebhookStatus status,
             @JsonProperty("mode") Mode mode,
             @JsonProperty("webhookSecret") String webhookSecret,
@@ -128,7 +128,7 @@ public class CreateWebhook {
             String url,
             String createdAt,
             String name,
-            List<WebhookEventTypes> eventTypes,
+            List<WebhookEventTypesResponse> eventTypes,
             WebhookStatus status,
             Mode mode,
             String webhookSecret,
@@ -192,7 +192,7 @@ public class CreateWebhook {
      * The events types that are subscribed.
      */
     @JsonIgnore
-    public List<WebhookEventTypes> eventTypes() {
+    public List<WebhookEventTypesResponse> eventTypes() {
         return eventTypes;
     }
 
@@ -301,7 +301,7 @@ public class CreateWebhook {
     /**
      * The events types that are subscribed.
      */
-    public CreateWebhook withEventTypes(List<WebhookEventTypes> eventTypes) {
+    public CreateWebhook withEventTypes(List<WebhookEventTypesResponse> eventTypes) {
         Utils.checkNotNull(eventTypes, "eventTypes");
         this.eventTypes = eventTypes;
         return this;
@@ -406,7 +406,7 @@ public class CreateWebhook {
 
         private String name;
 
-        private List<WebhookEventTypes> eventTypes;
+        private List<WebhookEventTypesResponse> eventTypes;
 
         private WebhookStatus status;
 
@@ -494,7 +494,7 @@ public class CreateWebhook {
         /**
          * The events types that are subscribed.
          */
-        public Builder eventTypes(List<WebhookEventTypes> eventTypes) {
+        public Builder eventTypes(List<WebhookEventTypesResponse> eventTypes) {
             Utils.checkNotNull(eventTypes, "eventTypes");
             this.eventTypes = eventTypes;
             return this;
