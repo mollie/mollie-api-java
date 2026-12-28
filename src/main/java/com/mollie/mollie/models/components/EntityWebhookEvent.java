@@ -32,7 +32,7 @@ public class EntityWebhookEvent {
 
 
     @JsonProperty("type")
-    private EntityWebhookEventWebhookEventTypes webhookEventTypes;
+    private EntityWebhookEventWebhookEventTypesResponse webhookEventTypesResponse;
 
     /**
      * The entity token that triggered the event
@@ -63,21 +63,21 @@ public class EntityWebhookEvent {
     public EntityWebhookEvent(
             @JsonProperty("resource") String resource,
             @JsonProperty("id") String id,
-            @JsonProperty("type") EntityWebhookEventWebhookEventTypes webhookEventTypes,
+            @JsonProperty("type") EntityWebhookEventWebhookEventTypesResponse webhookEventTypesResponse,
             @JsonProperty("entityId") String entityId,
             @JsonProperty("createdAt") String createdAt,
             @JsonProperty("_embedded") JsonNullable<? extends EntityWebhookEventEmbedded> embedded,
             @JsonProperty("_links") EntityWebhookEventLinks links) {
         Utils.checkNotNull(resource, "resource");
         Utils.checkNotNull(id, "id");
-        Utils.checkNotNull(webhookEventTypes, "webhookEventTypes");
+        Utils.checkNotNull(webhookEventTypesResponse, "webhookEventTypesResponse");
         Utils.checkNotNull(entityId, "entityId");
         Utils.checkNotNull(createdAt, "createdAt");
         Utils.checkNotNull(embedded, "embedded");
         Utils.checkNotNull(links, "links");
         this.resource = resource;
         this.id = id;
-        this.webhookEventTypes = webhookEventTypes;
+        this.webhookEventTypesResponse = webhookEventTypesResponse;
         this.entityId = entityId;
         this.createdAt = createdAt;
         this.embedded = embedded;
@@ -87,11 +87,11 @@ public class EntityWebhookEvent {
     public EntityWebhookEvent(
             String resource,
             String id,
-            EntityWebhookEventWebhookEventTypes webhookEventTypes,
+            EntityWebhookEventWebhookEventTypesResponse webhookEventTypesResponse,
             String entityId,
             String createdAt,
             EntityWebhookEventLinks links) {
-        this(resource, id, webhookEventTypes,
+        this(resource, id, webhookEventTypesResponse,
             entityId, createdAt, JsonNullable.undefined(),
             links);
     }
@@ -114,8 +114,8 @@ public class EntityWebhookEvent {
     }
 
     @JsonIgnore
-    public EntityWebhookEventWebhookEventTypes webhookEventTypes() {
-        return webhookEventTypes;
+    public EntityWebhookEventWebhookEventTypesResponse webhookEventTypesResponse() {
+        return webhookEventTypesResponse;
     }
 
     /**
@@ -175,9 +175,9 @@ public class EntityWebhookEvent {
         return this;
     }
 
-    public EntityWebhookEvent withWebhookEventTypes(EntityWebhookEventWebhookEventTypes webhookEventTypes) {
-        Utils.checkNotNull(webhookEventTypes, "webhookEventTypes");
-        this.webhookEventTypes = webhookEventTypes;
+    public EntityWebhookEvent withWebhookEventTypesResponse(EntityWebhookEventWebhookEventTypesResponse webhookEventTypesResponse) {
+        Utils.checkNotNull(webhookEventTypesResponse, "webhookEventTypesResponse");
+        this.webhookEventTypesResponse = webhookEventTypesResponse;
         return this;
     }
 
@@ -238,7 +238,7 @@ public class EntityWebhookEvent {
         return 
             Utils.enhancedDeepEquals(this.resource, other.resource) &&
             Utils.enhancedDeepEquals(this.id, other.id) &&
-            Utils.enhancedDeepEquals(this.webhookEventTypes, other.webhookEventTypes) &&
+            Utils.enhancedDeepEquals(this.webhookEventTypesResponse, other.webhookEventTypesResponse) &&
             Utils.enhancedDeepEquals(this.entityId, other.entityId) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
             Utils.enhancedDeepEquals(this.embedded, other.embedded) &&
@@ -248,7 +248,7 @@ public class EntityWebhookEvent {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            resource, id, webhookEventTypes,
+            resource, id, webhookEventTypesResponse,
             entityId, createdAt, embedded,
             links);
     }
@@ -258,7 +258,7 @@ public class EntityWebhookEvent {
         return Utils.toString(EntityWebhookEvent.class,
                 "resource", resource,
                 "id", id,
-                "webhookEventTypes", webhookEventTypes,
+                "webhookEventTypesResponse", webhookEventTypesResponse,
                 "entityId", entityId,
                 "createdAt", createdAt,
                 "embedded", embedded,
@@ -272,7 +272,7 @@ public class EntityWebhookEvent {
 
         private String id;
 
-        private EntityWebhookEventWebhookEventTypes webhookEventTypes;
+        private EntityWebhookEventWebhookEventTypesResponse webhookEventTypesResponse;
 
         private String entityId;
 
@@ -308,9 +308,9 @@ public class EntityWebhookEvent {
         }
 
 
-        public Builder webhookEventTypes(EntityWebhookEventWebhookEventTypes webhookEventTypes) {
-            Utils.checkNotNull(webhookEventTypes, "webhookEventTypes");
-            this.webhookEventTypes = webhookEventTypes;
+        public Builder webhookEventTypesResponse(EntityWebhookEventWebhookEventTypesResponse webhookEventTypesResponse) {
+            Utils.checkNotNull(webhookEventTypesResponse, "webhookEventTypesResponse");
+            this.webhookEventTypesResponse = webhookEventTypesResponse;
             return this;
         }
 
@@ -366,7 +366,7 @@ public class EntityWebhookEvent {
         public EntityWebhookEvent build() {
 
             return new EntityWebhookEvent(
-                resource, id, webhookEventTypes,
+                resource, id, webhookEventTypesResponse,
                 entityId, createdAt, embedded,
                 links);
         }

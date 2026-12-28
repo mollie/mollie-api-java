@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 1f33533e-dfde-4f02-bf45-45ad476f00b3
 management:
-  docChecksum: 61132a282355ea77c1c51068a8244ace
+  docChecksum: a410975c8dfc5945048a4407ea1397b3
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.7
-  generationVersion: 2.973.8
-  releaseVersion: 1.12.10
-  configChecksum: a916c8cddf6401fda81b0ee4f51f13de
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 1.12.11
+  configChecksum: 4bcc8da37d58e9ee3f13caeff2508f3b
   repoURL: https://github.com/mollie/mollie-api-java.git
   installationURL: https://github.com/mollie/mollie-api-java
   published: true
 persistentEdits:
-  generation_id: 5481c936-f745-4bbc-8c99-dac0ae81aeb9
-  pristine_commit_hash: eda93840cc3e818bca87bb72a9ee37a4376ff59b
-  pristine_tree_hash: 2aab1e60f34939613be56beed11ec65484c5c2d4
+  generation_id: cd507f46-3afc-4c41-b9aa-a5f58dcf154c
+  pristine_commit_hash: 816074afbfba5e15afdda7ae266044035a97b034
+  pristine_tree_hash: bc31ce2ac1c7b79a3c9e5e9c4e605cc91e9d85d2
 features:
   java:
     additionalDependencies: 0.1.0
@@ -334,8 +334,8 @@ trackedFiles:
     pristine_git_object: 7c4df9f0e6c5c8c6427aedfabc56ae590dc33401
   docs/models/components/CreateWebhook.md:
     id: 28d4de8a82ba
-    last_write_checksum: sha1:f502a7e582715d86bf711b19e40de6479e0fd090
-    pristine_git_object: b26bcca19e54b77163b44df8a1c7f5953ecf7937
+    last_write_checksum: sha1:e8882733c2f5f22ce57dc37d6ce754c1f2674f53
+    pristine_git_object: 7271076f08a605999c52be5454c8aa1b09511fbc
   docs/models/components/CreateWebhookLinks.md:
     id: fc3bc2e9191c
     last_write_checksum: sha1:b802c8c08cde9a919348a38065cb3fa6985966c2
@@ -938,12 +938,12 @@ trackedFiles:
     pristine_git_object: b2d70346486f26355298921a9e3123b988feed56
   docs/models/components/EntityWebhook.md:
     id: 4d9b5a7e7ad4
-    last_write_checksum: sha1:23b7f7ffbfa47784691616b652a395afb3e63d99
-    pristine_git_object: 2b376d85f360385d6215f595e1bf4697407d974e
+    last_write_checksum: sha1:319d62457a47073d0c56f4f7b420fb49692550da
+    pristine_git_object: 69eeab05058e7179bf02ef6d31be86edc41d4132
   docs/models/components/EntityWebhookEvent.md:
     id: 2670c4b4ead7
-    last_write_checksum: sha1:afbc5f0f876b03be572bc66e2b30b233cb3a5aa3
-    pristine_git_object: 47b83f5dec11c7252c76c4b3c665c6acda2c0d29
+    last_write_checksum: sha1:784c12c506b050c879798d9215edd6d1908de6de
+    pristine_git_object: 33f44a3b354e07245edcc6a25d990887e1ab34d9
   docs/models/components/EntityWebhookEventEmbedded.md:
     id: a03256f0a09e
     last_write_checksum: sha1:2f5873c12a1e89521cd98bca573e2ccb3dc6aee7
@@ -952,10 +952,10 @@ trackedFiles:
     id: 7d848d0f1d62
     last_write_checksum: sha1:7ddc495a9d01db2c6cbc13cca3e40d7ffb448024
     pristine_git_object: 8a85680a4d8b7ee1d9825ea7e02797cc1637c5bc
-  docs/models/components/EntityWebhookEventWebhookEventTypes.md:
-    id: 96dee939f25e
-    last_write_checksum: sha1:6a9570f6db338880b2e968fb1b08358ad8eb0f86
-    pristine_git_object: 8ade8fb087d6c2453573700a39d4fb8129c6d195
+  docs/models/components/EntityWebhookEventWebhookEventTypesResponse.md:
+    id: a9aa54d1324c
+    last_write_checksum: sha1:7b694716ea461ea4801318e580542aedef595124
+    pristine_git_object: 14956e1e199b50afca2c1bbe8dd9799b13dce5f6
   docs/models/components/EntityWebhookLinks.md:
     id: ae5a41d4a9b0
     last_write_checksum: sha1:f83a644f96b8910f4190f7d345651cf033af8bd2
@@ -1290,8 +1290,8 @@ trackedFiles:
     pristine_git_object: 9a83184db77c5ace040005502294501719542245
   docs/models/components/ListEntityWebhook.md:
     id: 677e89060415
-    last_write_checksum: sha1:9268610ac52bbf2ff0c28ddb9166b41ae95d2299
-    pristine_git_object: c603bc57fdc0425f1773c14058566ba1850f1c21
+    last_write_checksum: sha1:662e9fd1f99352d4c3b99ba7275fe27c361d1792
+    pristine_git_object: 786b74a467f5947e421edfce57a61869353801a0
   docs/models/components/ListEntityWebhookLinks.md:
     id: 8cee8c245ffc
     last_write_checksum: sha1:551528016fbd6b6d3ec2d83344774ddda2a38cdf
@@ -2652,6 +2652,10 @@ trackedFiles:
     id: 7123d0d2f47f
     last_write_checksum: sha1:d7ecf29d4965757c4bcf2c2454aa7599f3bd3cdf
     pristine_git_object: f037e21328ce0a7ed06746f472aeba82820d0019
+  docs/models/components/WebhookEventTypesResponse.md:
+    id: bc04fe3097b7
+    last_write_checksum: sha1:424192126b2c3f1a1126ab965ce81d930246778d
+    pristine_git_object: 9994eeef9ace423d41c2de218c6dc46ef9271180
   docs/models/components/WebhookStatus.md:
     id: 19b31abdf904
     last_write_checksum: sha1:b9598b983218bebf5de04d5c7a1da50795c15e02
@@ -4930,8 +4934,8 @@ trackedFiles:
     pristine_git_object: 3ae3069e2f3cb8ebb89f5fb2b39ac6c18732f4a4
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:e605bf4e41550b9f5cec4fa14513cd17620867a0
-    pristine_git_object: e7185c79956a9adf82f533518b466739483407f7
+    last_write_checksum: sha1:bbb65b5df29bb6a039b82a779953a6ba6ecb5822
+    pristine_git_object: 5a9db67202e046aed71709d81f1a72b99ac581d6
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -5242,8 +5246,8 @@ trackedFiles:
     pristine_git_object: 478103b7790fe2fe2e257d4fe3cd8f6d861b3dee
   src/main/java/com/mollie/mollie/SDKConfiguration.java:
     id: 5a675f523c87
-    last_write_checksum: sha1:e7e7f32abeefd400e3eb11542d0d990329717a31
-    pristine_git_object: 0cd61342c948f7884bce2e0dfc44b19b7d749681
+    last_write_checksum: sha1:4d619e960cbc6c4278dc9e1c1daf8daccb56b532
+    pristine_git_object: 1621a31b57a18d51fe9544fc42a723c8386c3e16
   src/main/java/com/mollie/mollie/SalesInvoices.java:
     id: f96827f8f3ec
     last_write_checksum: sha1:403101f4f32fb2dae3266a265a5a4aef5dcff0d1
@@ -5578,8 +5582,8 @@ trackedFiles:
     pristine_git_object: 9baa019c915219893361cefaa2252dd1a9fdc5d0
   src/main/java/com/mollie/mollie/models/components/CreateWebhook.java:
     id: 5c7b5c029877
-    last_write_checksum: sha1:fe3d1a63043dc67e79c411d382ce62105ea87cd3
-    pristine_git_object: adc3815a9596f5e7f23b29f2e6103efbd52ffc8b
+    last_write_checksum: sha1:3231a15e21f397289dc5ce2eda9357e2eb91f8ac
+    pristine_git_object: 624f9f519a0e7dd148a26d55728825a8df1b2b2a
   src/main/java/com/mollie/mollie/models/components/CreateWebhookLinks.java:
     id: 67fa3d02e405
     last_write_checksum: sha1:553ac1c2e1e79c109a2dc024b5344f1903a67258
@@ -6182,12 +6186,12 @@ trackedFiles:
     pristine_git_object: d16a974d4acac0b560152127bccd9c5c751c3010
   src/main/java/com/mollie/mollie/models/components/EntityWebhook.java:
     id: 9d4bacf6bd0c
-    last_write_checksum: sha1:6a65395cfebc97856d81019b1bd0d93d8d81544a
-    pristine_git_object: ec4d69647e6d05b3a2abaacf9933d831e0e21781
+    last_write_checksum: sha1:6ceaa3b08881af65c260ba5fe5b5ef7dbdcc6fc2
+    pristine_git_object: 0c497468ea62148272a07eba9b0f843d486d58b9
   src/main/java/com/mollie/mollie/models/components/EntityWebhookEvent.java:
     id: 2f48ae0375d6
-    last_write_checksum: sha1:8f31ad2b71eb88d41a5b6bff712efac85f025990
-    pristine_git_object: 8f68bbe233b6b4f843b6ae4f2e7e41aaa0f9a9bd
+    last_write_checksum: sha1:fe90dcf8128249f0ea237d44c6e47efa5f5fa99a
+    pristine_git_object: 3dc8316ef1cf8e11e5bab7c8f345a953e39dbe04
   src/main/java/com/mollie/mollie/models/components/EntityWebhookEventEmbedded.java:
     id: b95228a1bbbb
     last_write_checksum: sha1:f731051a194aa89566fd035c0624fca93f38f670
@@ -6196,10 +6200,10 @@ trackedFiles:
     id: 3d294b35b5ba
     last_write_checksum: sha1:55faaea60281e08307f2389bff2f0c53664fcc89
     pristine_git_object: cd336589224a10710653f819d9537f8e82621fce
-  src/main/java/com/mollie/mollie/models/components/EntityWebhookEventWebhookEventTypes.java:
-    id: ebdd2e6ad94c
-    last_write_checksum: sha1:0274aa425502a700e57efa980cdf8b078a8eed09
-    pristine_git_object: fbca71ee438c77f642b629ceeecce758c4414c28
+  src/main/java/com/mollie/mollie/models/components/EntityWebhookEventWebhookEventTypesResponse.java:
+    id: 9a0b85fa8bbb
+    last_write_checksum: sha1:41d914b842dc89dc5150ab7e5980107e1e8d753d
+    pristine_git_object: 950ebcd1b7d04622190d3fa14194397c1b2b53c1
   src/main/java/com/mollie/mollie/models/components/EntityWebhookLinks.java:
     id: 8fa396f06f25
     last_write_checksum: sha1:6f72dc96b36ceb37f55d02a66397c4e46154801c
@@ -6534,8 +6538,8 @@ trackedFiles:
     pristine_git_object: 51bc26c52f203314ffad1dcd34fe2bfaf6dd5bb3
   src/main/java/com/mollie/mollie/models/components/ListEntityWebhook.java:
     id: 46a45ecea455
-    last_write_checksum: sha1:b0c93d01ca8d9155b9bd1810fc578545a825befd
-    pristine_git_object: cbbc2165776be72f8861e6c1bc1b2cc8d0d5ebc2
+    last_write_checksum: sha1:316c6ac311a336c0c3ec5eec496b660467e860ac
+    pristine_git_object: ec30c6527fd59d79f3e8348d9f4574050e012ca7
   src/main/java/com/mollie/mollie/models/components/ListEntityWebhookLinks.java:
     id: bbe856f2f054
     last_write_checksum: sha1:9d91c3a65dfbc18335c3c7e9a08fb46c7e91c2a8
@@ -6730,8 +6734,8 @@ trackedFiles:
     pristine_git_object: 6b29549f3c98a80ca6cb6cac62fa6024c22a855e
   src/main/java/com/mollie/mollie/models/components/ListSettlementPaymentResponse.java:
     id: c343ceba2b51
-    last_write_checksum: sha1:c6c1690ecfd32d7f43f91c68222cc82174ecbf9d
-    pristine_git_object: 3d80a315758d73baec5981054c48518c0dc0d15e
+    last_write_checksum: sha1:c7a0b9d00661c989bba4fb52a2b38bcde00f6936
+    pristine_git_object: 77fe4924a9b07767410c33ba1eed1df6dc49d3ef
   src/main/java/com/mollie/mollie/models/components/ListSettlementPaymentResponseBillingAddress.java:
     id: 318f7af988ff
     last_write_checksum: sha1:15826f3461c9b3e204d31e410279ea8bb0685b9c
@@ -7896,6 +7900,10 @@ trackedFiles:
     id: bb45470b568c
     last_write_checksum: sha1:e321a7438e67ab369b9e91f936ff4909fe6682ef
     pristine_git_object: 3dd84e84388dde415a7c68c91a76ff7d1f344fb9
+  src/main/java/com/mollie/mollie/models/components/WebhookEventTypesResponse.java:
+    id: 6f7a530bf517
+    last_write_checksum: sha1:ca292c5937a4c40f009046b49348135a2b418c91
+    pristine_git_object: a58188b7f5688b01a7001b7758a4e01ecaa6675e
   src/main/java/com/mollie/mollie/models/components/WebhookStatus.java:
     id: ff1f7111dd7d
     last_write_checksum: sha1:b4dad9ff2532159ac849023c772dd9b069b5ffdf
@@ -20629,7 +20637,9 @@ examples:
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Java SDK Changes:\n* `client.captures.list()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n  *  `response.Embedded.captures[].Embedded` **Added**\n* `client.refunds.get()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n* `client.captures.get()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n* `client.settlements.listChargebacks()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n  *  `response.Embedded.chargebacks[].Embedded` **Added**\n* `client.chargebacks.get()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n* `client.chargebacks.list()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n  *  `response.Embedded.chargebacks[].Embedded` **Added**\n* `client.refunds.list()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n  *  `response.Embedded.refunds[].Embedded` **Added**\n* `client.refunds.all()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n  *  `response.Embedded.refunds[].Embedded` **Added**\n* `client.chargebacks.all()`: \n  *  `request.embed` **Changed** (Breaking ⚠️)\n  *  `response.Embedded.chargebacks[].Embedded` **Added**\n* `client.captures.create()`:  `response.Embedded` **Added**\n* `client.settlements.listRefunds()`:  `response.Embedded.refunds[].Embedded` **Added**\n* `client.payments.list()`:  `response.Embedded.payments[].Embedded` **Added**\n* `client.payments.update()`:  `response.Embedded` **Added**\n* `client.payments.get()`:  `response.Embedded` **Changed**\n* `client.payments.cancel()`:  `response.Embedded` **Added**\n* `client.settlements.listCaptures()`:  `response.Embedded.captures[].Embedded` **Added**\n* `client.webhookEvents.get()`:  `response.Embedded.entity` **Changed**\n* `client.payments.create()`:  `response.Embedded` **Added**\n* `client.settlements.listPayments()`:  `response.Embedded.payments[].Embedded` **Added**\n* `client.refunds.create()`:  `response.Embedded` **Added**\n* `client.paymentLinks.listPayments()`:  `response.Embedded.payments[].Embedded` **Added**\n* `client.customers.createPayment()`:  `response.Embedded` **Added**\n* `client.customers.listPayments()`:  `response.Embedded.payments[].Embedded` **Added**\n* `client.subscriptions.listPayments()`:  `response.Embedded.payments[].Embedded` **Added**\n"
+releaseNotes: |
+  ## Java SDK Changes:
+  * `client.webhookEvents.get()`:  `response` **Changed** (Breaking ⚠️)
 generatedFiles:
   - .gitattributes
   - USAGE.md
